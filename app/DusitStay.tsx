@@ -16,16 +16,16 @@ export default function DusitStay() {
         <p><strong>2026.12.30 → 12.31 · 1박 · 성인 2명 + 아동 2명</strong></p>
         <div className="swissotel-rate-grid">
           <div className="recommended"><small>세금 포함 결제액</small><strong>{won(hotel.paid)}</strong><span>{hotel.paidDate} · Hotels.com</span></div>
-          <div><small>객실 1개 · 금연</small><strong>Deluxe Laguna Twin</strong><span>싱글침대 2개 · 성인 2명 조식 포함</span></div>
+          <div><small>객실 1개 · 금연</small><strong>Deluxe Laguna Twin</strong><span>싱글침대 2개 · 체크인 기준 아동 10세·8세</span></div>
         </div>
         <ul className="swissotel-room-facts">
           <li><strong>체크인 15:00부터</strong> · 21:30–22:00 도착 예정으로 숙소에 전달</li>
           <li><strong>공항 인근 · 차량 이동 필요</strong> · {hotel.address}</li>
         </ul>
         <div className="swissotel-callout" role="note">
-          <strong>9/19 숙소 답변 · 조식·추가 침대</strong>
-          <ul><li>조식은 성인 2명만 포함. 아동은 1인 1회 S$17.50++.</li><li>추가 침대는 1박 S$90++. 조식 추가·침대 모두 신청하지 않음.</li></ul>
-          <p><strong>호텔 답변 재확인 필요:</strong> 예약 화면은 성인 2명·아동 2명이며, 9/18 메시지에도 체크인 기준 10세·8세를 전달했습니다. 호텔의 9/19 답변은 ‘2세’로 기재되어 있어 아동 나이와 조식 요금의 재확인이 필요합니다. 불일치 원인은 아직 확인되지 않았습니다.</p>
+          <strong>최신 숙소 답변 · 아동 나이·조식</strong>
+          <ul><li>호텔 시스템에 체크인 기준 아동 나이 10세·8세를 반영했습니다.</li><li>12세 미만 아동 조식은 1인 S$17.50++/일입니다. 서비스료와 세금은 별도입니다.</li><li>현재 예약에는 조식·추가 침대·기타 유료 서비스가 추가되지 않았습니다.</li></ul>
+          <p><strong>다음 결정:</strong> 아동 조식을 이용할 경우 체크인 전에 2명분 추가 여부를 선택하고, 추가 침대는 필요할 때만 별도 문의합니다.</p>
         </div>
         <div className="swissotel-links"><a href={hotel.confirmationUrl} target="_blank" rel="noreferrer">예약 원문 ↗</a><a href={hotel.propertyMessageUrl} target="_blank" rel="noreferrer">숙소 메시지 ↗</a><a href="https://www.dusit.com/dusitthani-laguna-singapore/" target="_blank" rel="noreferrer">호텔 공식 안내 ↗</a></div>
         <p className="swissotel-note">체크아웃: 숙소 메시지 12:00 / 예약 화면 11:00로 안내가 다름 · ++는 세금·수수료 별도</p>

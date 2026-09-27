@@ -447,7 +447,8 @@ const initialChecklist = [
   { id: "passport-copy", label: "여권 사본 제출", meta: "출발 1개월 전까지 여행사 전달" },
   { id: "balance", label: "크루즈 잔금 결제 완료", meta: "2026.09.10 · US$2,289.40 납부 · 잔액 0" },
   { id: "hotel", label: "두짓타니 1박 예약·결제 완료", meta: "12/30–31 · ₩393,021 · 환불 불가" },
-  { id: "hotel-details", label: "호텔 답변의 아동 나이·조식 요금 재확인", meta: "10세·8세 전달 완료 · 호텔 답변의 ‘2세’ 표기와 불일치" },
+  { id: "hotel-details", label: "호텔 답변의 아동 나이·조식 요금 확인", meta: "10세·8세 반영 완료 · 아동 조식 S$17.50++/인/일 · 현재 추가 요금 없음" },
+  { id: "child-breakfast", label: "아동 조식 선택 여부 결정", meta: "선택 시 2명 합계 S$35++/일 · 서비스료·세금 별도" },
   { id: "app", label: "Disney Cruise Line 앱·로그인 확인", meta: "12/1 체크인 창을 놓치지 않도록 My Reservations 접근 확인" },
   { id: "checkin-start", label: "온라인 체크인 시작일에 접속", meta: "신규 승객 기준 12/1 14:01 KST · Castaway Club은 더 빠를 수 있음" },
   { id: "pat-form", label: "PAT 선택·Port Arrival Form 저장", meta: "체크인 후 QR Form을 앱·이메일·휴대폰에 저장" },
@@ -466,7 +467,7 @@ export default function DisneyCruisePage() {
   const [activeHotelSlides, setActiveHotelSlides] = useState<Record<string, number>>({});
   const [activeOnboard, setActiveOnboard] = useState<Record<string, number>>({ activities: 0, attractions: 0, restaurants: 0 });
   const [activeOnboardSlides, setActiveOnboardSlides] = useState<Record<string, number>>({});
-  const [checked, setChecked] = useState<Record<string, boolean>>({ flight: true, balance: true, hotel: true });
+  const [checked, setChecked] = useState<Record<string, boolean>>({ flight: true, balance: true, hotel: true, "hotel-details": true });
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const days = useMemo(() => formatCountdown(), []);
 
@@ -475,7 +476,7 @@ export default function DisneyCruisePage() {
       const saved = window.localStorage.getItem("disney-cruise-checklist");
       if (saved) {
         const parsed = JSON.parse(saved) as Record<string, boolean>;
-        const timer = window.setTimeout(() => setChecked({ ...parsed, flight: true, balance: true, hotel: true }), 0);
+        const timer = window.setTimeout(() => setChecked({ ...parsed, flight: true, balance: true, hotel: true, "hotel-details": true }), 0);
         return () => window.clearTimeout(timer);
       }
     } catch {
@@ -663,7 +664,7 @@ export default function DisneyCruisePage() {
           <div>
             <span className="kicker">1 NIGHT IN SINGAPORE</span>
             <h2>승선 전 하루, <em>두짓타니 예약 완료</em></h2>
-            <p>12/30–31 · 공항 인근 라구나 · 성인 2명 조식 포함</p>
+            <p>12/30–31 · 공항 인근 라구나 · Hotels.com 예약에 조식 포함 표시 · 아동 조식은 호텔 정책상 별도</p>
           </div>
           <div className="hotel-verdict"><span>BOOKED &amp; PAID</span><strong>Dusit Thani Laguna</strong><small>총 ₩393,021 결제 완료 · 환불 불가</small></div>
         </div>
