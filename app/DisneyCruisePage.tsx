@@ -443,6 +443,9 @@ function routeSegment(from: { lat: number; lng: number }, to: { lat: number; lng
 
 const initialChecklist = [
   { id: "flight", label: "대한항공 왕복 항공권 발권 완료", meta: "9/13 결제 · 12/30 KE643 출국 · 1/4 KE644 출발, 1/5 귀국" },
+  { id: "airport-outbound", label: "출국일 집 → 인천공항 교통편 결정", meta: "2026.12.30 · 인천 T2 · KE643 14:35 출발 · 이동수단·출발 시각 확정" },
+  { id: "airport-return", label: "귀국일 인천공항 → 집 교통편 결정", meta: "2027.01.05 · 인천 T2 · KE644 05:45 도착 · 이동수단 확정" },
+  { id: "duty-free-order", label: "인터넷 면세점 주문", meta: "출국 전 주문 · 인천 T2 인도장 위치·수령 가능 시간 확인" },
   { id: "passport", label: "여권 유효기간 확인", meta: "4권 모두 확인 완료 · 갱신 불필요" },
   { id: "passport-copy", label: "여권 사본 제출", meta: "출발 1개월 전까지 여행사 전달" },
   { id: "balance", label: "크루즈 잔금 결제 완료", meta: "2026.09.10 · US$2,289.40 납부 · 잔액 0" },
