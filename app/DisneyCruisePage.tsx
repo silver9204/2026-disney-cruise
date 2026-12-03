@@ -448,6 +448,7 @@ const initialChecklist = [
   { id: "airport-outbound", label: "출국일 집 → 인천공항 교통편 결정", meta: "2026.12.30 · 인천 T2 · KE643 14:35 출발 · 이동수단·출발 시각 확정" },
   { id: "airport-return", label: "귀국일 인천공항 → 집 교통편 결정", meta: "2027.01.05 · 인천 T2 · KE644 05:45 도착 · 이동수단 확정" },
   { id: "duty-free-order", label: "인터넷 면세점 주문", meta: "출국 전 주문 · 인천 T2 인도장 위치·수령 가능 시간 확인" },
+  { id: "travel-esim", label: "해외 eSIM 신청", meta: "싱가포르 육상용 · 기기 지원·사용 기간·데이터 용량·개통 시점 확인 · 해상 통신은 별도" },
   { id: "passport", label: "여권 유효기간 확인", meta: "4권 모두 확인 완료 · 갱신 불필요" },
   { id: "passport-copy", label: "여권 사본 제출", meta: "예약확정서 2쪽 안내 · 출발 1개월 전까지 여행사 전달" },
   { id: "balance", label: "크루즈 잔금 결제 완료", meta: "2026.09.10 · US$2,289.40 납부 · 잔액 0" },
@@ -457,7 +458,7 @@ const initialChecklist = [
   { id: "app", label: "Disney Cruise Line 앱에서 상태 확인", meta: "Navigator 앱 또는 My Reservations에서 제출 서류 검토 결과 확인" },
   { id: "checkin-start", label: "온라인 체크인 제출 완료", meta: "2026.12.01 완료 메일 수신 · 디즈니 서류 검토 결과 대기" },
   { id: "pat-confirmed", label: "PAT 확정·도착 서류 수신 완료", meta: "12/31 12:30–12:45 싱가포르 현지 · 탑승 그룹 14" },
-  { id: "pat-form", label: "Port Arrival Form 출력·디지털 월렛 저장", meta: "Drive 보관 완료 · 승선 당일 제시할 출력본 또는 디지털 월렛 저장본 준비" },
+  { id: "pat-form", label: "Port Arrival Form Drive 보관 완료", meta: "승선 당일 스마트폰에서 Drive PDF의 QR코드 제시" },
   { id: "checkin-review", label: "디즈니 서류 검토 결과·추가 요청 확인", meta: "출항일에 가까워지면 이메일 안내 · 추가 자료 요청 시 제출" },
   { id: "port-transfer", label: "호텔 → 터미널 차량·픽업 시각 결정", meta: "12/31 12:30–12:45 도착 기준 · 인원·짐 적재량·당일 교통 확인" },
   { id: "pixie-plan", label: "Pixie Dust 구성 확정", meta: "가볍고 식품이 아닌 선물 · 8개 내외" },
@@ -475,7 +476,7 @@ export default function DisneyCruisePage() {
   const [activeHotelSlides, setActiveHotelSlides] = useState<Record<string, number>>({});
   const [activeOnboard, setActiveOnboard] = useState<Record<string, number>>({ activities: 0, attractions: 0, restaurants: 0 });
   const [activeOnboardSlides, setActiveOnboardSlides] = useState<Record<string, number>>({});
-  const [checked, setChecked] = useState<Record<string, boolean>>({ flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true });
+  const [checked, setChecked] = useState<Record<string, boolean>>({ flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true });
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const days = useMemo(() => formatCountdown(), []);
 
@@ -484,7 +485,7 @@ export default function DisneyCruisePage() {
       const saved = window.localStorage.getItem("disney-cruise-checklist");
       if (saved) {
         const parsed = JSON.parse(saved) as Record<string, boolean>;
-        const timer = window.setTimeout(() => setChecked({ ...parsed, flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true }), 0);
+        const timer = window.setTimeout(() => setChecked({ ...parsed, flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true }), 0);
         return () => window.clearTimeout(timer);
       }
     } catch {
@@ -654,8 +655,8 @@ export default function DisneyCruisePage() {
             <span className="checkin-number">04</span>
             <small className="checkin-when">Drive 보관 완료 · 당일 제시</small>
             <h3>Port Arrival Form 보관</h3>
-            <p><a href={portArrivalFormUrl} target="_blank" rel="noreferrer">Port Arrival Form PDF</a>를 보관했습니다. 메일 안내에 따라 출력본 또는 디지털 월렛에 저장한 사본을 승선 당일 가져갑니다.</p>
-            <strong className="checkin-action">할 일 · 출력 또는 디지털 월렛 저장 완료하기</strong>
+            <p><a href={portArrivalFormUrl} target="_blank" rel="noreferrer">Port Arrival Form PDF</a>를 Google Drive에 보관했습니다. 승선 당일 스마트폰에서 PDF를 열어 QR코드를 제시합니다.</p>
+            <strong className="checkin-action">완료 · Google Drive 보관</strong>
           </article>
         </div>
         <div className="checkin-followup">
