@@ -9,9 +9,11 @@ import DusitStay from "./DusitStay";
 
 const publicBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const assetPath = (path: string) => `${publicBasePath}${path}`;
+const portArrivalFormUrl = "https://drive.google.com/file/d/1iXwxeW9ivI7cunjSbab4ClBKnDg6Du0B/view?usp=drivesdk";
+const cruiseContractUrl = "https://drive.google.com/file/d/1Otq2dwAzBiDTRIlU5Tr1NZGK8XHG3DPy/view?usp=drivesdk";
 
 const itinerary = [
-  { date: "12.31", day: "THU", place: "Singapore", detail: "승선 · 16:00 출항", kind: "port" },
+  { date: "12.31", day: "THU", place: "Singapore", detail: "PAT 12:30–12:45 · 16:00 출항", kind: "port" },
   { date: "01.01", day: "FRI", place: "New Year at Sea", detail: "전일 해상", kind: "sea" },
   { date: "01.02", day: "SAT", place: "Day at Sea", detail: "전일 해상", kind: "sea" },
   { date: "01.03", day: "SUN", place: "Day at Sea", detail: "전일 해상", kind: "sea" },
@@ -452,9 +454,12 @@ const initialChecklist = [
   { id: "hotel", label: "두짓타니 1박 예약·결제 완료", meta: "12/30–31 · ₩393,021 · 환불 불가" },
   { id: "hotel-details", label: "호텔 답변의 아동 나이·조식 요금 확인", meta: "10세·8세 반영 완료 · 아동 조식 S$17.50++/인/일 · 현재 추가 요금 없음" },
   { id: "child-breakfast", label: "아동 조식 선택 여부 결정", meta: "선택 시 2명 합계 S$35++/일 · 서비스료·세금 별도" },
-  { id: "app", label: "Disney Cruise Line 앱·로그인 확인", meta: "12/1 체크인 창을 놓치지 않도록 My Reservations 접근 확인" },
-  { id: "checkin-start", label: "온라인 체크인 시작일에 접속", meta: "신규 승객 기준 12/1 14:01 KST · Castaway Club은 더 빠를 수 있음" },
-  { id: "pat-form", label: "PAT 선택·Port Arrival Form 저장", meta: "체크인 후 QR Form을 앱·이메일·휴대폰에 저장" },
+  { id: "app", label: "Disney Cruise Line 앱에서 상태 확인", meta: "Navigator 앱 또는 My Reservations에서 제출 서류 검토 결과 확인" },
+  { id: "checkin-start", label: "온라인 체크인 제출 완료", meta: "2026.12.01 완료 메일 수신 · 디즈니 서류 검토 결과 대기" },
+  { id: "pat-confirmed", label: "PAT 확정·도착 서류 수신 완료", meta: "12/31 12:30–12:45 싱가포르 현지 · 탑승 그룹 14" },
+  { id: "pat-form", label: "Port Arrival Form 출력·디지털 월렛 저장", meta: "Drive 보관 완료 · 승선 당일 제시할 출력본 또는 디지털 월렛 저장본 준비" },
+  { id: "checkin-review", label: "디즈니 서류 검토 결과·추가 요청 확인", meta: "출항일에 가까워지면 이메일 안내 · 추가 자료 요청 시 제출" },
+  { id: "port-transfer", label: "호텔 → 터미널 차량·픽업 시각 결정", meta: "12/31 12:30–12:45 도착 기준 · 인원·짐 적재량·당일 교통 확인" },
   { id: "pixie-plan", label: "Pixie Dust 구성 확정", meta: "가볍고 식품이 아닌 선물 · 8개 내외" },
   { id: "pixie-pack", label: "Pixie Dust 개별 포장", meta: "스티커·팔찌·미니 퍼즐 중심" },
 ];
@@ -470,7 +475,7 @@ export default function DisneyCruisePage() {
   const [activeHotelSlides, setActiveHotelSlides] = useState<Record<string, number>>({});
   const [activeOnboard, setActiveOnboard] = useState<Record<string, number>>({ activities: 0, attractions: 0, restaurants: 0 });
   const [activeOnboardSlides, setActiveOnboardSlides] = useState<Record<string, number>>({});
-  const [checked, setChecked] = useState<Record<string, boolean>>({ flight: true, passport: true, balance: true, hotel: true, "hotel-details": true });
+  const [checked, setChecked] = useState<Record<string, boolean>>({ flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true });
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const days = useMemo(() => formatCountdown(), []);
 
@@ -479,7 +484,7 @@ export default function DisneyCruisePage() {
       const saved = window.localStorage.getItem("disney-cruise-checklist");
       if (saved) {
         const parsed = JSON.parse(saved) as Record<string, boolean>;
-        const timer = window.setTimeout(() => setChecked({ ...parsed, flight: true, passport: true, balance: true, hotel: true, "hotel-details": true }), 0);
+        const timer = window.setTimeout(() => setChecked({ ...parsed, flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true }), 0);
         return () => window.clearTimeout(timer);
       }
     } catch {
@@ -613,49 +618,49 @@ export default function DisneyCruisePage() {
             <a className="flight-source-link" href="#flight-documents">4명분 e-ticket·영수증 보기 ↗</a>
           </article>
         </div>
-        <div className="risk-note"><strong>승선 전날 도착</strong><span>12/30 두짓타니 1박 예약 완료</span><span>항구 도착은 배정 PAT 기준</span></div>
+        <div className="risk-note"><strong>승선 전날 도착</strong><span>12/30 두짓타니 1박 예약 완료</span><span>12/31 항구 도착 12:30–12:45 · 현지 시간</span></div>
       </section>
 
       <section className="section checkin-section" id="check-in">
         <div className="section-heading">
-          <span className="kicker">NEXT ACTIONS · ONLINE CHECK-IN</span>
-          <h2>PAT는 <em>체크인에서 선택</em></h2>
-          <p>현재 예약 문서에는 PAT가 없습니다. 온라인 체크인 창이 열리면 아래 순서대로 진행하세요.</p>
+          <span className="kicker">ONLINE CHECK-IN · SUBMITTED</span>
+          <h2>항구 도착 <em>12:30–12:45 확정</em></h2>
+          <p>2026.12.01 온라인 체크인 완료 메일과 Port Arrival Form 수신. 12/31 싱가포르 현지 시간 기준이며, 디즈니의 제출 서류 검토는 남아 있습니다.</p>
         </div>
-        <div className="checkin-status"><span>현재 상태</span><strong>PAT 미확정</strong><small>12/31 16:00은 출항 시각이며, 터미널 도착 시각이 아닙니다.</small></div>
+        <div className="checkin-status"><span>12/31 · 현지 시간</span><strong>PAT 12:30–12:45</strong><small>탑승 그룹 14 · 집합 장소 A1 · 객실 15150 (06B) · 출항 16:00</small></div>
         <div className="checkin-grid">
           <article className="checkin-card featured">
             <span className="checkin-number">01</span>
-            <small className="checkin-when">2026.12.01 · 14:01 KST</small>
-            <h3>온라인 체크인 시작</h3>
-            <p>신규 승객 기준 출항 30일 전입니다. Disney Cruise Line 앱 또는 웹사이트의 <b>My Reservations → Begin Check-In</b>에 로그인합니다.</p>
-            <strong className="checkin-action">할 일 · 12/1 전에 앱 설치·로그인 확인</strong>
+            <small className="checkin-when">2026.12.01 · 제출 완료</small>
+            <h3>서류 검토 결과 대기</h3>
+            <p>온라인 체크인 제출은 완료됐습니다. 디즈니 검토 후 승선 준비 완료 여부나 추가 자료 요청을 출항일에 가까워지면 이메일로 안내합니다.</p>
+            <strong className="checkin-action">할 일 · 이메일·Navigator 앱에서 검토 상태 확인</strong>
           </article>
           <article className="checkin-card">
             <span className="checkin-number">02</span>
-            <small className="checkin-when">체크인 입력 항목</small>
-            <h3>여권·사진 정보 입력</h3>
-            <p>가족 4명의 여권 원본, 얼굴 사진, 연락처와 항공편 정보를 준비해 온라인 체크인에 입력합니다.</p>
-            <strong className="checkin-action">할 일 · 원본과 입력 내용을 대조</strong>
+            <small className="checkin-when">승선 당일 직접 소지</small>
+            <h3>가족 4명 여행 서류 원본</h3>
+            <p>온라인 체크인에 제출한 여권 등 신분·여행 서류 원본을 모두 가져갑니다. 필요한 서류가 없으면 승선할 수 없습니다.</p>
+            <strong className="checkin-action">할 일 · 위탁 수하물에 넣지 않고 직접 휴대</strong>
           </article>
           <article className="checkin-card">
             <span className="checkin-number">03</span>
-            <small className="checkin-when">가능한 시간 중 선택</small>
-            <h3>PAT 선택</h3>
-            <p>표시되는 Port Arrival Time 중 하나를 선택합니다. 12시 도착은 현재 목표일 뿐, 실제 항구 도착은 확정된 PAT에 맞춥니다.</p>
-            <strong className="checkin-action">할 일 · PAT 확정 후 차량 픽업 시각 결정</strong>
+            <small className="checkin-when">12/31 · 싱가포르 현지 시간</small>
+            <h3>12:30–12:45 항구 도착</h3>
+            <p>PAT는 항구 도착 시간이며 실제 승선 시간과는 별도입니다. 탑승 그룹은 <b>14</b>, 안전 집합 장소(Assembly Station)는 <b>A1</b>입니다.</p>
+            <strong className="checkin-action">할 일 · 이 시간대에 맞춰 호텔 픽업 시각 결정</strong>
           </article>
           <article className="checkin-card">
             <span className="checkin-number">04</span>
-            <small className="checkin-when">선택 직후 저장</small>
+            <small className="checkin-when">Drive 보관 완료 · 당일 제시</small>
             <h3>Port Arrival Form 보관</h3>
-            <p>PAT가 표시된 QR Form을 앱과 이메일에서 확인하고 휴대폰에 저장합니다. 승선 당일 터미널에서 제시합니다.</p>
-            <strong className="checkin-action">할 일 · 오프라인 저장 + 가족 휴대폰에도 공유</strong>
+            <p><a href={portArrivalFormUrl} target="_blank" rel="noreferrer">Port Arrival Form PDF</a>를 보관했습니다. 메일 안내에 따라 출력본 또는 디지털 월렛에 저장한 사본을 승선 당일 가져갑니다.</p>
+            <strong className="checkin-action">할 일 · 출력 또는 디지털 월렛 저장 완료하기</strong>
           </article>
         </div>
         <div className="checkin-followup">
-          <div><span>그 다음</span><strong>호텔 → Marina Bay Cruise Centre 이동 예약</strong><small>두짓타니 체크아웃 후 Grab 또는 콜밴을 PAT 기준으로 예약하고, 교통 여유를 둡니다.</small></div>
-          <div><span>주의</span><strong>PAT 이전에는 터미널 입장 불가</strong><small>너무 일찍 도착하면 대기할 수 있으므로, 실제 도착 시각은 PAT에 맞춥니다.</small></div>
+          <div><span>그 다음</span><strong>호텔 → Marina Bay Cruise Centre 이동 예약</strong><small>12:30–12:45 도착에 맞춰 두짓타니 체크아웃·배차·짐 싣기 시간을 정합니다. 차량은 아직 예약하지 않았습니다.</small></div>
+          <div><span>도착 안내</span><strong>선택한 PAT 시간대에 도착</strong><small>일찍 도착하면 그늘·좌석·편의시설이 제한된 공간에서 대기할 수 있다고 Form에 안내되어 있습니다.</small></div>
         </div>
         <div className="checkin-sources"><span>공식 안내</span><a href="https://disneycruise.disney.go.com/en-as/why-cruise-disney/know-before-you-go/kbyg-olci-open/" target="_blank" rel="noreferrer">Online Check-In ↗</a><a href="https://disneycruise.disney.go.com/en-au/ships/adventure/disney-adventure-pre-arrival/" target="_blank" rel="noreferrer">Disney Adventure 사전 준비 ↗</a></div>
       </section>
@@ -1116,10 +1121,12 @@ export default function DisneyCruisePage() {
       <section className="section docs-section" id="documents">
         <div className="section-heading centered">
           <span className="kicker light">TRAVEL DOCUMENTS</span>
-          <h2>예약 원본 문서</h2>
+          <h2>예약·체크인 원본 문서</h2>
           <p>Google Drive 원본 · 접근 권한이 있는 계정으로 로그인</p>
         </div>
         <div className="docs-grid">
+          <a href={portArrivalFormUrl} target="_blank" rel="noreferrer"><span>PAT</span><div><strong>Port Arrival Form · 항구 도착 서류</strong><small>12/31 12:30–12:45 · 그룹 14 · Drive 권한 필요 · PDF</small></div></a>
+          <a href={cruiseContractUrl} target="_blank" rel="noreferrer"><span>DCL</span><div><strong>Cruise Contract · 크루즈 계약서</strong><small>2026.12.01 체크인 메일 첨부 원본 · Drive 권한 필요 · PDF</small></div></a>
           <a href="https://drive.google.com/file/d/1W3zyVJJR4oJlTYhfrhClcxx-BEJmN2om/view?usp=drivesdk" target="_blank" rel="noreferrer"><span>01</span><div><strong>크루즈 일정표</strong><small>Google Drive 원본 · PDF</small></div><b>↗</b></a>
           <a href="https://drive.google.com/file/d/1c7h2h_V8t7HAxwcCCbvaYh-JwqJdZUO-/view?usp=drivesdk" target="_blank" rel="noreferrer"><span>02</span><div><strong>예약확정서</strong><small>Drive 권한 필요 · PDF</small></div><b>↗</b></a>
           <a href={cruisePaymentStatementUrl} target="_blank" rel="noreferrer"><span>03</span><div><strong>최종 결제내역서 · 완납</strong><small>2026.09.10 발행 · Drive 권한 필요 · PDF</small></div><b>↗</b></a>

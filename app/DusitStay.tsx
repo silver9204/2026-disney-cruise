@@ -38,7 +38,7 @@ export default function DusitStay() {
           <article><h4>Grab · 앱에서 호출</h4><p>성인 2명 + 아동 2명과 캐리어가 실리는 차량 선택. 짐이 많으면 앱의 대형 차량 옵션을 비교하고 기사에게 적재 가능 여부를 확인합니다.</p><p>요금은 예약 화면 기준 · 통행료·할증 별도 여부 확인</p></article>
           <article><h4>대형 차량 · 사전 예약</h4><p>짐이 많거나 출발 시간을 정해두려면 CDG Zig의 6/7-Seater Limo 또는 호텔 컨시어지를 통해 견적을 확인합니다.</p><p>인원·캐리어 크기와 개수를 전달하고 차량 크기·총액·취소 조건 확인</p></article>
         </div>
-        <p className="swissotel-note">이동 약 25–35분은 계획용 추정치입니다. 배정된 항구 도착 시간(PAT) 약 60분 전부터 체크아웃·배차·짐 싣기를 준비하고, 당일 교통 상황에 맞춰 조정하세요. 차량은 아직 예약하지 않았습니다.</p>
+        <p className="swissotel-note">확정 PAT는 12/31 12:30–12:45(싱가포르 현지)입니다. 이동 약 25–35분은 계획용 추정치이므로, 11:30경부터 체크아웃·배차·짐 싣기를 준비하고 당일 교통에 맞춰 픽업 시각을 정하세요. 차량은 아직 예약하지 않았습니다.</p>
         <details className="hotel-research-archive"><summary>차량 선택 시 확인할 사항</summary><ul><li>6인승이라도 캐리어 적재량은 차종과 접는 좌석 수에 따라 달라집니다.</li><li>아이 키가 135cm 미만이면 일반 Grab 차량 대신 적합한 부스터·안전장치가 있는 옵션을 확인하세요.</li><li>PAT가 체크아웃보다 늦다면 짐 보관 가능 여부를 프런트에 문의하세요.</li></ul></details>
         <div className="swissotel-links"><a href={directions(hotelDestination, "Marina Bay Cruise Centre Singapore, 61 Marina Coastal Drive")} target="_blank" rel="noreferrer">호텔 → 터미널 지도 ↗</a><a href="https://transport.grab.com/sg/" target="_blank" rel="noreferrer">Grab 안내 ↗</a><a href="https://www.cdgtaxi.com.sg/6-seater/" target="_blank" rel="noreferrer">CDG 대형 차량 안내 ↗</a></div>
       </article>

@@ -49,7 +49,7 @@ export default function SwissotelStay() {
           <ol>
             <li><strong>아침:</strong> 식사 후 여유가 있으면 에스플러네이드 산책. 조식은 객실 요금에 포함되지 않습니다.</li>
             <li><strong>체크아웃:</strong> 배정받은 PAT 약 45–60분 전부터 체크아웃과 차량 준비를 시작합니다.</li>
-            <li><strong>항구 도착:</strong> 12시 전후는 목표일 뿐, 실제로는 온라인 체크인에서 배정받은 Port Arrival Time에 맞춥니다. 항구 체크인과 실제 승선은 별도입니다.</li>
+            <li><strong>항구 도착:</strong> 확정 PAT인 12/31 12:30–12:45(싱가포르 현지)에 맞춥니다. 항구 체크인과 실제 승선은 별도입니다.</li>
           </ol>
           <div className="swissotel-callout"><strong>목적지 이름을 끝까지 확인</strong><p>Marina Bay Sands나 Marina South Pier가 아닌 <b>Marina Bay Cruise Centre</b>입니다. 스위소텔 출발 디즈니 셔틀은 확정하지 않았으며, 이 계획은 개별 택시·차량호출 기준입니다.</p></div>
           <div className="swissotel-links"><a href={directions(hotelAddress, "Marina Bay Cruise Centre Singapore, 61 Marina Coastal Drive")} target="_blank" rel="noreferrer">호텔 → 항구 Google Maps ↗</a><a href="https://disneycruise.disney.go.com/en-ca/guest-services/departure-port-address-parking/" target="_blank" rel="noreferrer">디즈니 공식 항구 안내 ↗</a><a href="https://disneycruise.disney.go.com/en/faq/preparing-for-cruise/boarding-time/" target="_blank" rel="noreferrer">PAT·승선 안내 ↗</a></div>
