@@ -28,19 +28,24 @@ export default function BookedActivities() {
       </div>
       <div className="booked-dining"><strong>12/31–1/3 매일 저녁</strong><span>17:45 메인 다이닝</span><span>20:15 공연</span><small>예약 화면의 배정 시간 · 식사는 약 15분 변동 가능, 공연명·정확한 시간은 승선 후 확인</small></div>
       <div className="booked-days">
-        {days.map((day) => (
-          <article className={`booked-day${day.activity ? " has-booking" : ""}`} key={day.date}>
-            <header><time dateTime={day.date}>{day.label}</time><h3>{day.port}</h3><p>{day.note}</p></header>
-            {day.activity ? (
-              <div className="booked-event">
-                <div className="booked-event-body">
-                <div className="booked-event-top"><strong>{day.activity.time}</strong><span>예약 완료</span></div>
-                <h4>{day.activity.title}</h4><p className="booked-subtitle">{day.activity.subtitle}</p>
-                <p className="booked-guests">{day.activity.guests}</p><p>{day.activity.description}</p>
-                </div>
-                <figure className="booked-photo"><img src={assetPath(day.activity.image)} alt={day.activity.alt} loading="lazy" /><figcaption><a href={day.activity.source} target="_blank" rel="noreferrer">{day.activity.credit}</a></figcaption></figure>
-              </div>
-            ) : <p className="booked-free">추가 액티비티 예약 없음</p>}
+        {days.filter((day) => day.activity).map((day) => day.activity && (
+          <article className="booked-day" key={day.date}>
+            <figure className="booked-photo"><img src={assetPath(day.activity.image)} alt={day.activity.alt} width="640" height="480" loading="lazy" /><figcaption><a href={day.activity.source} target="_blank" rel="noreferrer">{day.activity.credit}</a></figcaption></figure>
+            <div className="booked-event">
+              <header className="booked-event-top"><div className="booked-date"><time dateTime={day.date}>{day.label}</time><span>{day.port}</span></div><span className="booked-status">예약 완료</span></header>
+              <div className="booked-title"><h3>{day.activity.title}</h3><strong>{day.activity.time}</strong></div>
+              <p className="booked-subtitle">{day.activity.subtitle} <span>· {day.activity.guests}</span></p>
+              <p className="booked-description">{day.activity.description}</p>
+              <p className="booked-day-note">{day.note}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div className="booked-other-days" aria-label="그 밖의 날짜">
+        {days.filter((day) => !day.activity).map((day) => (
+          <article key={day.date}>
+            <time dateTime={day.date}>{day.label}</time>
+            <div><h3>{day.port}</h3><p>{day.note}</p></div>
           </article>
         ))}
       </div>

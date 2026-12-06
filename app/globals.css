@@ -52,40 +52,64 @@
 .booked-dining strong { color: var(--ocean); }
 .booked-dining span { font-weight: 750; }
 .booked-dining small { flex-basis: 100%; color: var(--muted); font-size: .875rem; line-height: 1.6; }
-.booked-days { display: grid; gap: 18px; }
-.booked-day { display: grid; grid-template-columns: minmax(160px, .75fr) minmax(0, 2fr); border: 1px solid #d8e6e2; border-radius: 12px; overflow: hidden; background: white; }
-.booked-day > header { padding: 24px; background: #e7f0ee; }
-.booked-day time { font-weight: 800; color: var(--ocean); font-size: 1.125rem; }
-.booked-day h3 { margin: 10px 0; font-size: 1.125rem; }
-.booked-day p { margin: 8px 0 0; line-height: 1.7; }
-.booked-day header p { color: var(--muted); font-size: .875rem; }
-.booked-event { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(180px, 1fr); gap: 24px; padding: 24px; }
-.booked-photo { margin: 0; align-self: center; min-width: 0; }
-.booked-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
-.booked-photo figcaption { margin-top: 8px; font-size: .75rem; color: var(--muted); text-align: right; line-height: 1.5; }
-@media (min-width: 701px) and (max-width: 1100px) {
-  .booked-event { grid-template-columns: minmax(0, 1fr); }
-  .booked-photo img { aspect-ratio: 16 / 7; }
-}
-.booked-event-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; }
-.booked-event-top strong { font-size: 1.25rem; color: var(--ocean); }
-.booked-event-top span { font-size: .875rem; font-weight: 800; background: #e5f2eb; color: #245c48; padding: 5px 10px; border-radius: 5px; }
-.booked-event h4 { margin: 16px 0 0; font-size: 1.25rem; line-height: 1.4; overflow-wrap: anywhere; }
-.booked-subtitle { color: var(--ocean); font-weight: 650; }
-.booked-guests { font-weight: 750; }
-.booked-free { align-self: center; padding: 16px 24px; color: var(--muted); }
+.booked-days { display: grid; gap: 16px; }
+.booked-day { display: grid; grid-template-columns: clamp(180px, 24vw, 280px) minmax(0, 1fr); border: 1px solid #d8e6e2; border-radius: 12px; overflow: hidden; background: white; }
+.booked-photo { position: relative; margin: 0; min-width: 0; background: #dce8e5; }
+.booked-photo img { display: block; width: 100%; height: 100%; min-height: 240px; object-fit: cover; }
+.booked-photo figcaption { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgba(4, 24, 39, .8)); color: white; font-size: .75rem; line-height: 1.5; }
+.booked-photo a { text-decoration: underline; text-underline-offset: 3px; }
+.booked-event { padding: 22px 26px; min-width: 0; }
+.booked-event-top, .booked-date, .booked-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.booked-event-top { justify-content: space-between; }
+.booked-date time { font-size: 1.125rem; color: var(--ocean); font-weight: 800; white-space: nowrap; }
+.booked-date > span { font-size: .875rem; color: var(--muted); }
+.booked-status { font-size: .875rem; font-weight: 750; color: #245c48; white-space: nowrap; }
+.booked-title { justify-content: space-between; margin-top: 14px; }
+.booked-title h3 { margin: 0; font-size: 1.375rem; line-height: 1.4; }
+.booked-title strong { color: var(--ocean); font-size: 1.125rem; white-space: nowrap; }
+.booked-subtitle { margin: 5px 0 0; color: var(--ocean); font-size: .875rem; line-height: 1.6; }
+.booked-subtitle span { color: var(--muted); }
+.booked-description { margin: 12px 0 0; line-height: 1.7; }
+.booked-day-note { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid #e3ece9; color: var(--muted); font-size: .875rem; line-height: 1.6; }
+.booked-other-days { margin-top: 16px; border: 1px solid #d8e6e2; border-radius: 10px; background: #eaf2ef; padding: 0 22px; }
+.booked-other-days article { display: grid; grid-template-columns: 70px minmax(0, 1fr); align-items: baseline; gap: 16px; padding: 16px 0; }
+.booked-other-days article + article { border-top: 1px solid #d1e0db; }
+.booked-other-days time { font-weight: 800; color: var(--ocean); white-space: nowrap; }
+.booked-other-days h3 { display: inline; font-size: 1rem; margin: 0; }
+.booked-other-days p { display: inline; margin-left: 14px; font-size: .875rem; line-height: 1.7; color: var(--muted); }
 .booked-reminders { margin-top: 24px; padding: 20px 24px; background: white; border: 1px solid #d8e6e2; border-radius: 10px; }
 .booked-reminders summary { cursor: pointer; font-weight: 750; color: var(--ocean); }
 .booked-reminders ul { padding-left: 22px; margin-top: 18px; line-height: 1.8; }
 .booked-reminders li + li { margin-top: 8px; }
 .booked-source { color: var(--muted); line-height: 1.7; font-size: .875rem; margin-top: 20px; }
 @media (max-width: 700px) {
-  .booked-day { grid-template-columns: 1fr; }
-  .booked-event { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .booked-photo img { aspect-ratio: 16 / 9; }
-  .booked-day > header, .booked-event { padding: 20px; }
-  .booked-dining { padding: 18px 20px; gap: 10px 16px; }
+  .booked-day { grid-template-columns: 140px minmax(0, 1fr); }
+  .booked-event { padding: 18px; }
+  .booked-title { display: block; }
+  .booked-title h3 { font-size: 1.25rem; }
+  .booked-title strong { display: block; margin-top: 5px; }
+  .booked-date { gap: 4px 10px; }
+  .booked-status { font-size: .8125rem; }
+  .booked-other-days p { display: block; margin: 4px 0 0; }
+  .booked-dining { padding: 16px 18px; gap: 8px 16px; margin-bottom: 18px; }
   .booked-dining strong { flex-basis: 100%; }
+}
+@media (max-width: 520px) {
+  .booked-day { display: block; }
+  .booked-photo { float: right; width: 104px; height: 104px; margin: 16px 16px 8px 12px; border-radius: 8px; overflow: hidden; }
+  .booked-photo img { min-height: 0; height: 104px; }
+  .booked-photo figcaption { padding: 12px 5px 4px; font-size: .75rem; line-height: 1.25; }
+  .booked-photo figcaption a { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .booked-event { padding: 16px; }
+  .booked-event-top { display: block; }
+  .booked-date { display: block; }
+  .booked-date > span { display: block; margin-top: 3px; }
+  .booked-status { display: block; margin-top: 4px; }
+  .booked-title { margin-top: 12px; }
+  .booked-subtitle, .booked-description, .booked-day-note { clear: both; }
+  .booked-subtitle { padding-top: 8px; }
+  .booked-other-days { padding: 0 16px; }
+  .booked-other-days article { grid-template-columns: 60px minmax(0, 1fr); gap: 12px; }
 }
 
 @media (max-width: 420px) {
