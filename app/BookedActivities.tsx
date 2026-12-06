@@ -1,0 +1,51 @@
+const days = [
+  {
+    date: "2026-12-31", label: "12/31 목", port: "싱가포르 · 승선", note: "PAT 12:30–12:45 · 최종 승선 16:00 · 출항 17:00",
+    activity: { time: "22:00–23:00", title: "Cognac Tasting", subtitle: "코냑 테이스팅", guests: "성인 2명 · 18세 이상", description: "코냑의 향과 풍미를 알아보는 시음 세미나. 장소는 승선 후 앱에서 확인합니다." },
+  },
+  {
+    date: "2027-01-01", label: "1/1 금", port: "해상 · 새해 첫날", note: "테이스팅 장소와 새해 행사·불꽃놀이 시간을 승선 후 앱에서 확인",
+    activity: { time: "21:15–22:15", title: "The Whisky Atelier", subtitle: "프리미엄 위스키 테이스팅", guests: "성인 2명 · 18세 이상", description: "전문가와 함께 프리미엄 싱글 몰트와 희소 숙성 위스키의 향·풍미를 살펴보는 체험. 장소는 승선 후 안내됩니다." },
+  },
+  {
+    date: "2027-01-02", label: "1/2 토", port: "랑카위 · 말레이시아", note: "하선 가능 07:00 · 최종 승선 18:00",
+    activity: { time: "09:00–13:45", title: "Cable Car Adventure to the Peak of Langkawi", subtitle: "LAN11 · 케이블카·전망대·스카이브리지", guests: "가족 4명", description: "크루즈 터미널에서 버스로 이동 후 SkyCab 익스프레스 레인 이용, Eagle’s Nest SkyWalk와 SkyBridge 관람. SkyGlide 티켓 포함이며, 운행 중단·긴 대기 시 계단을 이용합니다." },
+  },
+  { date: "2027-01-03", label: "1/3 일", port: "해상", note: "My Plans에 추가 예약 액티비티 없음 · 선내 공연·놀이기구·휴식 시간으로 활용", activity: null },
+  { date: "2027-01-04", label: "1/4 월", port: "싱가포르 · 하선", note: "07:00부터 하선 시작 예정 · 22:30 KE644 출발", activity: null },
+];
+
+export default function BookedActivities() {
+  return (
+    <section className="section booked-section" id="booked-activities" aria-labelledby="booked-activities-title">
+      <div className="section-heading">
+        <span className="kicker">MY PLANS · 2026.12.06 확인</span>
+        <h2 id="booked-activities-title">날짜별 <em>예약한 액티비티</em></h2>
+        <p>디즈니 예약의 My Plans에서 확인한 3개 액티비티 · 모든 시간은 현지 시각(UTC+8), 한국보다 1시간 느립니다.</p>
+      </div>
+      <div className="booked-dining"><strong>12/31–1/3 매일 저녁</strong><span>17:45 메인 다이닝</span><span>20:15 공연</span><small>예약 화면의 배정 시간 · 식사는 약 15분 변동 가능, 공연명·정확한 시간은 승선 후 확인</small></div>
+      <div className="booked-days">
+        {days.map((day) => (
+          <article className={`booked-day${day.activity ? " has-booking" : ""}`} key={day.date}>
+            <header><time dateTime={day.date}>{day.label}</time><h3>{day.port}</h3><p>{day.note}</p></header>
+            {day.activity ? (
+              <div className="booked-event">
+                <div className="booked-event-top"><strong>{day.activity.time}</strong><span>예약 완료</span></div>
+                <h4>{day.activity.title}</h4><p className="booked-subtitle">{day.activity.subtitle}</p>
+                <p className="booked-guests">{day.activity.guests}</p><p>{day.activity.description}</p>
+              </div>
+            ) : <p className="booked-free">추가 액티비티 예약 없음</p>}
+          </article>
+        ))}
+      </div>
+      <details className="booked-reminders"><summary>참여 전 확인할 사항</summary><ul>
+        <li>테이스팅 2개는 성인만 참여합니다. 두 분이 함께 참여하는 시간의 아이들 돌봄·키즈클럽 이용 계획을 확인하세요.</li>
+        <li>테이스팅 취소는 체험 시작 24시간 전까지입니다. 이후 취소·불참 시 전액 부과됩니다.</li>
+        <li>LAN11은 영어로 진행하며 일정 속도로 걷는 구간·경사·계단이 있습니다. 걷기 편한 신발, 모자·선크림을 준비하고 집합 장소·시각은 승선 후 확인하세요.</li>
+        <li>LAN11 취소는 별도 조건이 없다면 출항 3일 전까지 가능합니다. 날씨에 따라 코스가 변경될 수 있습니다.</li>
+        <li>예약 완료와 결제 완료는 별개입니다. 이번 My Plans 상세에는 금액이 표시되지 않아 결제 합계에는 추가하지 않았습니다.</li>
+      </ul></details>
+      <p className="booked-source">시간과 운영은 변경될 수 있습니다. <a href="https://disneycruise.disney.go.com/my-disney-cruise/my-reservations/" target="_blank" rel="noreferrer">디즈니 My Reservations</a> 또는 승선 후 Navigator 앱에서 최종 확인하세요.</p>
+    </section>
+  );
+}

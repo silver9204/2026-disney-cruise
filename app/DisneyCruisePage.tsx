@@ -6,6 +6,7 @@ import { cruisePaymentStatementUrl } from "./cruisePayments";
 import TravelExpenses from "./TravelExpenses";
 import SwissotelStay from "./SwissotelStay";
 import DusitStay from "./DusitStay";
+import BookedActivities from "./BookedActivities";
 
 const publicBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const assetPath = (path: string) => `${publicBasePath}${path}`;
@@ -13,11 +14,11 @@ const portArrivalFormUrl = "https://drive.google.com/file/d/1iXwxeW9ivI7cunjSbab
 const cruiseContractUrl = "https://drive.google.com/file/d/1Otq2dwAzBiDTRIlU5Tr1NZGK8XHG3DPy/view?usp=drivesdk";
 
 const itinerary = [
-  { date: "12.31", day: "THU", place: "Singapore", detail: "PAT 12:30–12:45 · 16:00 출항", kind: "port" },
+  { date: "12.31", day: "THU", place: "Singapore", detail: "PAT 12:30–12:45 · 최종 승선 16:00 · 출항 17:00", kind: "port" },
   { date: "01.01", day: "FRI", place: "New Year at Sea", detail: "전일 해상", kind: "sea" },
-  { date: "01.02", day: "SAT", place: "Day at Sea", detail: "전일 해상", kind: "sea" },
+  { date: "01.02", day: "SAT", place: "Langkawi", detail: "07:00 하선 가능 · LAN11 09:00–13:45 · 최종 승선 18:00", kind: "port" },
   { date: "01.03", day: "SUN", place: "Day at Sea", detail: "전일 해상", kind: "sea" },
-  { date: "01.04", day: "MON", place: "Singapore", detail: "07:00 입항", kind: "port" },
+  { date: "01.04", day: "MON", place: "Singapore", detail: "07:00부터 하선 시작 예정", kind: "port" },
 ];
 
 const gallery = [
@@ -448,7 +449,7 @@ const initialChecklist = [
   { id: "airport-outbound", label: "출국일 집 → 인천공항 교통편 결정", meta: "2026.12.30 · 인천 T2 · KE643 14:35 출발 · 이동수단·출발 시각 확정" },
   { id: "airport-return", label: "귀국일 인천공항 → 집 교통편 결정", meta: "2027.01.05 · 인천 T2 · KE644 05:45 도착 · 이동수단 확정" },
   { id: "duty-free-order", label: "인터넷 면세점 주문", meta: "출국 전 주문 · 인천 T2 인도장 위치·수령 가능 시간 확인" },
-  { id: "travel-esim", label: "해외 eSIM 신청", meta: "싱가포르 육상용 · 기기 지원·사용 기간·데이터 용량·개통 시점 확인 · 해상 통신은 별도" },
+  { id: "travel-esim", label: "해외 eSIM 신청", meta: "싱가포르 + 1/2 말레이시아 랑카위 지원 확인 · 사용 기간·데이터 용량·개통 시점 확인 · 해상 통신은 별도" },
   { id: "passport", label: "여권 유효기간 확인", meta: "4권 모두 확인 완료 · 갱신 불필요" },
   { id: "passport-copy", label: "여권 사본 제출", meta: "예약확정서 2쪽 안내 · 출발 1개월 전까지 여행사 전달" },
   { id: "balance", label: "크루즈 잔금 결제 완료", meta: "2026.09.10 · US$2,289.40 납부 · 잔액 0" },
@@ -459,6 +460,7 @@ const initialChecklist = [
   { id: "checkin-start", label: "온라인 체크인 제출 완료", meta: "2026.12.01 완료 메일 수신 · 디즈니 서류 검토 결과 대기" },
   { id: "pat-confirmed", label: "PAT 확정·도착 서류 수신 완료", meta: "12/31 12:30–12:45 싱가포르 현지 · 탑승 그룹 14" },
   { id: "pat-form", label: "Port Arrival Form Drive 보관 완료", meta: "승선 당일 스마트폰에서 Drive PDF의 QR코드 제시" },
+  { id: "booked-activities", label: "테이스팅 2개·랑카위 LAN11 예약 완료", meta: "12/31 코냑 · 1/1 The Whisky Atelier · 1/2 LAN11 가족 4명 · 날짜별 예약 일정 참고" },
   { id: "checkin-review", label: "디즈니 서류 검토 결과·추가 요청 확인", meta: "출항일에 가까워지면 이메일 안내 · 추가 자료 요청 시 제출" },
   { id: "port-transfer", label: "호텔 → 터미널 차량·픽업 시각 결정", meta: "12/31 12:30–12:45 도착 기준 · 인원·짐 적재량·당일 교통 확인" },
   { id: "pixie-plan", label: "Pixie Dust 구성 확정", meta: "가볍고 식품이 아닌 선물 · 8개 내외" },
@@ -466,7 +468,7 @@ const initialChecklist = [
 ];
 
 function formatCountdown() {
-  const target = new Date("2026-12-31T16:00:00+08:00").getTime();
+  const target = new Date("2026-12-31T17:00:00+08:00").getTime();
   const now = Date.now();
   return Math.max(0, Math.ceil((target - now) / 86_400_000));
 }
@@ -476,7 +478,7 @@ export default function DisneyCruisePage() {
   const [activeHotelSlides, setActiveHotelSlides] = useState<Record<string, number>>({});
   const [activeOnboard, setActiveOnboard] = useState<Record<string, number>>({ activities: 0, attractions: 0, restaurants: 0 });
   const [activeOnboardSlides, setActiveOnboardSlides] = useState<Record<string, number>>({});
-  const [checked, setChecked] = useState<Record<string, boolean>>({ flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true });
+  const [checked, setChecked] = useState<Record<string, boolean>>({ flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true });
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const days = useMemo(() => formatCountdown(), []);
 
@@ -485,7 +487,7 @@ export default function DisneyCruisePage() {
       const saved = window.localStorage.getItem("disney-cruise-checklist");
       if (saved) {
         const parsed = JSON.parse(saved) as Record<string, boolean>;
-        const timer = window.setTimeout(() => setChecked({ ...parsed, flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true }), 0);
+        const timer = window.setTimeout(() => setChecked({ ...parsed, flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true }), 0);
         return () => window.clearTimeout(timer);
       }
     } catch {
@@ -529,6 +531,7 @@ export default function DisneyCruisePage() {
         </button>
         <nav id="primary-navigation" className={mobileNavOpen ? "open" : ""} aria-label="주요 섹션" onClick={() => setMobileNavOpen(false)}>
           <a href="#voyage">항해 일정</a>
+          <a href="#booked-activities">예약 액티비티</a>
           <a href="#flights">항공</a>
           <a href="#check-in">온라인 체크인</a>
           <a href="#expenses">여행 경비</a>
@@ -562,7 +565,7 @@ export default function DisneyCruisePage() {
       </section>
 
       <section className="trip-strip" aria-label="여행 요약">
-        <div><span>출항</span><strong>2026.12.31 · 16:00</strong><small>Singapore</small></div>
+        <div><span>출항</span><strong>2026.12.31 · 17:00</strong><small>Singapore · 최종 승선 16:00</small></div>
         <i />
         <div><span>귀항</span><strong>2027.01.04 · 07:00</strong><small>Singapore</small></div>
         <i />
@@ -597,6 +600,8 @@ export default function DisneyCruisePage() {
         </div>
       </section>
 
+      <BookedActivities />
+
       <section className="section flights-section" id="flights">
         <div className="section-heading">
           <span className="kicker light">CONFIRMED FLIGHTS</span>
@@ -628,7 +633,7 @@ export default function DisneyCruisePage() {
           <h2>항구 도착 <em>12:30–12:45 확정</em></h2>
           <p>2026.12.01 온라인 체크인 완료 메일과 Port Arrival Form 수신. 12/31 싱가포르 현지 시간 기준이며, 디즈니의 제출 서류 검토는 남아 있습니다.</p>
         </div>
-        <div className="checkin-status"><span>12/31 · 현지 시간</span><strong>PAT 12:30–12:45</strong><small>탑승 그룹 14 · 집합 장소 A1 · 객실 15150 (06B) · 출항 16:00</small></div>
+        <div className="checkin-status"><span>12/31 · 현지 시간</span><strong>PAT 12:30–12:45</strong><small>탑승 그룹 14 · 집합 장소 A1 · 객실 15150 (06B) · 최종 승선 16:00 · 출항 17:00</small></div>
         <div className="checkin-grid">
           <article className="checkin-card featured">
             <span className="checkin-number">01</span>
@@ -950,7 +955,7 @@ export default function DisneyCruisePage() {
           <div className="plan-intro"><span>4-NIGHT PRIORITY</span><strong>밤 공연을 축으로 낮 동선을 배치</strong><small>정확한 시간과 운영 여부는 승선 후 Navigator 앱 기준</small></div>
           <div><b>NIGHT 1</b><strong>Disney Seas</strong><span>첫 로테이셔널 디너</span></div>
           <div><b>DAY 2</b><strong>Marvel Landing</strong><span>저녁 Remember</span></div>
-          <div><b>DAY 3</b><strong>Toy Story · Wayfinder</strong><span>Moana 공연</span></div>
+          <div><b>DAY 3</b><strong>랑카위 · LAN11</strong><span>09:00–13:45 가족 투어</span></div>
           <div><b>DAY 4</b><strong>키즈 클럽 · 재탑승</strong><span>예약 시 프리미엄 다이닝</span></div>
         </div>
       </section>
@@ -1000,7 +1005,7 @@ export default function DisneyCruisePage() {
           <div className="plan-intro"><span>4-NIGHT PRIORITY</span><strong>밤 공연을 축으로 낮 동선을 배치</strong><small>정확한 시간과 운영 여부는 승선 후 Disney Cruise Line 앱 기준</small></div>
           <div><b>NIGHT 1</b><strong>Disney Seas</strong><span>첫 로테이셔널 디너</span></div>
           <div><b>DAY 2</b><strong>Marvel Landing</strong><span>저녁 Remember</span></div>
-          <div><b>DAY 3</b><strong>Toy Story · Wayfinder</strong><span>Moana 공연</span></div>
+          <div><b>DAY 3</b><strong>랑카위 · LAN11</strong><span>09:00–13:45 가족 투어</span></div>
           <div><b>DAY 4</b><strong>키즈 클럽 · 재탑승</strong><span>예약 시 프리미엄 다이닝</span></div>
         </div>
         </details>

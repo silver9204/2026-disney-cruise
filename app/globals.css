@@ -47,6 +47,38 @@
   .expense-table th, .expense-table td { padding: 13px; font-size: 15px; }
   .flight-document-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.booked-section { background: #f3f8f7; }
+.booked-dining { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 20px 24px; margin-bottom: 28px; border: 1px solid #c4dedd; border-radius: 10px; background: white; }
+.booked-dining strong { color: var(--ocean); }
+.booked-dining span { font-weight: 750; }
+.booked-dining small { flex-basis: 100%; color: var(--muted); font-size: .875rem; line-height: 1.6; }
+.booked-days { display: grid; gap: 18px; }
+.booked-day { display: grid; grid-template-columns: minmax(160px, .75fr) minmax(0, 2fr); border: 1px solid #d8e6e2; border-radius: 12px; overflow: hidden; background: white; }
+.booked-day > header { padding: 24px; background: #e7f0ee; }
+.booked-day time { font-weight: 800; color: var(--ocean); font-size: 1.125rem; }
+.booked-day h3 { margin: 10px 0; font-size: 1.125rem; }
+.booked-day p { margin: 8px 0 0; line-height: 1.7; }
+.booked-day header p { color: var(--muted); font-size: .875rem; }
+.booked-event { padding: 24px; }
+.booked-event-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; }
+.booked-event-top strong { font-size: 1.25rem; color: var(--ocean); }
+.booked-event-top span { font-size: .875rem; font-weight: 800; background: #e5f2eb; color: #245c48; padding: 5px 10px; border-radius: 5px; }
+.booked-event h4 { margin: 16px 0 0; font-size: 1.25rem; line-height: 1.4; overflow-wrap: anywhere; }
+.booked-subtitle { color: var(--ocean); font-weight: 650; }
+.booked-guests { font-weight: 750; }
+.booked-free { align-self: center; padding: 16px 24px; color: var(--muted); }
+.booked-reminders { margin-top: 24px; padding: 20px 24px; background: white; border: 1px solid #d8e6e2; border-radius: 10px; }
+.booked-reminders summary { cursor: pointer; font-weight: 750; color: var(--ocean); }
+.booked-reminders ul { padding-left: 22px; margin-top: 18px; line-height: 1.8; }
+.booked-reminders li + li { margin-top: 8px; }
+.booked-source { color: var(--muted); line-height: 1.7; font-size: .875rem; margin-top: 20px; }
+@media (max-width: 700px) {
+  .booked-day { grid-template-columns: 1fr; }
+  .booked-day > header, .booked-event { padding: 20px; }
+  .booked-dining { padding: 18px 20px; gap: 10px 16px; }
+  .booked-dining strong { flex-basis: 100%; }
+}
+
 @media (max-width: 420px) {
   .flight-document-grid { grid-template-columns: 1fr; }
 }
