@@ -1,15 +1,18 @@
+const assetPath = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
+const tastingSource = "https://disneycruise.disney.go.com/en-sg/onboard-activities/beverage-seminars-tastings/";
+
 const days = [
   {
     date: "2026-12-31", label: "12/31 목", port: "싱가포르 · 승선", note: "PAT 12:30–12:45 · 최종 승선 16:00 · 출항 17:00",
-    activity: { time: "22:00–23:00", title: "Cognac Tasting", subtitle: "코냑 테이스팅", guests: "성인 2명 · 18세 이상", description: "코냑의 향과 풍미를 알아보는 시음 세미나. 장소는 승선 후 앱에서 확인합니다." },
+    activity: { time: "22:00–23:00", title: "코냑 테이스팅", subtitle: "Cognac Tasting", guests: "성인 2명 · 18세 이상", description: "코냑의 향과 풍미를 알아보는 시음 세미나. 장소는 승선 후 앱에서 확인합니다.", image: "/images/booked-cognac.jpg", alt: "코냑이 담긴 테이스팅 잔 네 개", source: tastingSource, credit: "Disney · 공식 참고 사진" },
   },
   {
     date: "2027-01-01", label: "1/1 금", port: "해상 · 새해 첫날", note: "테이스팅 장소와 새해 행사·불꽃놀이 시간을 승선 후 앱에서 확인",
-    activity: { time: "21:15–22:15", title: "The Whisky Atelier", subtitle: "프리미엄 위스키 테이스팅", guests: "성인 2명 · 18세 이상", description: "전문가와 함께 프리미엄 싱글 몰트와 희소 숙성 위스키의 향·풍미를 살펴보는 체험. 장소는 승선 후 안내됩니다." },
+    activity: { time: "21:15–22:15", title: "위스키 아틀리에", subtitle: "The Whisky Atelier", guests: "성인 2명 · 18세 이상", description: "전문가와 함께 프리미엄 싱글 몰트와 희소 숙성 위스키의 향·풍미를 살펴보는 체험. 장소는 승선 후 안내됩니다.", image: "/images/booked-whisky.jpg", alt: "나무 테이블 위 위스키 잔 두 개", source: tastingSource, credit: "Disney · 공식 참고 사진" },
   },
   {
     date: "2027-01-02", label: "1/2 토", port: "랑카위 · 말레이시아", note: "하선 가능 07:00 · 최종 승선 18:00",
-    activity: { time: "09:00–13:45", title: "Cable Car Adventure to the Peak of Langkawi", subtitle: "LAN11 · 케이블카·전망대·스카이브리지", guests: "가족 4명", description: "크루즈 터미널에서 버스로 이동 후 SkyCab 익스프레스 레인 이용, Eagle’s Nest SkyWalk와 SkyBridge 관람. SkyGlide 티켓 포함이며, 운행 중단·긴 대기 시 계단을 이용합니다." },
+    activity: { time: "09:00–13:45", title: "랑카위 케이블카", subtitle: "LAN11 · SkyWalk & SkyBridge", guests: "가족 4명", description: "크루즈 터미널에서 버스로 이동 후 SkyCab 익스프레스 레인 이용, Eagle’s Nest SkyWalk와 SkyBridge 관람. SkyGlide 티켓 포함이며, 운행 중단·긴 대기 시 계단을 이용합니다.", image: "/images/booked-langkawi.jpg", alt: "랑카위 열대우림 위 스카이브리지와 케이블카 전망", source: "https://www.expedia.com/Things-To-Do-In-Langkawi.d6126505.Travel-Guide-Activities", credit: "Expedia · 랑카위 SkyBridge" },
   },
   { date: "2027-01-03", label: "1/3 일", port: "해상", note: "My Plans에 추가 예약 액티비티 없음 · 선내 공연·놀이기구·휴식 시간으로 활용", activity: null },
   { date: "2027-01-04", label: "1/4 월", port: "싱가포르 · 하선", note: "07:00부터 하선 시작 예정 · 22:30 KE644 출발", activity: null },
@@ -20,7 +23,7 @@ export default function BookedActivities() {
     <section className="section booked-section" id="booked-activities" aria-labelledby="booked-activities-title">
       <div className="section-heading">
         <span className="kicker">MY PLANS · 2026.12.06 확인</span>
-        <h2 id="booked-activities-title">날짜별 <em>예약한 액티비티</em></h2>
+        <h2 id="booked-activities-title">예약 <em>일정</em></h2>
         <p>디즈니 예약의 My Plans에서 확인한 3개 액티비티 · 모든 시간은 현지 시각(UTC+8), 한국보다 1시간 느립니다.</p>
       </div>
       <div className="booked-dining"><strong>12/31–1/3 매일 저녁</strong><span>17:45 메인 다이닝</span><span>20:15 공연</span><small>예약 화면의 배정 시간 · 식사는 약 15분 변동 가능, 공연명·정확한 시간은 승선 후 확인</small></div>
@@ -30,9 +33,12 @@ export default function BookedActivities() {
             <header><time dateTime={day.date}>{day.label}</time><h3>{day.port}</h3><p>{day.note}</p></header>
             {day.activity ? (
               <div className="booked-event">
+                <div className="booked-event-body">
                 <div className="booked-event-top"><strong>{day.activity.time}</strong><span>예약 완료</span></div>
                 <h4>{day.activity.title}</h4><p className="booked-subtitle">{day.activity.subtitle}</p>
                 <p className="booked-guests">{day.activity.guests}</p><p>{day.activity.description}</p>
+                </div>
+                <figure className="booked-photo"><img src={assetPath(day.activity.image)} alt={day.activity.alt} loading="lazy" /><figcaption><a href={day.activity.source} target="_blank" rel="noreferrer">{day.activity.credit}</a></figcaption></figure>
               </div>
             ) : <p className="booked-free">추가 액티비티 예약 없음</p>}
           </article>
