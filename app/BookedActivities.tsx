@@ -24,7 +24,7 @@ export default function BookedActivities() {
       <div className="section-heading">
         <span className="kicker">MY PLANS · 2026.12.06 확인</span>
         <h2 id="booked-activities-title">예약 <em>일정</em></h2>
-        <p>디즈니 예약의 My Plans에서 확인한 3개 액티비티 · 모든 시간은 현지 시각(UTC+8), 한국보다 1시간 느립니다.</p>
+        <p>디즈니 My Plans에서 확인한 3개 액티비티</p>
       </div>
       <div className="booked-dining"><strong>12/31–1/3 매일 저녁</strong><span>17:45 메인 다이닝</span><span>20:15 공연</span><small>예약 화면의 배정 시간 · 식사는 약 15분 변동 가능, 공연명·정확한 시간은 승선 후 확인</small></div>
       <div className="booked-days">
