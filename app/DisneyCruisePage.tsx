@@ -450,6 +450,7 @@ const initialChecklist = [
   { id: "airport-outbound", label: "출국일 집 → 인천공항 콜밴 예약·결제 완료", meta: "2026.12.30 집 출발 10:30 · 인천 T2 · KE643 14:35 출발 · 왕복 총 220,000원 결제 완료" },
   { id: "airport-return", label: "귀국일 인천공항 → 집 콜밴 예약·결제 완료", meta: "2027.01.05 · 인천 T2 · KE644 05:45 도착 후 이용 · 귀국 픽업 시각 별도 확인" },
   { id: "changi-hotel-grab", label: "12/26–27 · 창이 T4 → 두짓타니 Grab 사전예약", meta: "12/30 KE643 20:25 T4 도착 · T4 출발지 선택 가능 확인 · 앱에서 예약 가능 기간 재확인 후 예약 · 현재 미예약" },
+  { id: "port-transfer", label: "호텔 → 터미널 차량·픽업 시각 결정", meta: "12/31 12:30–12:45 도착 기준 · 인원·짐 적재량·당일 교통 확인" },
   { id: "duty-free-order", label: "인터넷 면세점 주문", meta: "출국 전 주문 · 인천 T2 인도장 위치·수령 가능 시간 확인" },
   { id: "travel-esim", label: "해외 eSIM 신청", meta: "싱가포르 + 1/2 말레이시아 랑카위 지원 확인 · 사용 기간·데이터 용량·개통 시점 확인 · 해상 통신은 별도" },
   { id: "passport", label: "여권 유효기간 확인", meta: "4권 모두 확인 완료 · 갱신 불필요" },
@@ -458,15 +459,12 @@ const initialChecklist = [
   { id: "hotel", label: "두짓타니 1박 예약·결제 완료", meta: "12/30–31 · ₩393,021 · 환불 불가" },
   { id: "hotel-details", label: "호텔 답변의 아동 나이·조식 요금 확인", meta: "10세·8세 반영 완료 · 아동 조식 S$17.50++/인/일 · 현재 추가 요금 없음" },
   { id: "child-breakfast", label: "아동 조식 선택 여부 결정", meta: "선택 시 2명 합계 S$35++/일 · 서비스료·세금 별도" },
-  { id: "app", label: "Disney Cruise Line 앱에서 상태 확인", meta: "Navigator 앱 또는 My Reservations에서 제출 서류 검토 결과 확인" },
   { id: "checkin-start", label: "온라인 체크인 제출 완료", meta: "2026.12.01 완료 메일 수신 · 디즈니 서류 검토 결과 대기" },
   { id: "pat-confirmed", label: "PAT 확정·도착 서류 수신 완료", meta: "12/31 12:30–12:45 싱가포르 현지 · 탑승 그룹 14" },
   { id: "pat-form", label: "Port Arrival Form Drive 보관 완료", meta: "승선 당일 스마트폰에서 Drive PDF의 QR코드 제시" },
   { id: "booked-activities", label: "테이스팅 2개·랑카위 LAN11 예약 완료", meta: "12/31 코냑 · 1/1 The Whisky Atelier · 1/2 LAN11 가족 4명 · 날짜별 예약 일정 참고" },
-  { id: "checkin-review", label: "디즈니 서류 검토 결과·추가 요청 확인", meta: "출항일에 가까워지면 이메일 안내 · 추가 자료 요청 시 제출" },
-  { id: "port-transfer", label: "호텔 → 터미널 차량·픽업 시각 결정", meta: "12/31 12:30–12:45 도착 기준 · 인원·짐 적재량·당일 교통 확인" },
-  { id: "pixie-plan", label: "Pixie Dust 구성 확정", meta: "가볍고 식품이 아닌 선물 · 8개 내외" },
-  { id: "pixie-pack", label: "Pixie Dust 개별 포장", meta: "스티커·팔찌·미니 퍼즐 중심" },
+  { id: "checkin-review", label: "디즈니 서류 검토 결과·추가 요청 확인", meta: "Navigator 앱·My Reservations 또는 이메일에서 검토 결과 확인 · 추가 자료 요청 시 제출" },
+  { id: "pixie-ready", label: "Pixie Dust 구성 확정·개별 포장", meta: "스티커·팔찌·미니 퍼즐 등 가볍고 식품이 아닌 선물 · 8개 내외 준비·포장" },
 ];
 
 function formatCountdown() {
@@ -489,6 +487,7 @@ export default function DisneyCruisePage() {
       const saved = window.localStorage.getItem("disney-cruise-checklist");
       if (saved) {
         const parsed = JSON.parse(saved) as Record<string, boolean>;
+        parsed["pixie-ready"] ??= parsed["pixie-plan"] === true && parsed["pixie-pack"] === true;
         const timer = window.setTimeout(() => setChecked({ ...parsed, flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true, "airport-outbound": true, "airport-return": true }), 0);
         return () => window.clearTimeout(timer);
       }
