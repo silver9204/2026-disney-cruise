@@ -310,27 +310,27 @@ const onboardExplorers = [
     sourceLabel: "디즈니 공식 공연 안내",
     tone: "activity",
     items: [
-      { title: "Disney Seas the Adventure", locations: [{ venue: "Walt Disney Theatre", deck: "5–7", zone: "FORWARD · 선수" }], meta: "Walt Disney Theatre · INCLUDED", image: "/images/activity-disney-seas.jpg", alt: "Disney Seas the Adventure 무대 공연", description: "미키와 친구들이 출연하는 무대 공연. 공연 날짜와 시간은 앱에서 확인합니다.", images: [
+      { title: "Disney Seas the Adventure", locations: [{ venue: "Walt Disney Theatre", deck: "5–7", zone: "FWD" }], meta: "Walt Disney Theatre · INCLUDED", image: "/images/activity-disney-seas.jpg", alt: "Disney Seas the Adventure 무대 공연", description: "미키와 친구들이 출연하는 무대 공연. 공연 날짜와 시간은 앱에서 확인합니다.", images: [
         { src: "/images/activity-disney-seas.jpg", alt: "Disney Adventure에서 공연 중인 Disney Seas the Adventure 피날레", kind: "DISNEY ADVENTURE", caption: "미키와 친구들이 한 무대에 모이는 실제 피날레" },
         { src: "/images/activity-seas-crush.jpg", alt: "Disney Seas the Adventure에서 Goofy와 Crush가 만나는 장면", kind: "SHOW SCENE", caption: "Goofy가 Crush에게 흐름을 타는 법을 배우는 Finding Nemo 장면" },
         { src: "/images/activity-theatre-1.jpeg", alt: "Disney Adventure Walt Disney Theatre의 객석과 무대", kind: "ACTUAL THEATRE", caption: "Walt Disney Theatre의 객석과 무대" },
       ] },
-      { title: "Remember", locations: [{ venue: "Walt Disney Theatre", deck: "5–7", zone: "FORWARD · 선수" }], meta: "WALL-E & EVE · INCLUDED", image: "/images/activity-remember.jpg", alt: "WALL-E와 EVE가 등장하는 Remember 공연", description: "WALL-E가 EVE의 기억을 되살리는 Disney Adventure 오리지널 뮤지컬입니다.", images: [
+      { title: "Remember", locations: [{ venue: "Walt Disney Theatre", deck: "5–7", zone: "FWD" }], meta: "WALL-E & EVE · INCLUDED", image: "/images/activity-remember.jpg", alt: "WALL-E와 EVE가 등장하는 Remember 공연", description: "WALL-E가 EVE의 기억을 되살리는 Disney Adventure 오리지널 뮤지컬입니다.", images: [
         { src: "/images/activity-remember.jpg", alt: "Remember 공연의 WALL-E와 EVE 피날레", kind: "OFFICIAL PHOTO", caption: "WALL-E와 EVE, 디즈니 캐릭터가 함께하는 피날레" },
         { src: "/images/activity-remember-2.jpg", alt: "Remember 공연의 실제 무대", kind: "ACTUAL SHOW", caption: "Remember 공연의 무대와 출연 캐릭터" },
         { src: "/images/activity-remember-3.jpg", alt: "Remember 공연 콘셉트 이미지", kind: "CONCEPT ART", caption: "WALL-E와 EVE를 중심으로 한 초기 무대 콘셉트" },
       ] },
-      { title: "Moana: Call of the Sea", locations: [{ venue: "Wayfinder Bay", deck: "10–11", zone: "AFT · 선미" }], meta: "Wayfinder Bay · LIVE", image: "/images/activity-moana.jpg", alt: "Wayfinder Bay에서 펼쳐지는 Moana Call of the Sea 공연", description: "Wayfinder Bay의 수영장과 무대에서 진행하는 야외 공연입니다.", images: [
+      { title: "Moana: Call of the Sea", locations: [{ venue: "Wayfinder Bay", deck: "10–11", zone: "AFT" }], meta: "Wayfinder Bay · LIVE", image: "/images/activity-moana.jpg", alt: "Wayfinder Bay에서 펼쳐지는 Moana Call of the Sea 공연", description: "Wayfinder Bay의 수영장과 무대에서 진행하는 야외 공연입니다.", images: [
         { src: "/images/activity-moana.jpg", alt: "Wayfinder Bay 수면 위에서 공연하는 Moana Call of the Sea", kind: "ACTUAL SHOW", caption: "수면과 대형 스크린을 함께 활용하는 야외 공연" },
         { src: "/images/activity-moana-2.jpg", alt: "Moana Call of the Sea 공연 시작 전 Wayfinder Bay 무대", kind: "ACTUAL STAGE", caption: "공연 시작 전 Wayfinder Bay의 스크린과 수면 무대" },
         { src: "/images/activity-moana-3.jpg", alt: "Moana Call of the Sea 출연진과 무대", kind: "OFFICIAL PHOTO", caption: "Wayfinder Bay에서 진행하는 Moana 공연" },
       ] },
-      { title: "Oceaneer Club", locations: [{ venue: "", deck: "8", zone: "MIDSHIP · 중앙" }], meta: "AGES 3–10 · REGISTER", image: "/images/activity-oceaneer.jpg", alt: "Disney Adventure Oceaneer Club의 Toy Story 놀이 공간", description: "Toy Story·Marvel·공주 테마의 어린이 클럽. 이용 등록과 첫날 오픈하우스 시간을 확인합니다.", images: [
+      { title: "Oceaneer Club", locations: [{ venue: "", deck: "8", zone: "MID" }], meta: "AGES 3–10 · REGISTER", image: "/images/activity-oceaneer.jpg", alt: "Disney Adventure Oceaneer Club의 Toy Story 놀이 공간", description: "Toy Story·Marvel·공주 테마의 어린이 클럽. 이용 등록과 첫날 오픈하우스 시간을 확인합니다.", images: [
         { src: "/images/activity-oceaneer.jpg", alt: "Oceaneer Club의 Toy Story 캐릭터 놀이 공간", kind: "KIDS SPACE", caption: "Woody와 Jessie가 반기는 Andy’s Toy Box" },
         { src: "/images/activity-oceaneer-2.jpg", alt: "Disney Adventure Oceaneer Club 내부", kind: "ACTUAL SPACE", caption: "Oceaneer Club의 게임과 체험 시설" },
         { src: "/images/activity-oceaneer-3.jpg", alt: "Oceaneer Club의 대형 블록과 슬라이드", kind: "KIDS SPACE", caption: "대형 Toy Story 소품과 슬라이드를 갖춘 놀이 구역" },
       ] },
-      { title: "Spa, Salon & Fitness", locations: [{ venue: "Infinite Bliss · Salon · Fitness", deck: "10", zone: "MIDSHIP · 중앙" }, { venue: "Opulence Spa · 컨시어지 전용", deck: "18", zone: "FORWARD · 선수" }], meta: "SPA & FITNESS · RESERVATION", image: "/images/activity-adult-spa.jpg", alt: "Disney Adventure의 성인 중심 스파 휴식 공간", description: "레인포레스트 휴식 공간, 스파, 피트니스 센터에서 요가·사이클링 등을 이용할 수 있습니다.", images: [
+      { title: "Spa, Salon & Fitness", locations: [{ venue: "Infinite Bliss · Salon · Fitness", deck: "10", zone: "MID" }, { venue: "Opulence Spa · 컨시어지 전용", deck: "18", zone: "FWD" }], meta: "SPA & FITNESS · RESERVATION", image: "/images/activity-adult-spa.jpg", alt: "Disney Adventure의 성인 중심 스파 휴식 공간", description: "레인포레스트 휴식 공간, 스파, 피트니스 센터에서 요가·사이클링 등을 이용할 수 있습니다.", images: [
         { src: "/images/activity-adult-spa.jpg", alt: "Disney Adventure 레인포레스트 휴식 공간", kind: "ADULT WELLNESS", caption: "온열 라운저와 식물, 원형 창이 어우러진 레인포레스트 휴식 공간" },
         { src: "/images/activity-adult-spa-treatment.jpg", alt: "Disney Adventure Opulence Spa의 트리트먼트 룸", kind: "SPA TREATMENT", caption: "Opulence Spa의 트리트먼트 룸과 싱잉볼 테이블" },
         { src: "/images/activity-adult-spa-3.webp", alt: "Disney Adventure 피트니스 센터", kind: "FITNESS", caption: "바다 전망 운동 기구와 요가·사이클링 프로그램을 갖춘 피트니스 센터" },
@@ -346,27 +346,27 @@ const onboardExplorers = [
     sourceLabel: "디즈니 공식 테마 구역 안내",
     tone: "attraction",
     items: [
-      { title: "Marvel Landing", locations: [{ venue: "Groot · Pym", deck: "18", zone: "AFT · 선미" }, { venue: "Ironcycle Test Run", deck: "19", zone: "AFT · 선미" }], meta: "RIDES", image: "/images/attraction-marvel.jpg", alt: "Disney Adventure Marvel Landing의 Ironcycle Test Run", description: "최상층에 Ironcycle Test Run, Groot Galaxy Spin, Pym Quantum Racers가 있습니다.", images: [
+      { title: "Marvel Landing", locations: [{ venue: "Groot · Pym", deck: "18", zone: "AFT" }, { venue: "Ironcycle Test Run", deck: "19", zone: "AFT" }], meta: "RIDES", image: "/images/attraction-marvel.jpg", alt: "Disney Adventure Marvel Landing의 Ironcycle Test Run", description: "최상층에 Ironcycle Test Run, Groot Galaxy Spin, Pym Quantum Racers가 있습니다.", images: [
         { src: "/images/attraction-marvel.jpg", alt: "Ironcycle Test Run 콘셉트 이미지", kind: "CONCEPT ART", caption: "Iron Man 오토바이를 닮은 2인승 코스터" },
         { src: "/images/attraction-marvel-2.jpg", alt: "운행 중인 Ironcycle Test Run", kind: "ACTUAL RIDE", caption: "상부 데크 트랙을 달리는 실제 Ironcycle" },
         { src: "/images/attraction-marvel-3.jpg", alt: "Marvel Landing의 탑승 플랫폼", kind: "ACTUAL SPACE", caption: "Iron Man 조형물과 탑승 차량이 보이는 플랫폼" },
       ] },
-      { title: "Toy Story Place", locations: [{ venue: "", deck: "17", zone: "MIDSHIP · 중앙" }], meta: "FAMILY · POOL & SLIDES", image: "/images/attraction-toy-story.jpg", alt: "Disney Adventure Toy Story Place 물놀이 공간", description: "워터 슬라이드와 스플래시 존이 있는 가족 물놀이 구역. 인근에 Pizza Planet이 있습니다.", images: [
+      { title: "Toy Story Place", locations: [{ venue: "", deck: "17", zone: "MID" }], meta: "FAMILY · POOL & SLIDES", image: "/images/attraction-toy-story.jpg", alt: "Disney Adventure Toy Story Place 물놀이 공간", description: "워터 슬라이드와 스플래시 존이 있는 가족 물놀이 구역. 인근에 Pizza Planet이 있습니다.", images: [
         { src: "/images/attraction-toy-story.jpg", alt: "Toy Story Place의 물놀이 공간", kind: "ACTUAL SPACE", caption: "Alien 조형물과 슬라이드가 모인 가족 물놀이 존" },
         { src: "/images/attraction-toy-2.jpg", alt: "Toy Story Place의 워터 슬라이드", kind: "ACTUAL SPACE", caption: "Woody와 Jessie 테마 슬라이드와 스플래시 패드" },
         { src: "/images/attraction-toy-3.jpg", alt: "밤에 빛나는 Flying Saucer Splash Zone", kind: "NIGHT VIEW", caption: "야간 조명 아래의 Flying Saucer Splash Zone" },
       ] },
-      { title: "Wayfinder Bay", locations: [{ venue: "", deck: "10–11", zone: "AFT · 선미" }], meta: "POOL · LIVE SHOW", image: "/images/attraction-wayfinder.jpg", alt: "Disney Adventure Wayfinder Bay 수영장과 바다 전망", description: "선미 야외 데크에 있는 Moana 테마 수영장·바·공연장입니다.", images: [
+      { title: "Wayfinder Bay", locations: [{ venue: "", deck: "10–11", zone: "AFT" }], meta: "POOL · LIVE SHOW", image: "/images/attraction-wayfinder.jpg", alt: "Disney Adventure Wayfinder Bay 수영장과 바다 전망", description: "선미 야외 데크에 있는 Moana 테마 수영장·바·공연장입니다.", images: [
         { src: "/images/attraction-wayfinder.jpg", alt: "Wayfinder Bay의 수영장과 바다 전망", kind: "ACTUAL SPACE", caption: "선미 바다가 보이는 원형 풀과 계단식 좌석" },
         { src: "/images/attraction-wayfinder-2.jpg", alt: "Wayfinder Bay의 데크와 라운지", kind: "ACTUAL SPACE", caption: "낮 시간의 라운지 좌석과 오픈데크 전경" },
         { src: "/images/attraction-wayfinder-3.jpg", alt: "Wayfinder Bay의 계단식 좌석과 풀", kind: "ACTUAL SPACE", caption: "공연 관람석으로 바뀌는 풀 주변의 계단형 데크" },
       ] },
-      { title: "San Fransokyo Street", locations: [{ venue: "", deck: "7", zone: "AFT · 선미" }], meta: "INDOOR · ARCADE & CINEMAS", image: "/images/attraction-san-fransokyo.jpg", alt: "Disney Adventure San Fransokyo Street의 네온 거리", description: "Big Hero Arcade와 Baymax Cinemas가 있는 실내 테마 거리입니다.", images: [
+      { title: "San Fransokyo Street", locations: [{ venue: "", deck: "7", zone: "AFT" }], meta: "INDOOR · ARCADE & CINEMAS", image: "/images/attraction-san-fransokyo.jpg", alt: "Disney Adventure San Fransokyo Street의 네온 거리", description: "Big Hero Arcade와 Baymax Cinemas가 있는 실내 테마 거리입니다.", images: [
         { src: "/images/attraction-san-fransokyo.jpg", alt: "San Fransokyo Street의 네온 트롤리", kind: "ACTUAL SPACE", caption: "네온과 종이등으로 꾸민 San Fransokyo 실내 거리" },
         { src: "/images/attraction-sanfran-2.jpg", alt: "San Fransokyo Street의 Big Hero Arcade", kind: "ACTUAL SPACE", caption: "Big Hero Arcade 입구와 Baymax Cinemas 방향" },
         { src: "/images/attraction-sanfran-3.jpg", alt: "San Fransokyo Street의 Baymax", kind: "CHARACTER SPOT", caption: "Baymax를 가까이 만나는 캐릭터 포토 스팟" },
       ] },
-      { title: "Adult Lounges", locations: [{ venue: "Buccaneer Bar", deck: "6", zone: "AFT · 선미" }, { venue: "Tiana’s Bayou Lounge", deck: "5", zone: "MIDSHIP · 중앙" }], meta: "BARS & LOUNGES", image: "/images/attraction-adult-lounge.jpg", alt: "Disney Adventure Buccaneer Bar", description: "Buccaneer Bar와 Tiana’s Bayou Lounge 등 음료를 마시거나 스포츠 중계를 볼 수 있는 라운지입니다.", images: [
+      { title: "Adult Lounges", locations: [{ venue: "Buccaneer Bar", deck: "6", zone: "AFT" }, { venue: "Tiana’s Bayou Lounge", deck: "5", zone: "MID" }], meta: "BARS & LOUNGES", image: "/images/attraction-adult-lounge.jpg", alt: "Disney Adventure Buccaneer Bar", description: "Buccaneer Bar와 Tiana’s Bayou Lounge 등 음료를 마시거나 스포츠 중계를 볼 수 있는 라운지입니다.", images: [
         { src: "/images/attraction-adult-lounge.jpg", alt: "Disney Adventure Buccaneer Bar의 바 좌석", kind: "BUCCANEER BAR", caption: "Captain Hook 테마와 대형 현창, 스포츠 중계를 갖춘 Buccaneer Bar" },
         { src: "/images/attraction-adult-lounge-2.jpg", alt: "Disney Adventure Tiana’s Bayou Lounge", kind: "TIANA’S BAYOU", caption: "뉴올리언스 테마의 Tiana’s Bayou Lounge" },
         { src: "/images/attraction-adult-lounge-3.jpg", alt: "Disney Adventure 성인 라운지의 칵테일 서비스", kind: "EVENING LOUNGE", caption: "선내 라운지의 칵테일 서비스" },
@@ -382,22 +382,22 @@ const onboardExplorers = [
     sourceLabel: "디즈니 공식 식당 안내",
     tone: "restaurant",
     items: [
-      { title: "Animator’s Palate", locations: [{ venue: "", deck: "5", zone: "AFT · 선미" }], meta: "ROTATIONAL · INCLUDED", image: "/images/restaurant-animators.jpg", alt: "Disney Adventure Animator’s Palate 레스토랑", description: "애니메이션 스튜디오 콘셉트의 메인 다이닝. 지정 로테이션에 포함되는지 앱에서 확인합니다.", images: [
+      { title: "Animator’s Palate", locations: [{ venue: "", deck: "5", zone: "AFT" }], meta: "ROTATIONAL · INCLUDED", image: "/images/restaurant-animators.jpg", alt: "Disney Adventure Animator’s Palate 레스토랑", description: "애니메이션 스튜디오 콘셉트의 메인 다이닝. 지정 로테이션에 포함되는지 앱에서 확인합니다.", images: [
         { src: "/images/restaurant-animators.jpg", alt: "Animator’s Palate 다이닝룸", kind: "VENUE", caption: "감독 의자와 애니메이션 아트로 꾸민 메인 다이닝" },
         { src: "/images/restaurant-animators-food-1.jpg", alt: "Animator’s Palate의 하이난 치킨라이스", kind: "SIGNATURE FOOD", caption: "치킨·향미밥과 세 가지 소스를 함께 내는 Hainanese Chicken Rice" },
         { src: "/images/restaurant-animators-food-2.jpg", alt: "Animator’s Palate의 락사 르막", kind: "SIGNATURE FOOD", caption: "새우·달걀·두부 퍼프에 코코넛 국물을 붓는 Laksa Lemak" },
       ] },
-      { title: "Hollywood Spotlight Club", locations: [{ venue: "", deck: "8", zone: "AFT · 선미" }], meta: "CHARACTER · SCHEDULED", image: "/images/restaurant-hollywood.jpg", alt: "Disney Adventure Hollywood Spotlight Club 다이닝룸", description: "미키와 친구들이 등장하는 골든 에이지 할리우드 테마의 다이닝 쇼입니다.", images: [
+      { title: "Hollywood Spotlight Club", locations: [{ venue: "", deck: "8", zone: "AFT" }], meta: "CHARACTER · SCHEDULED", image: "/images/restaurant-hollywood.jpg", alt: "Disney Adventure Hollywood Spotlight Club 다이닝룸", description: "미키와 친구들이 등장하는 골든 에이지 할리우드 테마의 다이닝 쇼입니다.", images: [
         { src: "/images/restaurant-hollywood.jpg", alt: "Hollywood Spotlight Club 다이닝룸", kind: "VENUE", caption: "아르데코 조명과 바다 전망을 갖춘 캐릭터 다이닝" },
         { src: "/images/restaurant-hollywood-food-1.jpg", alt: "Hollywood Spotlight Club 대표 요리 네 가지", kind: "FOOD", caption: "스테이크·커리·치킨·파스타로 구성된 대표 메뉴" },
         { src: "/images/restaurant-hollywood-food-2.jpg", alt: "Hollywood Spotlight Club의 실제 식사와 캐릭터", kind: "DINING MOMENT", caption: "Hollywood Spotlight Club의 음식과 캐릭터" },
       ] },
-      { title: "Enchanted Summer", locations: [{ venue: "", deck: "6", zone: "MIDSHIP · 중앙" }], meta: "ROTATIONAL · INCLUDED", image: "/images/restaurant-enchanted.jpg", alt: "Disney Adventure Enchanted Summer 레스토랑", description: "Frozen과 Tangled 테마의 다이닝룸 2개가 있으며, 크루즈 요금에 포함됩니다.", images: [
+      { title: "Enchanted Summer", locations: [{ venue: "", deck: "6", zone: "MID" }], meta: "ROTATIONAL · INCLUDED", image: "/images/restaurant-enchanted.jpg", alt: "Disney Adventure Enchanted Summer 레스토랑", description: "Frozen과 Tangled 테마의 다이닝룸 2개가 있으며, 크루즈 요금에 포함됩니다.", images: [
         { src: "/images/restaurant-enchanted.jpg", alt: "Enchanted Summer의 Olaf 다이닝룸", kind: "VENUE", caption: "Frozen의 여름 축제를 표현한 Olaf 다이닝룸" },
         { src: "/images/restaurant-enchanted-2.jpg", alt: "Enchanted Summer의 Maximus 다이닝룸", kind: "DINING MOMENT", caption: "Tangled 등불 축제 분위기의 Maximus 다이닝룸" },
         { src: "/images/restaurant-enchanted-food.jpg", alt: "Disney Adventure의 아시아풍 대표 음식과 디저트", kind: "SHIP MENU", caption: "로테이셔널 다이닝과 퀵서비스의 아시아 음식 예시" },
       ] },
-      { title: "Palo Trattoria", locations: [{ venue: "", deck: "10–11", zone: "AFT · 선미" }], meta: "ADULTS · RESERVE", image: "/images/restaurant-palo.jpg", alt: "Disney Adventure Palo Trattoria 레스토랑", description: "Luca의 해안 마을 분위기를 살린 성인 전용 북부 이탈리아 레스토랑. 별도 요금과 예약이 필요합니다.", images: [
+      { title: "Palo Trattoria", locations: [{ venue: "", deck: "10–11", zone: "AFT" }], meta: "ADULTS · RESERVE", image: "/images/restaurant-palo.jpg", alt: "Disney Adventure Palo Trattoria 레스토랑", description: "Luca의 해안 마을 분위기를 살린 성인 전용 북부 이탈리아 레스토랑. 별도 요금과 예약이 필요합니다.", images: [
         { src: "/images/restaurant-palo.jpg", alt: "Disney Adventure Palo Trattoria 레스토랑", kind: "VENUE", caption: "2개 층과 바다 전망을 갖춘 성인 전용 트라토리아" },
         { src: "/images/restaurant-palo-food-1.jpg", alt: "Palo의 파스타와 피자, 안티파스티", kind: "FOOD", caption: "Palo의 파스타·피자·안티파스티" },
         { src: "/images/restaurant-palo-food-2.jpg", alt: "Palo의 파스타 세 가지", kind: "FOOD", caption: "뇨키·파파르델레·라비올리" },
@@ -977,7 +977,7 @@ export default function DisneyCruisePage() {
               <div><span className="kicker">{section.eyebrow}</span><h2>{section.title}</h2><p>{section.intro}</p></div>
               <span className="explorer-count">0{sectionIndex + 1}<small> / 03</small></span>
             </div>
-            <div className="explorer-location-key"><span>FORWARD 선수(앞) · MIDSHIP 중앙 · AFT 선미(뒤)</span><a href="https://disneycruise.disney.go.com/en-sg/ships/deck-plans/adventure/" target="_blank" rel="noreferrer">공식 덱 플랜 ↗</a></div>
+            <div className="explorer-location-key"><a href="https://disneycruise.disney.go.com/en-sg/ships/deck-plans/adventure/" target="_blank" rel="noreferrer">공식 덱 플랜 ↗</a></div>
             <div className="explorer-layout">
               <figure className={`explorer-photo ${section.id === "restaurants" && currentPhoto.kind !== "VENUE" ? "food-photo" : ""}`}>
                 <img src={assetPath(currentPhoto.src)} alt={currentPhoto.alt} />
