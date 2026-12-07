@@ -451,6 +451,7 @@ const initialChecklist = [
   { id: "airport-return", label: "귀국일 인천공항 → 집 콜밴 예약·결제 완료", meta: "2027.01.05 · 인천 T2 · KE644 05:45 도착 후 이용 · 귀국 픽업 시각 별도 확인" },
   { id: "changi-hotel-grab", label: "12/26–27 · 창이 T4 → 두짓타니 Grab 사전예약", meta: "12/30 KE643 20:25 T4 도착 · T4 출발지 선택 가능 확인 · 앱에서 예약 가능 기간 재확인 후 예약 · 현재 미예약" },
   { id: "port-transfer", label: "호텔 → 터미널 차량·픽업 시각 결정", meta: "12/31 12:30–12:45 도착 기준 · 인원·짐 적재량·당일 교통 확인" },
+  { id: "disembarkation-day", label: "1/4 하선 후 일정·짐 보관·공항 이동 계획", meta: "싱가포르 아침 하선 → KE644 22:30 창이 T4 출발 · 짐 보관 장소·낮 일정·공항 도착 목표 시각·이동수단 결정" },
   { id: "duty-free-order", label: "인터넷 면세점 주문", meta: "출국 전 주문 · 인천 T2 인도장 위치·수령 가능 시간 확인" },
   { id: "travel-esim", label: "해외 eSIM 신청", meta: "싱가포르 + 1/2 말레이시아 랑카위 지원 확인 · 사용 기간·데이터 용량·개통 시점 확인 · 해상 통신은 별도" },
   { id: "passport", label: "여권 유효기간 확인", meta: "4권 모두 확인 완료 · 갱신 불필요" },
