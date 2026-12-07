@@ -54,7 +54,7 @@ export default function TravelExpenses() {
       </div>
       <div className="expense-pending">
         <h3>교통·선택 비용 <small>미예약 · 합계 제외</small></h3>
-        <ul><li>호텔 → 크루즈 터미널: Grab 또는 대형 차량 · 확정 PAT 12/31 12:30–12:45 도착 기준으로 견적 확인·예약</li><li>아동 조식: 선택 시 10세·8세 각각 S$17.50++/일 · 2명 합계 S$35++/일</li><li>추가 침대: 현재 예약에 추가되지 않음 · 필요할 때만 요금과 가능 여부 문의</li></ul>
+        <ul><li>12/30 창이 T4 → 두짓타니: Grab 사전예약 예정 · 12/26–27쯤 앱의 예약 가능 기간 재확인 · 현재 미예약·요금 미확정</li><li>호텔 → 크루즈 터미널: Grab 또는 대형 차량 · 확정 PAT 12/31 12:30–12:45 도착 기준으로 견적 확인·예약</li><li>아동 조식: 선택 시 10세·8세 각각 S$17.50++/일 · 2명 합계 S$35++/일</li><li>추가 침대: 현재 예약에 추가되지 않음 · 필요할 때만 요금과 가능 여부 문의</li></ul>
         <p>호텔 최신 답변 기준이며, ++는 서비스료·세금 별도입니다. 위 항목은 현재 추가 결제한 내역이 아닙니다.</p>
       </div>
       <p className="expense-footnote">결제 합계: {won(flightPaidTotal + hotel.paid + airportTransfer.paid)} + {usd(cruisePaidCents)}. 크루즈는 완납했으며, 영수증 통화인 USD로 표시했습니다. 실제 카드 원화 청구액을 확인하기 전에는 임의 환산해 합산하지 않습니다.</p>

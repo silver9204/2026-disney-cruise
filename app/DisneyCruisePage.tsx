@@ -449,6 +449,7 @@ const initialChecklist = [
   { id: "flight", label: "대한항공 왕복 항공권 발권 완료", meta: "9/13 결제 · 12/30 KE643 출국 · 1/4 KE644 출발, 1/5 귀국" },
   { id: "airport-outbound", label: "출국일 집 → 인천공항 콜밴 예약·결제 완료", meta: "2026.12.30 집 출발 10:30 · 인천 T2 · KE643 14:35 출발 · 왕복 총 220,000원 결제 완료" },
   { id: "airport-return", label: "귀국일 인천공항 → 집 콜밴 예약·결제 완료", meta: "2027.01.05 · 인천 T2 · KE644 05:45 도착 후 이용 · 귀국 픽업 시각 별도 확인" },
+  { id: "changi-hotel-grab", label: "12/26–27 · 창이 T4 → 두짓타니 Grab 사전예약", meta: "12/30 KE643 20:25 T4 도착 · T4 출발지 선택 가능 확인 · 앱에서 예약 가능 기간 재확인 후 예약 · 현재 미예약" },
   { id: "duty-free-order", label: "인터넷 면세점 주문", meta: "출국 전 주문 · 인천 T2 인도장 위치·수령 가능 시간 확인" },
   { id: "travel-esim", label: "해외 eSIM 신청", meta: "싱가포르 + 1/2 말레이시아 랑카위 지원 확인 · 사용 기간·데이터 용량·개통 시점 확인 · 해상 통신은 별도" },
   { id: "passport", label: "여권 유효기간 확인", meta: "4권 모두 확인 완료 · 갱신 불필요" },

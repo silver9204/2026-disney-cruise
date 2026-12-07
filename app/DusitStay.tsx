@@ -30,6 +30,13 @@ export default function DusitStay() {
         <div className="swissotel-links"><a href={hotel.confirmationUrl} target="_blank" rel="noreferrer">예약 원문 ↗</a><a href={hotel.propertyMessageUrl} target="_blank" rel="noreferrer">숙소 메시지 ↗</a><a href="https://www.dusit.com/dusitthani-laguna-singapore/" target="_blank" rel="noreferrer">호텔 공식 안내 ↗</a></div>
         <p className="swissotel-note">체크아웃: 숙소 메시지 12:00 / 예약 화면 11:00로 안내가 다름 · ++는 세금·수수료 별도</p>
       </article>
+      <article className="swissotel-stay" aria-labelledby="changi-transfer-title">
+        <span className="kicker">12/30 · CHANGI T4 → HOTEL</span>
+        <h3 id="changi-transfer-title">도착일 Grab 사전예약 예정</h3>
+        <p><strong>창이공항 T4 → 두짓타니 라구나 싱가포르</strong> · KE643 20:25 도착</p>
+        <p>Grab에서 T4 출발지 선택 가능을 확인했습니다. 현재 앱에서는 아직 예약 가능한 기간이 아니므로, 12/26–27쯤 예약 가능 여부를 다시 확인하고 사전예약합니다.</p>
+        <p>현재 미예약 · 픽업 시각·요금 미확정 · 입국·수하물 수령 시간과 가족 4명·캐리어 적재량을 고려해 차량을 선택합니다.</p>
+      </article>
       <article className="swissotel-stay" id="dusit-transport" aria-labelledby="port-transfer-title">
         <span className="kicker">12/31 · HOTEL → CRUISE</span>
         <h3 id="port-transfer-title">체크아웃 후 크루즈 터미널로</h3>
