@@ -2,6 +2,7 @@ import { flightPayments, airfareTotal, seatTotal, flightPaidTotal, won } from ".
 import { cruisePayments, cruisePaidCents, cruisePaymentStatementUrl, usd } from "./cruisePayments";
 import { hotelBooking as hotel } from "./hotelBooking";
 import { activityEstimatedTotal } from "./activityFees";
+import { airportTransfer } from "./airportTransfer";
 
 export default function TravelExpenses() {
   return (
@@ -15,6 +16,7 @@ export default function TravelExpenses() {
         <article><span>항공 · 4인 왕복 + 귀국 좌석</span><strong>{won(flightPaidTotal)}</strong><small>2026.09.13 결제 완료</small></article>
         <article><span>크루즈 · 4박</span><strong>{usd(cruisePaidCents)}</strong><small>전액 결제 완료 · 잔액 0</small></article>
         <article><span>숙박 · 두짓타니 1박</span><strong>{won(hotel.paid)}</strong><small>2026.09.17 결제 완료 · 세금 포함</small></article>
+        <article><span>교통 · 집 ↔ 인천공항 왕복 콜밴</span><strong>{won(airportTransfer.paid)}</strong><small>예약·결제 완료 · 12/30 집 출발 {airportTransfer.departureTime}</small></article>
       </div>
       <details className="expense-category">
         <summary>항공 상세 · {won(flightPaidTotal)}</summary>
@@ -39,6 +41,12 @@ export default function TravelExpenses() {
         <p>두짓타니 라구나 · 12/30–31 · 객실료 {won(hotel.roomCharge)} + 세금 {won(hotel.tax)} · 환불 불가</p>
         <a href={hotel.confirmationUrl} target="_blank" rel="noreferrer">예약·결제 원문 ↗</a>
       </details>
+      <details className="expense-category">
+        <summary>공항 콜밴 상세 · {won(airportTransfer.paid)}</summary>
+        <p>집 ↔ 인천공항 T2 왕복 · 예약·결제 완료</p>
+        <p>출국 {airportTransfer.outboundDate} 집 출발 {airportTransfer.departureTime} · 귀국 {airportTransfer.returnDate} KE644 05:45 도착 후 이용</p>
+        <p>왕복 총액이며, 귀국편 차량 픽업 시각은 별도 확인이 필요합니다.</p>
+      </details>
       <div className="expense-pending">
         <h3>예약 액티비티 <small>예상 비용 · 결제 합계 제외</small></h3>
         <p>코냑 테이스팅 2명 US$120 + 위스키 아틀리에 2명 US$200 + LAN11 가족 4명 US$536 = <strong>US${activityEstimatedTotal}</strong></p>
@@ -49,7 +57,7 @@ export default function TravelExpenses() {
         <ul><li>호텔 → 크루즈 터미널: Grab 또는 대형 차량 · 확정 PAT 12/31 12:30–12:45 도착 기준으로 견적 확인·예약</li><li>아동 조식: 선택 시 10세·8세 각각 S$17.50++/일 · 2명 합계 S$35++/일</li><li>추가 침대: 현재 예약에 추가되지 않음 · 필요할 때만 요금과 가능 여부 문의</li></ul>
         <p>호텔 최신 답변 기준이며, ++는 서비스료·세금 별도입니다. 위 항목은 현재 추가 결제한 내역이 아닙니다.</p>
       </div>
-      <p className="expense-footnote">결제 합계: {won(flightPaidTotal + hotel.paid)} + {usd(cruisePaidCents)}. 크루즈는 완납했으며, 영수증 통화인 USD로 표시했습니다. 실제 카드 원화 청구액을 확인하기 전에는 임의 환산해 합산하지 않습니다.</p>
+      <p className="expense-footnote">결제 합계: {won(flightPaidTotal + hotel.paid + airportTransfer.paid)} + {usd(cruisePaidCents)}. 크루즈는 완납했으며, 영수증 통화인 USD로 표시했습니다. 실제 카드 원화 청구액을 확인하기 전에는 임의 환산해 합산하지 않습니다.</p>
     </section>
   );
 }

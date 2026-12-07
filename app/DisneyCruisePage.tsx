@@ -7,6 +7,7 @@ import TravelExpenses from "./TravelExpenses";
 import SwissotelStay from "./SwissotelStay";
 import DusitStay from "./DusitStay";
 import BookedActivities from "./BookedActivities";
+import { airportTransfer } from "./airportTransfer";
 
 const publicBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const assetPath = (path: string) => `${publicBasePath}${path}`;
@@ -446,8 +447,8 @@ function routeSegment(from: { lat: number; lng: number }, to: { lat: number; lng
 
 const initialChecklist = [
   { id: "flight", label: "대한항공 왕복 항공권 발권 완료", meta: "9/13 결제 · 12/30 KE643 출국 · 1/4 KE644 출발, 1/5 귀국" },
-  { id: "airport-outbound", label: "출국일 집 → 인천공항 교통편 결정", meta: "2026.12.30 · 인천 T2 · KE643 14:35 출발 · 이동수단·출발 시각 확정" },
-  { id: "airport-return", label: "귀국일 인천공항 → 집 교통편 결정", meta: "2027.01.05 · 인천 T2 · KE644 05:45 도착 · 이동수단 확정" },
+  { id: "airport-outbound", label: "출국일 집 → 인천공항 콜밴 예약·결제 완료", meta: "2026.12.30 집 출발 10:30 · 인천 T2 · KE643 14:35 출발 · 왕복 총 220,000원 결제 완료" },
+  { id: "airport-return", label: "귀국일 인천공항 → 집 콜밴 예약·결제 완료", meta: "2027.01.05 · 인천 T2 · KE644 05:45 도착 후 이용 · 귀국 픽업 시각 별도 확인" },
   { id: "duty-free-order", label: "인터넷 면세점 주문", meta: "출국 전 주문 · 인천 T2 인도장 위치·수령 가능 시간 확인" },
   { id: "travel-esim", label: "해외 eSIM 신청", meta: "싱가포르 + 1/2 말레이시아 랑카위 지원 확인 · 사용 기간·데이터 용량·개통 시점 확인 · 해상 통신은 별도" },
   { id: "passport", label: "여권 유효기간 확인", meta: "4권 모두 확인 완료 · 갱신 불필요" },
@@ -478,7 +479,7 @@ export default function DisneyCruisePage() {
   const [activeHotelSlides, setActiveHotelSlides] = useState<Record<string, number>>({});
   const [activeOnboard, setActiveOnboard] = useState<Record<string, number>>({ activities: 0, attractions: 0, restaurants: 0 });
   const [activeOnboardSlides, setActiveOnboardSlides] = useState<Record<string, number>>({});
-  const [checked, setChecked] = useState<Record<string, boolean>>({ flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true });
+  const [checked, setChecked] = useState<Record<string, boolean>>({ flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true, "airport-outbound": true, "airport-return": true });
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const days = useMemo(() => formatCountdown(), []);
 
@@ -487,7 +488,7 @@ export default function DisneyCruisePage() {
       const saved = window.localStorage.getItem("disney-cruise-checklist");
       if (saved) {
         const parsed = JSON.parse(saved) as Record<string, boolean>;
-        const timer = window.setTimeout(() => setChecked({ ...parsed, flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true }), 0);
+        const timer = window.setTimeout(() => setChecked({ ...parsed, flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true, "airport-outbound": true, "airport-return": true }), 0);
         return () => window.clearTimeout(timer);
       }
     } catch {
@@ -622,6 +623,7 @@ export default function DisneyCruisePage() {
             <a className="flight-source-link" href="#flight-documents">4명분 e-ticket·영수증 보기 ↗</a>
           </article>
         </div>
+        <div className="risk-note"><strong>공항 왕복 콜밴 · 예약·결제 완료</strong><span>12/30 집 출발 {airportTransfer.departureTime} → 인천 T2</span><span>1/5 KE644 05:45 도착 후 인천 T2 → 집</span><span>왕복 총 {won(airportTransfer.paid)} · 귀국 픽업 시각 별도 확인</span></div>
         <div className="risk-note"><strong>승선 전날 도착</strong><span>12/30 두짓타니 1박 예약 완료</span><span>12/31 항구 도착 12:30–12:45 · 현지 시간</span></div>
       </section>
 
