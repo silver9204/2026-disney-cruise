@@ -1,6 +1,7 @@
 import { flightPayments, airfareTotal, seatTotal, flightPaidTotal, won } from "./flightPayments";
 import { cruisePayments, cruisePaidCents, cruisePaymentStatementUrl, usd } from "./cruisePayments";
 import { hotelBooking as hotel } from "./hotelBooking";
+import { activityEstimatedTotal } from "./activityFees";
 
 export default function TravelExpenses() {
   return (
@@ -38,6 +39,11 @@ export default function TravelExpenses() {
         <p>두짓타니 라구나 · 12/30–31 · 객실료 {won(hotel.roomCharge)} + 세금 {won(hotel.tax)} · 환불 불가</p>
         <a href={hotel.confirmationUrl} target="_blank" rel="noreferrer">예약·결제 원문 ↗</a>
       </details>
+      <div className="expense-pending">
+        <h3>예약 액티비티 <small>예상 비용 · 결제 합계 제외</small></h3>
+        <p>코냑 테이스팅 2명 US$120 + 위스키 아틀리에 2명 US$200 + LAN11 가족 4명 US$536 = <strong>US${activityEstimatedTotal}</strong></p>
+        <p>예약은 완료했으며, 요금은 공개 자료로 계산한 예상액입니다. 실제 청구액·결제 여부는 아직 확인되지 않았습니다. <a href="#booked-activities">날짜별 일정·요금 근거 확인 ↗</a></p>
+      </div>
       <div className="expense-pending">
         <h3>교통·선택 비용 <small>미예약 · 합계 제외</small></h3>
         <ul><li>호텔 → 크루즈 터미널: Grab 또는 대형 차량 · 확정 PAT 12/31 12:30–12:45 도착 기준으로 견적 확인·예약</li><li>아동 조식: 선택 시 10세·8세 각각 S$17.50++/일 · 2명 합계 S$35++/일</li><li>추가 침대: 현재 예약에 추가되지 않음 · 필요할 때만 요금과 가능 여부 문의</li></ul>

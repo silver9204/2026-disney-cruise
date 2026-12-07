@@ -70,6 +70,15 @@
 .booked-subtitle { margin: 5px 0 0; color: var(--ocean); font-size: .875rem; line-height: 1.6; }
 .booked-subtitle span { color: var(--muted); }
 .booked-description { margin: 12px 0 0; line-height: 1.7; }
+.booked-fee { margin-top: 14px; padding: 12px 14px; background: #f3f8f7; border-radius: 8px; }
+.booked-fee > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; font-size: .875rem; line-height: 1.6; }
+.booked-fee strong { color: var(--ocean); }
+.booked-fee small { display: block; margin-top: 4px; color: var(--muted); line-height: 1.7; }
+.booked-fee a, .booked-fee-total a { text-decoration: underline; text-underline-offset: 3px; }
+.booked-fee-total { margin-top: 20px; padding: 20px 22px; border: 1px solid #c4dedd; border-radius: 10px; background: white; }
+.booked-fee-total > strong { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; color: var(--ocean); font-size: 1.125rem; }
+.booked-fee-total p { margin: 10px 0 8px; font-size: .875rem; line-height: 1.7; }
+.booked-fee-total small { display: block; color: var(--muted); line-height: 1.8; }
 .booked-day-note { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid #e3ece9; color: var(--muted); font-size: .875rem; line-height: 1.6; }
 .booked-other-days { margin-top: 16px; border: 1px solid #d8e6e2; border-radius: 10px; background: #eaf2ef; padding: 0 22px; }
 .booked-other-days article { display: grid; grid-template-columns: 70px minmax(0, 1fr); align-items: baseline; gap: 16px; padding: 16px 0; }

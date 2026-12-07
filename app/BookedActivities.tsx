@@ -1,17 +1,19 @@
+import { activityFees, activityEstimatedTotal } from "./activityFees";
+
 const assetPath = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 const tastingSource = "https://disneycruise.disney.go.com/en-sg/onboard-activities/beverage-seminars-tastings/";
 
 const days = [
   {
-    date: "2026-12-31", label: "12/31 목", port: "싱가포르 · 승선", note: "PAT 12:30–12:45 · 최종 승선 16:00 · 출항 17:00",
+    date: "2026-12-31", label: "12/31 목", port: "싱가포르 · 승선", note: "PAT 12:30–12:45 · 최종 승선 16:00 · 출항 17:00", fee: activityFees.cognac,
     activity: { time: "22:00–23:00", title: "코냑 테이스팅", subtitle: "Cognac Tasting", guests: "성인 2명 · 18세 이상", description: "코냑의 향과 풍미를 알아보는 시음 세미나. 장소는 승선 후 앱에서 확인합니다.", image: "/images/booked-cognac.jpg", alt: "코냑이 담긴 테이스팅 잔 네 개", source: tastingSource, credit: "Disney · 공식 참고 사진" },
   },
   {
-    date: "2027-01-01", label: "1/1 금", port: "해상 · 새해 첫날", note: "테이스팅 장소와 새해 행사·불꽃놀이 시간을 승선 후 앱에서 확인",
+    date: "2027-01-01", label: "1/1 금", port: "해상 · 새해 첫날", note: "테이스팅 장소와 새해 행사·불꽃놀이 시간을 승선 후 앱에서 확인", fee: activityFees.whisky,
     activity: { time: "21:15–22:15", title: "위스키 아틀리에", subtitle: "The Whisky Atelier", guests: "성인 2명 · 18세 이상", description: "전문가와 함께 프리미엄 싱글 몰트와 희소 숙성 위스키의 향·풍미를 살펴보는 체험. 장소는 승선 후 안내됩니다.", image: "/images/booked-whisky.jpg", alt: "나무 테이블 위 위스키 잔 두 개", source: tastingSource, credit: "Disney · 공식 참고 사진" },
   },
   {
-    date: "2027-01-02", label: "1/2 토", port: "랑카위 · 말레이시아", note: "하선 가능 07:00 · 최종 승선 18:00",
+    date: "2027-01-02", label: "1/2 토", port: "랑카위 · 말레이시아", note: "하선 가능 07:00 · 최종 승선 18:00", fee: activityFees.langkawi,
     activity: { time: "09:00–13:45", title: "랑카위 케이블카", subtitle: "LAN11 · SkyWalk & SkyBridge", guests: "가족 4명", description: "크루즈 터미널에서 버스로 이동 후 SkyCab 익스프레스 레인 이용, Eagle’s Nest SkyWalk와 SkyBridge 관람. SkyGlide 티켓 포함이며, 운행 중단·긴 대기 시 계단을 이용합니다.", image: "/images/booked-langkawi.jpg", alt: "랑카위 열대우림 위 스카이브리지와 케이블카 전망", source: "https://www.expedia.com/Things-To-Do-In-Langkawi.d6126505.Travel-Guide-Activities", credit: "Expedia · 랑카위 SkyBridge" },
   },
   { date: "2027-01-03", label: "1/3 일", port: "해상", note: "My Plans에 추가 예약 액티비티 없음 · 선내 공연·놀이기구·휴식 시간으로 활용", activity: null },
@@ -24,7 +26,7 @@ export default function BookedActivities() {
       <div className="section-heading">
         <span className="kicker">MY PLANS · 2026.12.06 확인</span>
         <h2 id="booked-activities-title">예약 <em>일정</em></h2>
-        <p>디즈니 My Plans에서 확인한 3개 액티비티</p>
+        <p>디즈니 My Plans에서 확인한 3개 액티비티 · 날짜별 시간과 예상 요금</p>
       </div>
       <div className="booked-dining"><strong>12/31–1/3 매일 저녁</strong><span>17:45 메인 다이닝</span><span>20:15 공연</span><small>예약 화면의 배정 시간 · 식사는 약 15분 변동 가능, 공연명·정확한 시간은 승선 후 확인</small></div>
       <div className="booked-days">
@@ -36,11 +38,13 @@ export default function BookedActivities() {
               <div className="booked-title"><h3>{day.activity.title}</h3><strong>{day.activity.time}</strong></div>
               <p className="booked-subtitle">{day.activity.subtitle} <span>· {day.activity.guests}</span></p>
               <p className="booked-description">{day.activity.description}</p>
+              {day.fee && <div className="booked-fee"><div><span>{day.fee.unit}</span><strong>참여 인원 합계 US${day.fee.total}</strong></div><small>{day.fee.calculation}</small><small>{day.fee.basis} · <a href={day.fee.source} target="_blank" rel="noreferrer">{day.fee.sourceLabel} ↗</a></small></div>}
               <p className="booked-day-note">{day.note}</p>
             </div>
           </article>
         ))}
       </div>
+      <div className="booked-fee-total"><strong>예약 액티비티 예상 합계 <span>US${activityEstimatedTotal}</span></strong><p>코냑 US$120 + 위스키 US$200 + LAN11 US$536 · 요금 조사 2026.12.07</p><small>LAN11은 자녀 10세·8세 기준으로 계산했습니다. 10세부터 US$139가 적용됩니다. 테이스팅은 공개된 예약 사례 2곳에서 같은 요금을 확인했으며, 이번 항차의 확정 요금은 My Reservations에서 확인해야 합니다. 추가 세금·수수료가 있으면 최종 금액은 달라질 수 있습니다. <a href="https://www.globetrottingtravelblog.com/misc_blogpost_details/disney_adventure_booking_guide/" target="_blank" rel="noreferrer">테이스팅 요금 교차 확인 ↗</a></small></div>
       <div className="booked-other-days" aria-label="그 밖의 날짜">
         {days.filter((day) => !day.activity).map((day) => (
           <article key={day.date}>

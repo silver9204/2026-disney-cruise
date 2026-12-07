@@ -531,17 +531,17 @@ export default function DisneyCruisePage() {
         </button>
         <nav id="primary-navigation" className={mobileNavOpen ? "open" : ""} aria-label="주요 섹션" onClick={() => setMobileNavOpen(false)}>
           <a href="#voyage">항해 일정</a>
-          <a href="#booked-activities">예약 액티비티</a>
           <a href="#flights">항공</a>
-          <a href="#check-in">온라인 체크인</a>
-          <a href="#expenses">여행 경비</a>
           <a href="#hotels">호텔</a>
+          <a href="#check-in">온라인 체크인</a>
           <a href="#stateroom">객실</a>
+          <a href="#booked-activities">예약 액티비티</a>
           <a href="#activities">Activity</a>
           <a href="#attractions">Attraction</a>
           <a href="#restaurants">Restaurant</a>
           <a href="#pixie-dust">Pixie Dust</a>
           <a href="#checklist">체크리스트</a>
+          <a href="#expenses">여행 경비</a>
           <a className="mobile-doc-link" href="#documents">예약 문서</a>
         </nav>
         <a className="nav-cta" href="#documents">예약 문서</a>
@@ -600,8 +600,6 @@ export default function DisneyCruisePage() {
         </div>
       </section>
 
-      <BookedActivities />
-
       <section className="section flights-section" id="flights">
         <div className="section-heading">
           <span className="kicker light">CONFIRMED FLIGHTS</span>
@@ -626,52 +624,6 @@ export default function DisneyCruisePage() {
         </div>
         <div className="risk-note"><strong>승선 전날 도착</strong><span>12/30 두짓타니 1박 예약 완료</span><span>12/31 항구 도착 12:30–12:45 · 현지 시간</span></div>
       </section>
-
-      <section className="section checkin-section" id="check-in">
-        <div className="section-heading">
-          <span className="kicker">ONLINE CHECK-IN · SUBMITTED</span>
-          <h2>항구 도착 <em>12:30–12:45 확정</em></h2>
-          <p>2026.12.01 온라인 체크인 완료 메일과 Port Arrival Form 수신. 12/31 싱가포르 현지 시간 기준이며, 디즈니의 제출 서류 검토는 남아 있습니다.</p>
-        </div>
-        <div className="checkin-status"><span>12/31 · 현지 시간</span><strong>PAT 12:30–12:45</strong><small>탑승 그룹 14 · 집합 장소 A1 · 객실 15150 (06B) · 최종 승선 16:00 · 출항 17:00</small></div>
-        <div className="checkin-grid">
-          <article className="checkin-card featured">
-            <span className="checkin-number">01</span>
-            <small className="checkin-when">2026.12.01 · 제출 완료</small>
-            <h3>서류 검토 결과 대기</h3>
-            <p>온라인 체크인 제출은 완료됐습니다. 디즈니 검토 후 승선 준비 완료 여부나 추가 자료 요청을 출항일에 가까워지면 이메일로 안내합니다.</p>
-            <strong className="checkin-action">할 일 · 이메일·Navigator 앱에서 검토 상태 확인</strong>
-          </article>
-          <article className="checkin-card">
-            <span className="checkin-number">02</span>
-            <small className="checkin-when">승선 당일 직접 소지</small>
-            <h3>가족 4명 여행 서류 원본</h3>
-            <p>온라인 체크인에 제출한 여권 등 신분·여행 서류 원본을 모두 가져갑니다. 필요한 서류가 없으면 승선할 수 없습니다.</p>
-            <strong className="checkin-action">할 일 · 위탁 수하물에 넣지 않고 직접 휴대</strong>
-          </article>
-          <article className="checkin-card">
-            <span className="checkin-number">03</span>
-            <small className="checkin-when">12/31 · 싱가포르 현지 시간</small>
-            <h3>12:30–12:45 항구 도착</h3>
-            <p>PAT는 항구 도착 시간이며 실제 승선 시간과는 별도입니다. 탑승 그룹은 <b>14</b>, 안전 집합 장소(Assembly Station)는 <b>A1</b>입니다.</p>
-            <strong className="checkin-action">할 일 · 이 시간대에 맞춰 호텔 픽업 시각 결정</strong>
-          </article>
-          <article className="checkin-card">
-            <span className="checkin-number">04</span>
-            <small className="checkin-when">Drive 보관 완료 · 당일 제시</small>
-            <h3>Port Arrival Form 보관</h3>
-            <p><a href={portArrivalFormUrl} target="_blank" rel="noreferrer">Port Arrival Form PDF</a>를 Google Drive에 보관했습니다. 승선 당일 스마트폰에서 PDF를 열어 QR코드를 제시합니다.</p>
-            <strong className="checkin-action">완료 · Google Drive 보관</strong>
-          </article>
-        </div>
-        <div className="checkin-followup">
-          <div><span>그 다음</span><strong>호텔 → Marina Bay Cruise Centre 이동 예약</strong><small>12:30–12:45 도착에 맞춰 두짓타니 체크아웃·배차·짐 싣기 시간을 정합니다. 차량은 아직 예약하지 않았습니다.</small></div>
-          <div><span>도착 안내</span><strong>선택한 PAT 시간대에 도착</strong><small>일찍 도착하면 그늘·좌석·편의시설이 제한된 공간에서 대기할 수 있다고 Form에 안내되어 있습니다.</small></div>
-        </div>
-        <div className="checkin-sources"><span>공식 안내</span><a href="https://disneycruise.disney.go.com/en-as/why-cruise-disney/know-before-you-go/kbyg-olci-open/" target="_blank" rel="noreferrer">Online Check-In ↗</a><a href="https://disneycruise.disney.go.com/en-au/ships/adventure/disney-adventure-pre-arrival/" target="_blank" rel="noreferrer">Disney Adventure 사전 준비 ↗</a></div>
-      </section>
-
-      <TravelExpenses />
 
       <section className="section hotel-section" id="hotels">
         <div className="section-heading hotel-heading">
@@ -824,6 +776,50 @@ export default function DisneyCruisePage() {
 
       </section>
 
+      <section className="section checkin-section" id="check-in">
+        <div className="section-heading">
+          <span className="kicker">ONLINE CHECK-IN · SUBMITTED</span>
+          <h2>항구 도착 <em>12:30–12:45 확정</em></h2>
+          <p>2026.12.01 온라인 체크인 완료 메일과 Port Arrival Form 수신. 12/31 싱가포르 현지 시간 기준이며, 디즈니의 제출 서류 검토는 남아 있습니다.</p>
+        </div>
+        <div className="checkin-status"><span>12/31 · 현지 시간</span><strong>PAT 12:30–12:45</strong><small>탑승 그룹 14 · 집합 장소 A1 · 객실 15150 (06B) · 최종 승선 16:00 · 출항 17:00</small></div>
+        <div className="checkin-grid">
+          <article className="checkin-card featured">
+            <span className="checkin-number">01</span>
+            <small className="checkin-when">2026.12.01 · 제출 완료</small>
+            <h3>서류 검토 결과 대기</h3>
+            <p>온라인 체크인 제출은 완료됐습니다. 디즈니 검토 후 승선 준비 완료 여부나 추가 자료 요청을 출항일에 가까워지면 이메일로 안내합니다.</p>
+            <strong className="checkin-action">할 일 · 이메일·Navigator 앱에서 검토 상태 확인</strong>
+          </article>
+          <article className="checkin-card">
+            <span className="checkin-number">02</span>
+            <small className="checkin-when">승선 당일 직접 소지</small>
+            <h3>가족 4명 여행 서류 원본</h3>
+            <p>온라인 체크인에 제출한 여권 등 신분·여행 서류 원본을 모두 가져갑니다. 필요한 서류가 없으면 승선할 수 없습니다.</p>
+            <strong className="checkin-action">할 일 · 위탁 수하물에 넣지 않고 직접 휴대</strong>
+          </article>
+          <article className="checkin-card">
+            <span className="checkin-number">03</span>
+            <small className="checkin-when">12/31 · 싱가포르 현지 시간</small>
+            <h3>12:30–12:45 항구 도착</h3>
+            <p>PAT는 항구 도착 시간이며 실제 승선 시간과는 별도입니다. 탑승 그룹은 <b>14</b>, 안전 집합 장소(Assembly Station)는 <b>A1</b>입니다.</p>
+            <strong className="checkin-action">할 일 · 이 시간대에 맞춰 호텔 픽업 시각 결정</strong>
+          </article>
+          <article className="checkin-card">
+            <span className="checkin-number">04</span>
+            <small className="checkin-when">Drive 보관 완료 · 당일 제시</small>
+            <h3>Port Arrival Form 보관</h3>
+            <p><a href={portArrivalFormUrl} target="_blank" rel="noreferrer">Port Arrival Form PDF</a>를 Google Drive에 보관했습니다. 승선 당일 스마트폰에서 PDF를 열어 QR코드를 제시합니다.</p>
+            <strong className="checkin-action">완료 · Google Drive 보관</strong>
+          </article>
+        </div>
+        <div className="checkin-followup">
+          <div><span>그 다음</span><strong>호텔 → Marina Bay Cruise Centre 이동 예약</strong><small>12:30–12:45 도착에 맞춰 두짓타니 체크아웃·배차·짐 싣기 시간을 정합니다. 차량은 아직 예약하지 않았습니다.</small></div>
+          <div><span>도착 안내</span><strong>선택한 PAT 시간대에 도착</strong><small>일찍 도착하면 그늘·좌석·편의시설이 제한된 공간에서 대기할 수 있다고 Form에 안내되어 있습니다.</small></div>
+        </div>
+        <div className="checkin-sources"><span>공식 안내</span><a href="https://disneycruise.disney.go.com/en-as/why-cruise-disney/know-before-you-go/kbyg-olci-open/" target="_blank" rel="noreferrer">Online Check-In ↗</a><a href="https://disneycruise.disney.go.com/en-au/ships/adventure/disney-adventure-pre-arrival/" target="_blank" rel="noreferrer">Disney Adventure 사전 준비 ↗</a></div>
+      </section>
+
       <section className="section room-section" id="stateroom">
         <div className="section-heading centered">
           <span className="kicker">YOUR STATEROOM</span>
@@ -900,6 +896,8 @@ export default function DisneyCruisePage() {
           </div>
         </div>
       </section>
+
+      <BookedActivities />
 
       <section className="legacy-onboard" id="onboard-guide" aria-hidden="true">
         <div className="onboard-heading">
@@ -1123,6 +1121,8 @@ export default function DisneyCruisePage() {
         </div>
         <p className="storage-note">체크 상태는 이 브라우저에만 저장됩니다.</p>
       </section>
+
+      <TravelExpenses />
 
       <section className="section docs-section" id="documents">
         <div className="section-heading centered">
