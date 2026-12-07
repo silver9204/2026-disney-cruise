@@ -453,6 +453,12 @@ em { color: var(--ocean); font-family: var(--font-display), Georgia, serif; font
 .swissotel-rate-grid small, .swissotel-rate-grid span { font-size: .875rem; }
 .swissotel-plan ul, .swissotel-plan ol { padding-left: 22px; }
 .swissotel-plan li { margin: 12px 0; overflow-wrap: anywhere; }
+.grab-transfer-list { margin: 16px 0; }
+.grab-transfer-list > section { padding: 16px 0; }
+.grab-transfer-list > section + section { border-top: 1px solid #dce6e4; }
+.grab-transfer-list h4 { margin: 0 0 8px; font-size: 1.1rem; }
+.swissotel-plan .grab-transfer-estimate { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0; color: #17636a; }
+.grab-transfer-list p { overflow-wrap: anywhere; }
 .swissotel-note { color: #586c76; font-size: .875rem; line-height: 1.7; }
 .swissotel-callout { margin: 22px 0; padding: 18px; border-left: 3px solid var(--gold); background: #f0f5f5; }
 .swissotel-links { display: flex; flex-wrap: wrap; gap: 12px 22px; }
