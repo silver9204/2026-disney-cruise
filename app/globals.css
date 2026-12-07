@@ -1153,3 +1153,15 @@ footer { font-size: 12px; }
   .venue-row { grid-template-columns: 49px minmax(0, 1fr); }
   .venue-row > em { display: none; }
 }
+
+/* Deck and longitudinal position on every onboard venue card. */
+.explorer-location-key { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin: -14px 0 22px; color: var(--muted); font-size: .75rem; line-height: 1.6; }
+.explorer-location-key a { color: var(--ocean); text-decoration: underline; text-underline-offset: 3px; }
+.attraction .explorer-location-key { color: #b9d3dc; }
+.attraction .explorer-location-key a { color: #a7e4e4; }
+.venue-locations { display: grid; gap: 5px; margin: 4px 0 7px; }
+.venue-location { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; }
+.venue-location-badge { display: inline-block; padding: 3px 7px; border-radius: 4px; background: #e6f1f0; color: #175b65; font-size: 11px; font-weight: 750; line-height: 1.5; }
+.venue-location-name { color: #586c76; font-size: 10px; line-height: 1.5; }
+.attraction .explorer-list button:not(.active) .venue-location-badge { background: #244d60; color: #b8eeee; }
+.attraction .explorer-list button:not(.active) .venue-location-name { color: #b9d3dc; }
