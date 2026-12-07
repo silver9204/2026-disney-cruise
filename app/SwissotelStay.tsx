@@ -14,7 +14,7 @@ export default function SwissotelStay() {
         </div>
         <p>2026.12.30 체크인 → 12.31 체크아웃 · 성인 2명 + 어린이 2명(8·10세) · 객실 1개. 마리나 베이 수변 바로 앞은 아닌 시티홀 지역으로, 에스플러네이드까지 도보 8–10분입니다.</p>
         <div className="swissotel-rate-grid">
-          <div className="recommended"><small>무료취소 요금 · 추천</small><strong>₩679,195</strong><span>12/28 전 취소 가능 · 나중에 결제</span></div>
+          <div className="recommended"><small>무료취소 요금</small><strong>₩679,195</strong><span>12/28 전 취소 가능 · 나중에 결제</span></div>
           <div><small>환불 불가 요금</small><strong>₩640,678</strong><span>무료취소 요금과 차이 ₩38,517</span></div>
         </div>
         <ul className="swissotel-room-facts">
@@ -38,7 +38,7 @@ export default function SwissotelStay() {
             <li><strong>차량 이동 약 20–30분:</strong> 호텔 공식 안내 기준이며 택시 대기시간은 제외. 일반 택시는 계획용으로 S$40–60을 잡고, 실제 미터 또는 앱 견적을 확인합니다.</li>
             <li><strong>Grab 등 앱 호출:</strong> 배차 후 앱에 표시된 T4 Arrival / Ride-Hailing 픽업 지점으로 이동. 일반 택시 줄과 혼동하지 않도록 확인하세요.</li>
           </ul>
-          <div className="swissotel-callout"><strong>가족 4명 + 캐리어는 차량 크기부터</strong><p>짐이 많으면 일반 세단에 모두 싣지 못할 수 있습니다. T4 도착층 안내데스크 옆 24시간 Ground Transport Concierge에서 6인승 차량을 문의할 수 있으며, 공식 안내 가격은 편도 S$75입니다. 좌석 수가 짐 공간을 보장하지는 않으므로 캐리어 개수·크기도 알려주세요.</p></div>
+          <div className="swissotel-callout"><strong>차량 좌석·짐 적재량 확인</strong><p>짐이 많으면 일반 세단에 모두 싣지 못할 수 있습니다. T4 도착층 안내데스크 옆 24시간 Ground Transport Concierge에서 6인승 차량을 문의할 수 있으며, 공식 안내 가격은 편도 S$75입니다. 좌석 수가 짐 공간을 보장하지는 않으므로 캐리어 개수·크기도 알려주세요.</p></div>
           <div className="swissotel-links"><a href={airportGuide} target="_blank" rel="noreferrer">창이공항 공식 교통·요금 ↗</a><a href="https://www.swissotelthestamford.com/location/" target="_blank" rel="noreferrer">호텔 위치·차량 진입 ↗</a><a href={directions("Changi Airport Terminal 4, Singapore", hotelAddress)} target="_blank" rel="noreferrer">T4 → 호텔 Google Maps ↗</a></div>
         </article>
         <article>
@@ -51,7 +51,7 @@ export default function SwissotelStay() {
             <li><strong>체크아웃:</strong> 배정받은 PAT 약 45–60분 전부터 체크아웃과 차량 준비를 시작합니다.</li>
             <li><strong>항구 도착:</strong> 확정 PAT인 12/31 12:30–12:45(싱가포르 현지)에 맞춥니다. 항구 체크인과 실제 승선은 별도입니다.</li>
           </ol>
-          <div className="swissotel-callout"><strong>목적지 이름을 끝까지 확인</strong><p>Marina Bay Sands나 Marina South Pier가 아닌 <b>Marina Bay Cruise Centre</b>입니다. 스위소텔 출발 디즈니 셔틀은 확정하지 않았으며, 이 계획은 개별 택시·차량호출 기준입니다.</p></div>
+          <div className="swissotel-callout"><strong>목적지: Marina Bay Cruise Centre</strong><p>Marina Bay Sands나 Marina South Pier가 아닌 <b>Marina Bay Cruise Centre</b>입니다. 스위소텔 출발 디즈니 셔틀은 확정하지 않았으며, 이 계획은 개별 택시·차량호출 기준입니다.</p></div>
           <div className="swissotel-links"><a href={directions(hotelAddress, "Marina Bay Cruise Centre Singapore, 61 Marina Coastal Drive")} target="_blank" rel="noreferrer">호텔 → 항구 Google Maps ↗</a><a href="https://disneycruise.disney.go.com/en-ca/guest-services/departure-port-address-parking/" target="_blank" rel="noreferrer">디즈니 공식 항구 안내 ↗</a><a href="https://disneycruise.disney.go.com/en/faq/preparing-for-cruise/boarding-time/" target="_blank" rel="noreferrer">PAT·승선 안내 ↗</a></div>
         </article>
       </div>

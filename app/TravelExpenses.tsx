@@ -45,17 +45,17 @@ export default function TravelExpenses() {
         <summary>공항 콜밴 상세 · {won(airportTransfer.paid)}</summary>
         <p>집 ↔ 인천공항 T2 왕복 · 예약·결제 완료</p>
         <p>출국 {airportTransfer.outboundDate} 집 출발 {airportTransfer.departureTime} · 귀국 {airportTransfer.returnDate} KE644 05:45 도착 후 이용</p>
-        <p>왕복 총액이며, 귀국편 차량 픽업 시각은 별도 확인이 필요합니다.</p>
+        <p>왕복 총액입니다. 귀국편 차량 픽업 시각은 별도로 확인하세요.</p>
       </details>
       <div className="expense-pending">
         <h3>예약 액티비티 <small>예상 비용 · 결제 합계 제외</small></h3>
         <p>코냑 테이스팅 2명 US$120 + 위스키 아틀리에 2명 US$200 + LAN11 가족 4명 US$536 = <strong>US${activityEstimatedTotal}</strong></p>
-        <p>예약은 완료했으며, 요금은 공개 자료로 계산한 예상액입니다. 실제 청구액·결제 여부는 아직 확인되지 않았습니다. <a href="#booked-activities">날짜별 일정·요금 근거 확인 ↗</a></p>
+        <p>예약 완료 · 공개 요금으로 계산한 예상액입니다. 실제 청구액과 결제 여부는 미확인입니다. <a href="#booked-activities">날짜별 일정·요금 근거 확인 ↗</a></p>
       </div>
       <div className="expense-pending">
         <h3>교통·선택 비용 <small>미예약 · 합계 제외</small></h3>
         <ul><li>12/30 창이 T4 → 두짓타니: Grab 사전예약 예정 · 12/26–27쯤 앱의 예약 가능 기간 재확인 · 현재 미예약·요금 미확정</li><li>호텔 → 크루즈 터미널: Grab 또는 대형 차량 · 확정 PAT 12/31 12:30–12:45 도착 기준으로 견적 확인·예약</li><li>아동 조식: 선택 시 10세·8세 각각 S$17.50++/일 · 2명 합계 S$35++/일</li><li>추가 침대: 현재 예약에 추가되지 않음 · 필요할 때만 요금과 가능 여부 문의</li></ul>
-        <p>호텔 최신 답변 기준이며, ++는 서비스료·세금 별도입니다. 위 항목은 현재 추가 결제한 내역이 아닙니다.</p>
+        <p>아동 조식 요금의 ++는 서비스료·세금 별도라는 뜻입니다. 위 항목은 결제 합계에 포함하지 않았습니다.</p>
       </div>
       <p className="expense-footnote">결제 합계: {won(flightPaidTotal + hotel.paid + airportTransfer.paid)} + {usd(cruisePaidCents)}. 크루즈는 완납했으며, 영수증 통화인 USD로 표시했습니다. 실제 카드 원화 청구액을 확인하기 전에는 임의 환산해 합산하지 않습니다.</p>
     </section>

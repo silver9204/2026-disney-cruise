@@ -13,8 +13,8 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Disney Adventure 2026 · Family Voyage Planner",
-  description: "2026 Disney Adventure 싱가포르 크루즈 가족 여행 대시보드",
+  title: "Disney Adventure 2026–2027 · 가족 여행 일정",
+  description: "2026년 12월 30일–2027년 1월 5일 가족 여행 일정, 예약 내역과 준비 목록",
 };
 
 export const dynamic = "force-static";

@@ -83,13 +83,13 @@ const valueHotels = [
     name: "Pan Pacific Singapore",
     area: "MARINA BAY · PROMENADE",
     image: "/images/hotel-pan-pacific.jpg",
-    badge: "동선 추천",
+    badge: "마리나 베이",
     price: "₩1,087,451",
     total: "₩1,303,854",
     score: "9.4 / 10",
     mrt: "Promenade MRT 도보 3분",
     port: "터미널 택시 약 10–15분",
-    note: "마리나 베이 관광과 승선일 이동을 함께 잡기 좋은 시내형 5성급.",
+    note: "마리나 베이에 있는 5성급 호텔. 크루즈 터미널까지 택시로 약 10–15분.",
     official: "https://www.panpacific.com/en/hotels-and-resorts/pp-marina/rooms.html",
     hotels: "https://kr.hotels.com/ho126334/paen-peosipig-sing-gapoleu-sg-clean-sing-gapoleu-sing-gapoleu/?chkin=2026-12-30&chkout=2026-12-31&rm1=a2%3Ac8%3Ac10&currency=KRW",
   },
@@ -103,7 +103,7 @@ const valueHotels = [
     score: "9.4 / 10",
     mrt: "Telok Ayer MRT 도보 3분",
     port: "터미널 택시 약 5–10분",
-    note: "Lau Pa Sat 옆의 감각적인 부티크 호텔. 크루즈 터미널과 가장 가까운 축에 속합니다.",
+    note: "Lau Pa Sat 옆 부티크 호텔. 크루즈 터미널까지 택시로 약 5–10분.",
     official: "https://www.qthotels.com/singapore/",
     hotels: "https://kr.hotels.com/ho438184/so-sing-gapoleu-sing-gapoleu-sing-gapoleu/?chkin=2026-12-30&chkout=2026-12-31&rm1=a2%3Ac8%3Ac10&currency=KRW",
   },
@@ -117,7 +117,7 @@ const valueHotels = [
     score: "9.0 / 10",
     mrt: "Orchard MRT 도보 7분",
     port: "터미널 택시 약 15–20분",
-    note: "두 개의 수영장과 식민지풍 건물이 강점인 오차드 헤리티지 호텔. 조용히 쉬는 하루에 잘 맞습니다.",
+    note: "수영장 2개와 식민지 시대 건물이 있는 오차드 지역 호텔.",
     official: "https://www.goodwoodparkhotel.com/rooms-suites",
     hotels: "https://kr.hotels.com/ho115869/gus-udeu-pakeu-hotel-sg-clean-sing-gapoleu-sing-gapoleu/?chkin=2026-12-30&chkout=2026-12-31&rm1=a2%3Ac8%3Ac10&currency=KRW",
   },
@@ -125,13 +125,13 @@ const valueHotels = [
     name: "Fairmont Singapore",
     area: "CIVIC DISTRICT · CITY HALL",
     image: "/images/fairmont-family.jpg",
-    badge: "균형 추천",
+    badge: "시티홀",
     price: "₩858,021",
     total: "₩1,028,767",
     score: "9.4 / 10",
     mrt: "Esplanade MRT 도보 2분",
     port: "터미널 택시 약 10–15분",
-    note: "Raffles City와 연결돼 식사·쇼핑·관광이 편합니다. 하루 시내 일정의 균형이 가장 좋습니다.",
+    note: "Raffles City와 연결된 호텔. 시티홀·에스플러네이드 주변 식당과 쇼핑몰을 이용할 수 있습니다.",
     official: "https://www.fairmont-singapore.com/rooms-suites/",
     hotels: "https://kr.hotels.com/ho105367/peeomonteu-sing-gapoleu-sg-clean-sing-gapoleu-sing-gapoleu/?chkin=2026-12-30&chkout=2026-12-31&rm1=a2%3Ac8%3Ac10&currency=KRW",
   },
@@ -139,13 +139,13 @@ const valueHotels = [
     name: "JEN Singapore Orchardgateway",
     area: "ORCHARD · SOMERSET",
     image: "/images/hotel-jen-orchard.jpg",
-    badge: "쇼핑 추천",
+    badge: "서머싯",
     price: "₩837,094",
     total: "₩1,003,675",
     score: "9.4 / 10",
     mrt: "Somerset MRT 도보 1분",
     port: "터미널 택시 약 15–20분",
-    note: "오차드 중심과 바로 연결되고 루프톱 풀이 강점. 관광 비중이 큰 전박에 잘 맞습니다.",
+    note: "Somerset MRT와 연결된 호텔. 옥상 수영장이 있습니다.",
     official: "https://www.shangri-la.com/singapore/jenshingaporeorchardgateway/rooms-suites/",
     hotels: "https://kr.hotels.com/ho474747/jen-sing-gapoleu-ochadeugeiteuwei-bai-syang-geulilla-sg-clean-sing-gapoleu-sing-gapoleu/?chkin=2026-12-30&chkout=2026-12-31&rm1=a2%3Ac8%3Ac10&currency=KRW",
   },
@@ -153,13 +153,13 @@ const valueHotels = [
     name: "The Capitol Kempinski Singapore",
     area: "CIVIC DISTRICT · CITY HALL",
     image: "/images/hotel-kempinski.jpg",
-    badge: "가격 추천",
+    badge: "시티홀",
     price: "₩789,732",
     total: "₩1,006,317",
     score: "9.2 / 10",
     mrt: "City Hall MRT 도보 3분",
     port: "터미널 택시 약 10–15분",
-    note: "헤리티지 건물과 넓은 객실이 장점. 새 후보 중 객실료가 가장 낮으면서 시내 동선은 유지됩니다.",
+    note: "시티홀 인근의 옛 건물을 개조한 호텔. 비교 당시 추가 후보 중 객실료가 가장 낮았습니다.",
     official: "https://www.kempinski.com/en/the-capitol-singapore/rooms-suites",
     hotels: "https://kr.hotels.com/ho528618/deo-kaepitol-kempinseuki-hotel-sing-gapoleu-sg-clean-sing-gapoleu-sing-gapoleu/?chkin=2026-12-30&chkout=2026-12-31&rm1=a2%3Ac8%3Ac10&currency=KRW",
   },
@@ -243,14 +243,14 @@ const hotelGroups = [
     id: "marina-cbd",
     name: "Marina Bay · CBD",
     korean: "마리나 베이 · 중심업무지구",
-    summary: "선착장까지 가장 짧은 5–15분 축. 승선일 이동을 단순하게 만들고 싶을 때 우선합니다.",
+    summary: "크루즈 터미널까지 택시로 약 5–15분.",
     color: "#efb94f",
     point: { lat: 1.2828, lng: 103.854 },
     hotels: [
       {
-        name: "The Westin Singapore", area: "MARINA BAY CBD · 5 STAR", image: "/images/hotel-westin.jpg", badge: "최단 동선",
+        name: "The Westin Singapore", area: "MARINA BAY CBD · 5 STAR", image: "/images/hotel-westin.jpg", badge: "항구 인근",
         price: "₩1,309,612", total: "₩1,570,226", score: "9.2 / 10", mrt: "Shenton Way MRT 인접", port: "터미널 택시 약 5–10분",
-        note: "기존 후보 중 승선 터미널 접근이 가장 짧고, 도심 이동도 편한 동선 우선형 호텔입니다.",
+        note: "Shenton Way MRT 인근. 크루즈 터미널까지 택시로 약 5–10분.",
         official: "https://www.marriott.com/en-us/hotels/sinwi-the-westin-singapore/rooms/", hotels: hotelMapOptions[1].hotels,
       },
       valueHotels[0],
@@ -261,7 +261,7 @@ const hotelGroups = [
     id: "civic",
     name: "Civic District",
     korean: "시빅 디스트릭트 · 시티홀",
-    summary: "마리나 베이 관광과 오차드 사이의 균형점. 짧은 전박에 걷기·식사·관광을 모두 넣기 좋습니다.",
+    summary: "시티홀·Raffles City 주변. 마리나 베이와 오차드 사이에 위치합니다.",
     color: "#39aeb6",
     point: { lat: 1.2942, lng: 103.8514 },
     hotels: [valueHotels[3], valueHotels[5]],
@@ -270,26 +270,26 @@ const hotelGroups = [
     id: "orchard",
     name: "Orchard · Tanglin",
     korean: "오차드 · 탕린",
-    summary: "선착장까지 15–20분으로 조금 더 멀지만, 쇼핑과 호텔 휴식에 가장 강한 구역입니다.",
+    summary: "오차드 쇼핑가와 탕린 지역. 크루즈 터미널까지 택시로 약 15–20분.",
     color: "#d97876",
     point: { lat: 1.3047, lng: 103.827 },
     hotels: [
       {
-        name: "Conrad Singapore Orchard", area: "TANGLIN · ORCHARD · 5 STAR", image: "/images/hotel-conrad-orchard.jpg", badge: "여유형",
+        name: "Conrad Singapore Orchard", area: "TANGLIN · ORCHARD · 5 STAR", image: "/images/hotel-conrad-orchard.jpg", badge: "탕린 지역",
         price: "₩1,138,007", total: "₩1,364,471", score: "9.2 / 10", mrt: "Orchard Boulevard 인근", port: "터미널 택시 약 15–20분",
-        note: "조용한 Tanglin 구역과 넉넉한 공용 공간이 강점인 휴식 중심 후보입니다.",
+        note: "Tanglin 지역에 있으며 수영장과 아트리움이 있습니다.",
         official: "https://www.hilton.com/en/hotels/sinodci-conrad-singapore-orchard/rooms/", hotels: hotelMapOptions[0].hotels,
       },
       {
         name: "The St. Regis Singapore", area: "TANGLIN · ORCHARD · 5 STAR", image: "/images/hotel-st-regis.jpg", badge: "리노베이션",
         price: "₩1,310,713", total: "₩1,571,544", score: "9.2 / 10", mrt: "Orchard Boulevard 인근", port: "터미널 택시 약 15–20분",
-        note: "새롭게 단장한 객실과 버틀러 서비스, Botanic Gardens 접근성이 강점입니다.",
+        note: "리노베이션한 객실과 버틀러 서비스. Botanic Gardens 인근에 위치합니다.",
         official: "https://www.marriott.com/en-us/hotels/sinxr-the-st-regis-singapore/rooms/", hotels: hotelMapOptions[2].hotels,
       },
       {
-        name: "Four Seasons Singapore", area: "ORCHARD BOULEVARD · 5 STAR", image: "/images/hotel-four-seasons.jpg", badge: "가족 럭셔리",
+        name: "Four Seasons Singapore", area: "ORCHARD BOULEVARD · 5 STAR", image: "/images/hotel-four-seasons.jpg", badge: "가족 서비스",
         price: "₩1,486,943", total: "₩1,782,844", score: "9.6 / 10", mrt: "Orchard Boulevard MRT 인근", port: "터미널 택시 약 15–20분",
-        note: "가족 서비스와 높은 평점이 강점인 호텔 중심 전박 후보입니다.",
+        note: "Orchard Boulevard에 있는 호텔. 비교 당시 고객 평점 9.6/10.",
         official: "https://www.fourseasons.com/singapore/accommodations/", hotels: hotelMapOptions[3].hotels,
       },
       valueHotels[2],
@@ -304,35 +304,35 @@ const onboardExplorers = [
   {
     id: "activities",
     eyebrow: "01 · ACTIVITY",
-    title: "공연·키즈 클럽·성인 웰니스",
-    intro: "공연 · 키즈 클럽 · 성인 웰니스 — 운영시간은 Navigator 앱에서 확인",
+    title: "공연·키즈 클럽·스파",
+    intro: "운영시간과 공연 일정은 Navigator 앱에서 확인",
     source: "https://disneycruise.disney.go.com/en-eu/ships/adventure/entertainment/",
-    sourceLabel: "공식 Entertainment 안내",
+    sourceLabel: "디즈니 공식 공연 안내",
     tone: "activity",
     items: [
-      { title: "Disney Seas the Adventure", meta: "Walt Disney Theatre · INCLUDED", image: "/images/activity-disney-seas.jpg", alt: "Disney Seas the Adventure 무대 공연", description: "미키와 친구들이 이끄는 시그니처 환영 공연. 첫날 또는 항해 초반 관람 우선순위입니다.", images: [
+      { title: "Disney Seas the Adventure", meta: "Walt Disney Theatre · INCLUDED", image: "/images/activity-disney-seas.jpg", alt: "Disney Seas the Adventure 무대 공연", description: "미키와 친구들이 출연하는 무대 공연. 공연 날짜와 시간은 앱에서 확인합니다.", images: [
         { src: "/images/activity-disney-seas.jpg", alt: "Disney Adventure에서 공연 중인 Disney Seas the Adventure 피날레", kind: "DISNEY ADVENTURE", caption: "미키와 친구들이 한 무대에 모이는 실제 피날레" },
         { src: "/images/activity-seas-crush.jpg", alt: "Disney Seas the Adventure에서 Goofy와 Crush가 만나는 장면", kind: "SHOW SCENE", caption: "Goofy가 Crush에게 흐름을 타는 법을 배우는 Finding Nemo 장면" },
-        { src: "/images/activity-theatre-1.jpeg", alt: "Disney Adventure Walt Disney Theatre의 객석과 무대", kind: "ACTUAL THEATRE", caption: "공연 시작 전 확인하는 실제 Walt Disney Theatre의 객석·무대 전경" },
+        { src: "/images/activity-theatre-1.jpeg", alt: "Disney Adventure Walt Disney Theatre의 객석과 무대", kind: "ACTUAL THEATRE", caption: "Walt Disney Theatre의 객석과 무대" },
       ] },
       { title: "Remember", meta: "WALL-E & EVE · INCLUDED", image: "/images/activity-remember.jpg", alt: "WALL-E와 EVE가 등장하는 Remember 공연", description: "WALL-E가 EVE의 기억을 되살리는 Disney Adventure 오리지널 뮤지컬입니다.", images: [
         { src: "/images/activity-remember.jpg", alt: "Remember 공연의 WALL-E와 EVE 피날레", kind: "OFFICIAL PHOTO", caption: "WALL-E와 EVE, 디즈니 캐릭터가 함께하는 피날레" },
-        { src: "/images/activity-remember-2.jpg", alt: "Remember 공연의 실제 무대", kind: "ACTUAL SHOW", caption: "화려한 조명과 캐릭터가 펼치는 실제 공연 장면" },
+        { src: "/images/activity-remember-2.jpg", alt: "Remember 공연의 실제 무대", kind: "ACTUAL SHOW", caption: "Remember 공연의 무대와 출연 캐릭터" },
         { src: "/images/activity-remember-3.jpg", alt: "Remember 공연 콘셉트 이미지", kind: "CONCEPT ART", caption: "WALL-E와 EVE를 중심으로 한 초기 무대 콘셉트" },
       ] },
-      { title: "Moana: Call of the Sea", meta: "Wayfinder Bay · LIVE", image: "/images/activity-moana.jpg", alt: "Wayfinder Bay에서 펼쳐지는 Moana Call of the Sea 공연", description: "수영장과 무대를 함께 쓰는 야외 라이브 쇼. 해질 무렵 Wayfinder Bay 동선과 묶기 좋습니다.", images: [
+      { title: "Moana: Call of the Sea", meta: "Wayfinder Bay · LIVE", image: "/images/activity-moana.jpg", alt: "Wayfinder Bay에서 펼쳐지는 Moana Call of the Sea 공연", description: "Wayfinder Bay의 수영장과 무대에서 진행하는 야외 공연입니다.", images: [
         { src: "/images/activity-moana.jpg", alt: "Wayfinder Bay 수면 위에서 공연하는 Moana Call of the Sea", kind: "ACTUAL SHOW", caption: "수면과 대형 스크린을 함께 활용하는 야외 공연" },
-        { src: "/images/activity-moana-2.jpg", alt: "Moana Call of the Sea 공연 시작 전 Wayfinder Bay 무대", kind: "ACTUAL STAGE", caption: "공연 로고와 수면 무대를 함께 볼 수 있는 시작 전 Wayfinder Bay" },
-        { src: "/images/activity-moana-3.jpg", alt: "Moana Call of the Sea 출연진과 무대", kind: "OFFICIAL PHOTO", caption: "Wayfinder Bay의 바다 배경과 어우러지는 무대" },
+        { src: "/images/activity-moana-2.jpg", alt: "Moana Call of the Sea 공연 시작 전 Wayfinder Bay 무대", kind: "ACTUAL STAGE", caption: "공연 시작 전 Wayfinder Bay의 스크린과 수면 무대" },
+        { src: "/images/activity-moana-3.jpg", alt: "Moana Call of the Sea 출연진과 무대", kind: "OFFICIAL PHOTO", caption: "Wayfinder Bay에서 진행하는 Moana 공연" },
       ] },
-      { title: "Oceaneer Club", meta: "AGES 3–10 · REGISTER", image: "/images/activity-oceaneer.jpg", alt: "Disney Adventure Oceaneer Club의 Toy Story 놀이 공간", description: "Toy Story·Marvel·공주 테마 공간을 자유롭게 오가는 어린이 전용 클럽. 첫날 등록과 오픈하우스 확인이 핵심입니다.", images: [
+      { title: "Oceaneer Club", meta: "AGES 3–10 · REGISTER", image: "/images/activity-oceaneer.jpg", alt: "Disney Adventure Oceaneer Club의 Toy Story 놀이 공간", description: "Toy Story·Marvel·공주 테마의 어린이 클럽. 이용 등록과 첫날 오픈하우스 시간을 확인합니다.", images: [
         { src: "/images/activity-oceaneer.jpg", alt: "Oceaneer Club의 Toy Story 캐릭터 놀이 공간", kind: "KIDS SPACE", caption: "Woody와 Jessie가 반기는 Andy’s Toy Box" },
-        { src: "/images/activity-oceaneer-2.jpg", alt: "Disney Adventure Oceaneer Club 내부", kind: "ACTUAL SPACE", caption: "게임과 체험 장치가 이어지는 실제 키즈 공간" },
+        { src: "/images/activity-oceaneer-2.jpg", alt: "Disney Adventure Oceaneer Club 내부", kind: "ACTUAL SPACE", caption: "Oceaneer Club의 게임과 체험 시설" },
         { src: "/images/activity-oceaneer-3.jpg", alt: "Oceaneer Club의 대형 블록과 슬라이드", kind: "KIDS SPACE", caption: "대형 Toy Story 소품과 슬라이드를 갖춘 놀이 구역" },
       ] },
-      { title: "Spa, Salon & Fitness", meta: "ADULT FOCUS · RESERVATION", image: "/images/activity-adult-spa.jpg", alt: "Disney Adventure의 성인 중심 스파 휴식 공간", description: "레인포레스트 휴식 공간, 스파 트리트먼트, 피트니스와 요가·사이클링을 묶은 성인 중심 웰니스 구역입니다.", images: [
+      { title: "Spa, Salon & Fitness", meta: "SPA & FITNESS · RESERVATION", image: "/images/activity-adult-spa.jpg", alt: "Disney Adventure의 성인 중심 스파 휴식 공간", description: "레인포레스트 휴식 공간, 스파, 피트니스 센터에서 요가·사이클링 등을 이용할 수 있습니다.", images: [
         { src: "/images/activity-adult-spa.jpg", alt: "Disney Adventure 레인포레스트 휴식 공간", kind: "ADULT WELLNESS", caption: "온열 라운저와 식물, 원형 창이 어우러진 레인포레스트 휴식 공간" },
-        { src: "/images/activity-adult-spa-treatment.jpg", alt: "Disney Adventure Opulence Spa의 트리트먼트 룸", kind: "SPA TREATMENT", caption: "따뜻한 우드 톤과 싱잉볼 테이블로 꾸민 Opulence Spa 트리트먼트 룸" },
+        { src: "/images/activity-adult-spa-treatment.jpg", alt: "Disney Adventure Opulence Spa의 트리트먼트 룸", kind: "SPA TREATMENT", caption: "Opulence Spa의 트리트먼트 룸과 싱잉볼 테이블" },
         { src: "/images/activity-adult-spa-3.webp", alt: "Disney Adventure 피트니스 센터", kind: "FITNESS", caption: "바다 전망 운동 기구와 요가·사이클링 프로그램을 갖춘 피트니스 센터" },
       ] },
     ],
@@ -341,35 +341,35 @@ const onboardExplorers = [
     id: "attractions",
     eyebrow: "02 · ATTRACTION",
     title: "상부 데크·테마 거리·성인 라운지",
-    intro: "어트랙션 · 수영장 · 라운지 — 이용 조건은 각 시설 안내 참고",
+    intro: "놀이기구·수영장·라운지의 위치와 이용 조건",
     source: "https://disneycruise.disney.go.com/en-ph/ships/adventure/themed-areas/",
-    sourceLabel: "공식 Themed Areas 안내",
+    sourceLabel: "디즈니 공식 테마 구역 안내",
     tone: "attraction",
     items: [
-      { title: "Marvel Landing", meta: "DECK 18–19 · TOP PICK", image: "/images/attraction-marvel.jpg", alt: "Disney Adventure Marvel Landing의 Ironcycle Test Run", description: "Ironcycle Test Run, Groot Galaxy Spin, Pym Quantum Racers가 모인 최상층 어트랙션 존입니다.", images: [
+      { title: "Marvel Landing", meta: "DECK 18–19 · RIDES", image: "/images/attraction-marvel.jpg", alt: "Disney Adventure Marvel Landing의 Ironcycle Test Run", description: "최상층에 Ironcycle Test Run, Groot Galaxy Spin, Pym Quantum Racers가 있습니다.", images: [
         { src: "/images/attraction-marvel.jpg", alt: "Ironcycle Test Run 콘셉트 이미지", kind: "CONCEPT ART", caption: "Iron Man 오토바이를 닮은 2인승 코스터" },
         { src: "/images/attraction-marvel-2.jpg", alt: "운행 중인 Ironcycle Test Run", kind: "ACTUAL RIDE", caption: "상부 데크 트랙을 달리는 실제 Ironcycle" },
         { src: "/images/attraction-marvel-3.jpg", alt: "Marvel Landing의 탑승 플랫폼", kind: "ACTUAL SPACE", caption: "Iron Man 조형물과 탑승 차량이 보이는 플랫폼" },
       ] },
-      { title: "Toy Story Place", meta: "DECK 17 · FAMILY", image: "/images/attraction-toy-story.jpg", alt: "Disney Adventure Toy Story Place 물놀이 공간", description: "워터 슬라이드와 스플래시 존, Pizza Planet을 한 동선으로 묶는 가족용 물놀이 구역입니다.", images: [
+      { title: "Toy Story Place", meta: "DECK 17 · FAMILY", image: "/images/attraction-toy-story.jpg", alt: "Disney Adventure Toy Story Place 물놀이 공간", description: "워터 슬라이드와 스플래시 존이 있는 가족 물놀이 구역. 인근에 Pizza Planet이 있습니다.", images: [
         { src: "/images/attraction-toy-story.jpg", alt: "Toy Story Place의 물놀이 공간", kind: "ACTUAL SPACE", caption: "Alien 조형물과 슬라이드가 모인 가족 물놀이 존" },
         { src: "/images/attraction-toy-2.jpg", alt: "Toy Story Place의 워터 슬라이드", kind: "ACTUAL SPACE", caption: "Woody와 Jessie 테마 슬라이드와 스플래시 패드" },
         { src: "/images/attraction-toy-3.jpg", alt: "밤에 빛나는 Flying Saucer Splash Zone", kind: "NIGHT VIEW", caption: "야간 조명 아래의 Flying Saucer Splash Zone" },
       ] },
-      { title: "Wayfinder Bay", meta: "DECK 10 · SUNSET", image: "/images/attraction-wayfinder.jpg", alt: "Disney Adventure Wayfinder Bay 수영장과 바다 전망", description: "Moana 테마의 풀·바·공연장이 결합된 선미 오픈데크. 일몰 시간대가 가장 잘 어울립니다.", images: [
-        { src: "/images/attraction-wayfinder.jpg", alt: "Wayfinder Bay의 수영장과 바다 전망", kind: "ACTUAL SPACE", caption: "선미 바다 전망을 바라보는 원형 풀과 계단식 좌석" },
+      { title: "Wayfinder Bay", meta: "DECK 10 · SUNSET", image: "/images/attraction-wayfinder.jpg", alt: "Disney Adventure Wayfinder Bay 수영장과 바다 전망", description: "선미 야외 데크에 있는 Moana 테마 수영장·바·공연장입니다.", images: [
+        { src: "/images/attraction-wayfinder.jpg", alt: "Wayfinder Bay의 수영장과 바다 전망", kind: "ACTUAL SPACE", caption: "선미 바다가 보이는 원형 풀과 계단식 좌석" },
         { src: "/images/attraction-wayfinder-2.jpg", alt: "Wayfinder Bay의 데크와 라운지", kind: "ACTUAL SPACE", caption: "낮 시간의 라운지 좌석과 오픈데크 전경" },
         { src: "/images/attraction-wayfinder-3.jpg", alt: "Wayfinder Bay의 계단식 좌석과 풀", kind: "ACTUAL SPACE", caption: "공연 관람석으로 바뀌는 풀 주변의 계단형 데크" },
       ] },
-      { title: "San Fransokyo Street", meta: "DECK 6–7 · INDOOR", image: "/images/attraction-san-fransokyo.jpg", alt: "Disney Adventure San Fransokyo Street의 네온 거리", description: "Big Hero Arcade와 Baymax Cinemas가 이어지는 실내 거리. 더운 낮의 피난 동선으로 좋습니다.", images: [
+      { title: "San Fransokyo Street", meta: "DECK 6–7 · INDOOR", image: "/images/attraction-san-fransokyo.jpg", alt: "Disney Adventure San Fransokyo Street의 네온 거리", description: "Big Hero Arcade와 Baymax Cinemas가 있는 실내 테마 거리입니다.", images: [
         { src: "/images/attraction-san-fransokyo.jpg", alt: "San Fransokyo Street의 네온 트롤리", kind: "ACTUAL SPACE", caption: "네온과 종이등으로 꾸민 San Fransokyo 실내 거리" },
         { src: "/images/attraction-sanfran-2.jpg", alt: "San Fransokyo Street의 Big Hero Arcade", kind: "ACTUAL SPACE", caption: "Big Hero Arcade 입구와 Baymax Cinemas 방향" },
         { src: "/images/attraction-sanfran-3.jpg", alt: "San Fransokyo Street의 Baymax", kind: "CHARACTER SPOT", caption: "Baymax를 가까이 만나는 캐릭터 포토 스팟" },
       ] },
-      { title: "Adult Lounges", meta: "EVENING · ADULT FOCUS", image: "/images/attraction-adult-lounge.jpg", alt: "Disney Adventure Buccaneer Bar", description: "Buccaneer Bar와 Tiana’s Bayou Lounge 등 칵테일·라이브 스포츠·대화를 중심으로 한 성인 지향 저녁 공간입니다.", images: [
+      { title: "Adult Lounges", meta: "BARS & LOUNGES", image: "/images/attraction-adult-lounge.jpg", alt: "Disney Adventure Buccaneer Bar", description: "Buccaneer Bar와 Tiana’s Bayou Lounge 등 음료를 마시거나 스포츠 중계를 볼 수 있는 라운지입니다.", images: [
         { src: "/images/attraction-adult-lounge.jpg", alt: "Disney Adventure Buccaneer Bar의 바 좌석", kind: "BUCCANEER BAR", caption: "Captain Hook 테마와 대형 현창, 스포츠 중계를 갖춘 Buccaneer Bar" },
-        { src: "/images/attraction-adult-lounge-2.jpg", alt: "Disney Adventure Tiana’s Bayou Lounge", kind: "TIANA’S BAYOU", caption: "뉴올리언스 분위기와 음료, 비녜를 즐기는 Tiana’s Bayou Lounge" },
-        { src: "/images/attraction-adult-lounge-3.jpg", alt: "Disney Adventure 성인 라운지의 칵테일 서비스", kind: "EVENING LOUNGE", caption: "아이들의 클럽 시간에 맞춰 짧게 즐기기 좋은 칵테일 라운지 동선" },
+        { src: "/images/attraction-adult-lounge-2.jpg", alt: "Disney Adventure Tiana’s Bayou Lounge", kind: "TIANA’S BAYOU", caption: "뉴올리언스 테마의 Tiana’s Bayou Lounge" },
+        { src: "/images/attraction-adult-lounge-3.jpg", alt: "Disney Adventure 성인 라운지의 칵테일 서비스", kind: "EVENING LOUNGE", caption: "선내 라운지의 칵테일 서비스" },
       ] },
     ],
   },
@@ -379,7 +379,7 @@ const onboardExplorers = [
     title: "로테이셔널 다이닝과 예약 식사",
     intro: "로테이셔널 다이닝 · 캐주얼 식당 · 별도 예약 레스토랑",
     source: "https://disneycruise.disney.go.com/en-sg/ships/adventure/dining/",
-    sourceLabel: "공식 Dining 안내",
+    sourceLabel: "디즈니 공식 식당 안내",
     tone: "restaurant",
     items: [
       { title: "Animator’s Palate", meta: "ROTATIONAL · INCLUDED", image: "/images/restaurant-animators.jpg", alt: "Disney Adventure Animator’s Palate 레스토랑", description: "애니메이션 스튜디오 콘셉트의 메인 다이닝. 지정 로테이션에 포함되는지 앱에서 확인합니다.", images: [
@@ -390,17 +390,17 @@ const onboardExplorers = [
       { title: "Hollywood Spotlight Club", meta: "CHARACTER · SCHEDULED", image: "/images/restaurant-hollywood.jpg", alt: "Disney Adventure Hollywood Spotlight Club 다이닝룸", description: "미키와 친구들이 등장하는 골든 에이지 할리우드 테마의 다이닝 쇼입니다.", images: [
         { src: "/images/restaurant-hollywood.jpg", alt: "Hollywood Spotlight Club 다이닝룸", kind: "VENUE", caption: "아르데코 조명과 바다 전망을 갖춘 캐릭터 다이닝" },
         { src: "/images/restaurant-hollywood-food-1.jpg", alt: "Hollywood Spotlight Club 대표 요리 네 가지", kind: "FOOD", caption: "스테이크·커리·치킨·파스타로 구성된 대표 메뉴" },
-        { src: "/images/restaurant-hollywood-food-2.jpg", alt: "Hollywood Spotlight Club의 실제 식사와 캐릭터", kind: "DINING MOMENT", caption: "실제 플레이팅과 함께 즐기는 캐릭터 다이닝 장면" },
+        { src: "/images/restaurant-hollywood-food-2.jpg", alt: "Hollywood Spotlight Club의 실제 식사와 캐릭터", kind: "DINING MOMENT", caption: "Hollywood Spotlight Club의 음식과 캐릭터" },
       ] },
-      { title: "Enchanted Summer", meta: "ROTATIONAL · INCLUDED", image: "/images/restaurant-enchanted.jpg", alt: "Disney Adventure Enchanted Summer 레스토랑", description: "Frozen과 Tangled에서 영감을 받은 두 개의 다이닝룸을 갖춘 포함 식사 공간입니다.", images: [
+      { title: "Enchanted Summer", meta: "ROTATIONAL · INCLUDED", image: "/images/restaurant-enchanted.jpg", alt: "Disney Adventure Enchanted Summer 레스토랑", description: "Frozen과 Tangled 테마의 다이닝룸 2개가 있으며, 크루즈 요금에 포함됩니다.", images: [
         { src: "/images/restaurant-enchanted.jpg", alt: "Enchanted Summer의 Olaf 다이닝룸", kind: "VENUE", caption: "Frozen의 여름 축제를 표현한 Olaf 다이닝룸" },
         { src: "/images/restaurant-enchanted-2.jpg", alt: "Enchanted Summer의 Maximus 다이닝룸", kind: "DINING MOMENT", caption: "Tangled 등불 축제 분위기의 Maximus 다이닝룸" },
-        { src: "/images/restaurant-enchanted-food.jpg", alt: "Disney Adventure의 아시아풍 대표 음식과 디저트", kind: "SHIP MENU", caption: "회전식 다이닝과 퀵서비스에서 만나는 아시아풍 음식 예시" },
+        { src: "/images/restaurant-enchanted-food.jpg", alt: "Disney Adventure의 아시아풍 대표 음식과 디저트", kind: "SHIP MENU", caption: "로테이셔널 다이닝과 퀵서비스의 아시아 음식 예시" },
       ] },
       { title: "Palo Trattoria", meta: "ADULTS · RESERVE", image: "/images/restaurant-palo.jpg", alt: "Disney Adventure Palo Trattoria 레스토랑", description: "Luca의 해안 마을 분위기를 살린 성인 전용 북부 이탈리아 레스토랑. 별도 요금과 예약이 필요합니다.", images: [
         { src: "/images/restaurant-palo.jpg", alt: "Disney Adventure Palo Trattoria 레스토랑", kind: "VENUE", caption: "2개 층과 바다 전망을 갖춘 성인 전용 트라토리아" },
-        { src: "/images/restaurant-palo-food-1.jpg", alt: "Palo의 파스타와 피자, 안티파스티", kind: "FOOD", caption: "파스타·피자·안티파스티를 함께 보는 Palo 식사 구성" },
-        { src: "/images/restaurant-palo-food-2.jpg", alt: "Palo의 파스타 세 가지", kind: "FOOD", caption: "뇨키·파파르델레·라비올리로 구성된 파스타 셀렉션" },
+        { src: "/images/restaurant-palo-food-1.jpg", alt: "Palo의 파스타와 피자, 안티파스티", kind: "FOOD", caption: "Palo의 파스타·피자·안티파스티" },
+        { src: "/images/restaurant-palo-food-2.jpg", alt: "Palo의 파스타 세 가지", kind: "FOOD", caption: "뇨키·파파르델레·라비올리" },
       ] },
     ],
   },
@@ -541,9 +541,9 @@ export default function DisneyCruisePage() {
           <a href="#check-in">온라인 체크인</a>
           <a href="#stateroom">객실</a>
           <a href="#booked-activities">예약 액티비티</a>
-          <a href="#activities">Activity</a>
-          <a href="#attractions">Attraction</a>
-          <a href="#restaurants">Restaurant</a>
+          <a href="#activities">공연·체험</a>
+          <a href="#attractions">놀이·시설</a>
+          <a href="#restaurants">식당</a>
           <a href="#pixie-dust">Pixie Dust</a>
           <a href="#checklist">체크리스트</a>
           <a href="#expenses">여행 경비</a>
@@ -556,8 +556,8 @@ export default function DisneyCruisePage() {
         <div className="hero-glow hero-glow-one" />
         <div className="hero-glow hero-glow-two" />
         <div className="hero-content">
-          <div className="eyebrow"><span>✦</span> 4-NIGHT MAGIC AT SEA</div>
-          <h1>새해를 여는<br /><em>마법 같은 항해</em></h1>
+          <div className="eyebrow"><span>✦</span> DISNEY ADVENTURE · 4 NIGHTS</div>
+          <h1>싱가포르 출발<br /><em>디즈니 크루즈 4박</em></h1>
           <p className="hero-copy">싱가포르 출발 · 4박의 Disney Adventure<br />2026.12.30 — 2027.01.05 · 가족 4명</p>
         </div>
         <div className="ship-frame">
@@ -582,7 +582,7 @@ export default function DisneyCruisePage() {
       <section className="section voyage-section" id="voyage">
         <div className="section-heading centered">
           <span className="kicker">YOUR VOYAGE</span>
-          <h2>다섯 번의 아침, <em>한 번의 특별한 새해</em></h2>
+          <h2>12/31 출항, <em>1/4 귀항</em></h2>
           <p>12/30 호텔 1박 → 12/31–1/4 크루즈 4박 → 1/5 인천 도착</p>
         </div>
         <div className="itinerary-line">
@@ -642,27 +642,27 @@ export default function DisneyCruisePage() {
         </div>
 
         <div className="legacy-hotels" aria-hidden="true">
-        <div className="hotel-group-heading"><span>ORIGINAL SHORTLIST</span><h3>기존 프리미엄 4곳</h3><p>처음 비교하던 호텔은 그대로 유지했습니다.</p></div>
+        <div className="hotel-group-heading"><span>ORIGINAL SHORTLIST</span><h3>처음 비교한 호텔 4곳</h3><p>초기 호텔 비교 자료입니다.</p></div>
         <div className="hotel-grid">
           <article className="hotel-card">
             <div className="hotel-image"><img src={assetPath("/images/hotel-conrad-orchard.jpg")} alt="Conrad Singapore Orchard 대표 객실" /><span>01 · ORCHARD RETREAT</span></div>
             <div className="hotel-body">
-              <div className="hotel-title"><div><small>ORCHARD · 5 STAR</small><h3>Conrad Singapore Orchard</h3></div><b>여유형</b></div>
-              <p>조용한 Tanglin·Orchard 구역에서 전박을 쉬어 가기 좋습니다. 쇼핑 동선과 수영장, 넉넉한 공용 공간을 함께 보는 선택입니다.</p>
+              <div className="hotel-title"><div><small>ORCHARD · 5 STAR</small><h3>Conrad Singapore Orchard</h3></div><b>탕린 지역</b></div>
+              <p>Tanglin·Orchard 지역 호텔. 수영장과 아트리움이 있으며, 크루즈 터미널까지 택시로 약 15–20분입니다.</p>
               <div className="hotel-price"><span>Hotels.com 가족 4인 객실가</span><strong>₩1,138,007</strong><em>세금·수수료 포함 총 ₩1,364,471</em></div>
               <ul><li>객실 1개 · 성인 2 + 어린이 2 조건 확인</li><li>12/30 체크인 → 12/31 체크아웃 · 1박</li><li>호텔 → 터미널 택시 약 15–20분</li></ul>
-              <div className="hotel-actions"><a href="https://www.hilton.com/en/hotels/sinodci-conrad-singapore-orchard/rooms/" target="_blank" rel="noreferrer">공식 객실 ↗</a><a href={hotelMapOptions[0].hotels} target="_blank" rel="noreferrer">Hotels.com ↗</a><a href="#hotel-map">동선 보기 ↓</a></div>
+              <div className="hotel-actions"><a href="https://www.hilton.com/en/hotels/sinodci-conrad-singapore-orchard/rooms/" target="_blank" rel="noreferrer">공식 객실 ↗</a><a href={hotelMapOptions[0].hotels} target="_blank" rel="noreferrer">Hotels.com ↗</a><a href="#hotel-map">지도 보기 ↓</a></div>
             </div>
           </article>
 
           <article className="hotel-card featured">
             <div className="hotel-image"><img src={assetPath("/images/hotel-westin.jpg")} alt="The Westin Singapore 대표 객실과 도심 전망" /><span>02 · BEST ROUTE</span></div>
             <div className="hotel-body">
-              <div className="hotel-title"><div><small>MARINA BAY CBD · 5 STAR</small><h3>The Westin Singapore</h3></div><b>동선 추천</b></div>
-              <p>Shenton Way MRT 앞이라 도심 이동이 편하고, 네 후보 중 크루즈 터미널 접근이 가장 짧습니다. 승선일 동선을 단순하게 만들기 좋습니다.</p>
+              <div className="hotel-title"><div><small>MARINA BAY CBD · 5 STAR</small><h3>The Westin Singapore</h3></div><b>마리나 베이</b></div>
+              <p>Shenton Way MRT 인근이며, 크루즈 터미널까지 택시로 약 5–10분입니다.</p>
               <div className="hotel-price"><span>Hotels.com 가족 4인 객실가</span><strong>₩1,309,612</strong><em>세금·수수료 포함 총 ₩1,570,226</em></div>
               <ul><li>객실 1개 · 성인 2 + 어린이 2 조건 확인</li><li>전액 환불 가능 · 현장 결제 표시 요금</li><li>호텔 → 터미널 택시 약 5–10분</li></ul>
-              <div className="hotel-actions"><a href="https://www.marriott.com/en-us/hotels/sinwi-the-westin-singapore/rooms/" target="_blank" rel="noreferrer">공식 객실 ↗</a><a href={hotelMapOptions[1].hotels} target="_blank" rel="noreferrer">Hotels.com ↗</a><a href="#hotel-map">동선 보기 ↓</a></div>
+              <div className="hotel-actions"><a href="https://www.marriott.com/en-us/hotels/sinwi-the-westin-singapore/rooms/" target="_blank" rel="noreferrer">공식 객실 ↗</a><a href={hotelMapOptions[1].hotels} target="_blank" rel="noreferrer">Hotels.com ↗</a><a href="#hotel-map">지도 보기 ↓</a></div>
             </div>
           </article>
 
@@ -670,21 +670,21 @@ export default function DisneyCruisePage() {
             <div className="hotel-image"><img src={assetPath("/images/hotel-st-regis.jpg")} alt="새롭게 단장한 The St. Regis Singapore 대표 객실" /><span>03 · NEWLY RENOVATED</span></div>
             <div className="hotel-body">
               <div className="hotel-title"><div><small>ORCHARD · 5 STAR</small><h3>The St. Regis Singapore</h3></div><b>리노베이션</b></div>
-              <p>새롭게 단장한 객실과 버틀러 서비스가 강점입니다. Orchard 쇼핑과 Botanic Gardens를 함께 즐기려는 전박에 잘 맞습니다.</p>
+              <p>리노베이션한 객실과 버틀러 서비스를 제공합니다. Orchard와 Botanic Gardens 인근에 있습니다.</p>
               <div className="hotel-price"><span>Hotels.com 가족 4인 객실가</span><strong>₩1,310,713</strong><em>세금·수수료 포함 총 ₩1,571,544</em></div>
               <ul><li>객실 1개 · 성인 2 + 어린이 2 조건 확인</li><li>전액 환불 가능 · 현장 결제 표시 요금</li><li>호텔 → 터미널 택시 약 15–20분</li></ul>
-              <div className="hotel-actions"><a href="https://www.marriott.com/en-us/hotels/sinxr-the-st-regis-singapore/rooms/" target="_blank" rel="noreferrer">공식 객실 ↗</a><a href={hotelMapOptions[2].hotels} target="_blank" rel="noreferrer">Hotels.com ↗</a><a href="#hotel-map">동선 보기 ↓</a></div>
+              <div className="hotel-actions"><a href="https://www.marriott.com/en-us/hotels/sinxr-the-st-regis-singapore/rooms/" target="_blank" rel="noreferrer">공식 객실 ↗</a><a href={hotelMapOptions[2].hotels} target="_blank" rel="noreferrer">Hotels.com ↗</a><a href="#hotel-map">지도 보기 ↓</a></div>
             </div>
           </article>
 
           <article className="hotel-card">
             <div className="hotel-image"><img src={assetPath("/images/hotel-four-seasons.jpg")} alt="Four Seasons Hotel Singapore 대표 객실" /><span>04 · FAMILY LUXE</span></div>
             <div className="hotel-body">
-              <div className="hotel-title"><div><small>ORCHARD · 5 STAR</small><h3>Four Seasons Singapore</h3></div><b>가족 럭셔리</b></div>
-              <p>가족 서비스와 높은 고객 평점이 강점입니다. Orchard Boulevard의 차분한 분위기에서 승선 전 하루를 호텔 중심으로 보내기 좋습니다.</p>
+              <div className="hotel-title"><div><small>ORCHARD · 5 STAR</small><h3>Four Seasons Singapore</h3></div><b>가족 서비스</b></div>
+              <p>Orchard Boulevard에 있는 호텔. 비교 당시 고객 평점은 9.6/10입니다.</p>
               <div className="hotel-price"><span>Hotels.com 가족 4인 객실가</span><strong>₩1,486,943</strong><em>세금·수수료 포함 총 ₩1,782,844</em></div>
               <ul><li>객실 1개 · 성인 2 + 어린이 2 조건 확인</li><li>Hotels.com 고객 평점 9.6/10</li><li>호텔 → 터미널 택시 약 15–20분</li></ul>
-              <div className="hotel-actions"><a href="https://www.fourseasons.com/singapore/accommodations/" target="_blank" rel="noreferrer">공식 객실 ↗</a><a href={hotelMapOptions[3].hotels} target="_blank" rel="noreferrer">Hotels.com ↗</a><a href="#hotel-map">동선 보기 ↓</a></div>
+              <div className="hotel-actions"><a href="https://www.fourseasons.com/singapore/accommodations/" target="_blank" rel="noreferrer">공식 객실 ↗</a><a href={hotelMapOptions[3].hotels} target="_blank" rel="noreferrer">Hotels.com ↗</a><a href="#hotel-map">지도 보기 ↓</a></div>
             </div>
           </article>
         </div>
@@ -699,7 +699,7 @@ export default function DisneyCruisePage() {
                 <p>{hotel.note}</p>
                 <div className="value-hotel-facts"><span><small>객실료</small><strong>{hotel.price}</strong></span><span><small>세금 포함 총액</small><strong>{hotel.total}</strong></span><span><small>평점</small><strong>{hotel.score}</strong></span></div>
                 <ul><li>{hotel.mrt}</li><li>{hotel.port}</li><li>객실 1개 · 성인 2 + 어린이 2 조건</li></ul>
-                <div className="hotel-actions"><a href={hotel.official} target="_blank" rel="noreferrer">공식 객실 ↗</a><a href={hotel.hotels} target="_blank" rel="noreferrer">Hotels.com ↗</a><a href="#hotel-map">동선 보기 ↓</a></div>
+                <div className="hotel-actions"><a href={hotel.official} target="_blank" rel="noreferrer">공식 객실 ↗</a><a href={hotel.hotels} target="_blank" rel="noreferrer">Hotels.com ↗</a><a href="#hotel-map">지도 보기 ↓</a></div>
               </div>
             </article>
           ))}
@@ -756,7 +756,7 @@ export default function DisneyCruisePage() {
           <div className="map-sidebar">
             <span className="map-kicker">LIVE GOOGLE MAP</span>
             <h3>공항부터 선착장까지</h3>
-            <p>호텔별 점 대신 세 구역의 중심 위치를 표시했습니다. CBD·마리나 베이는 선착장에 가깝고, 시빅 디스트릭트는 관광 균형형, 오차드·탕린은 쇼핑과 휴식에 유리합니다.</p>
+            <p>지도에는 호텔 구역별 대표 위치를 표시했습니다. CBD·마리나 베이는 크루즈 터미널 인근, 시빅 디스트릭트는 시티홀 주변, 오차드·탕린은 쇼핑가 주변입니다.</p>
             <div className="map-route-summary" aria-label="시티 호텔 존 이동 경로">
               <div><i>✈</i><span><small>START</small><strong>Changi Airport</strong></span></div>
               <b>20–30분</b>
@@ -829,7 +829,7 @@ export default function DisneyCruisePage() {
       <section className="section room-section" id="stateroom">
         <div className="section-heading centered">
           <span className="kicker">YOUR STATEROOM</span>
-          <h2>바다를 가장 가까이, <em>Stateroom 15150</em></h2>
+          <h2>예약 객실 <em>15150호</em></h2>
           <p>Deluxe Oceanview Stateroom with Verandah · Category 06B</p>
         </div>
         <div className="room-slider">
@@ -910,57 +910,57 @@ export default function DisneyCruisePage() {
           <div className="section-heading">
             <span className="kicker light">ACTIVITY · ATTRACTION · RESTAURANT</span>
             <h2>4박 동안 <em>놓치지 않을 것들</em></h2>
-            <p>공연은 첫날 앱에서 시간을 확인하고, 인기 체험과 유료 다이닝은 예약 창이 열리면 먼저 확보합니다. 아래는 Disney Adventure 공식 안내를 바탕으로 만든 가족 우선순위입니다.</p>
+            <p>공연 시간과 체험·식당 예약 여부는 Navigator 앱에서 확인합니다. 아래는 Disney Adventure 공식 안내를 정리한 목록입니다.</p>
           </div>
           <div className="onboard-rules">
-            <span><b>01</b> 예약 먼저</span><span><b>02</b> 첫날 동선 익히기</span><span><b>03</b> 매일 앱 확인</span>
+            <span><b>01</b> 예약 먼저</span><span><b>02</b> 첫날 시설 위치 확인</span><span><b>03</b> 매일 앱 확인</span>
           </div>
         </div>
 
         <div className="onboard-grid">
           <article className="onboard-card activity-card">
-            <header><span>01 · ACTIVITY</span><h3>공연과 키즈 클럽</h3><p>가족이 함께 보는 시그니처 쇼와 아이들만의 시간을 균형 있게.</p></header>
+            <header><span>01 · ACTIVITY</span><h3>공연과 키즈 클럽</h3><p>공연 일정과 키즈 클럽 이용 시간을 확인합니다.</p></header>
             <div className="onboard-list">
-              <div className="priority"><b>TOP SHOW</b><span><strong>Disney Seas the Adventure</strong><small>Walt Disney Theatre · 첫날 또는 초반 관람 추천</small></span><em>INCLUDED</em></div>
+              <div className="priority"><b>SHOW</b><span><strong>Disney Seas the Adventure</strong><small>Walt Disney Theatre · 공연 일정은 앱에서 확인</small></span><em>INCLUDED</em></div>
               <div><b>SHOW</b><span><strong>Remember</strong><small>WALL-E와 EVE가 이끄는 오리지널 무대</small></span><em>INCLUDED</em></div>
               <div><b>LIVE</b><span><strong>Moana: Call of the Sea</strong><small>Wayfinder Bay에서 펼쳐지는 라이브 공연</small></span><em>INCLUDED</em></div>
               <div><b>KIDS</b><span><strong>Oceaneer · Edge · Vibe</strong><small>각각 3–10세 · 11–14세 · 14–17세</small></span><em>REGISTER</em></div>
               <div><b>PLAY</b><span><strong>Baymax Cinemas · Karaoke</strong><small>더운 시간대나 휴식일의 실내 대안</small></span><em>CHECK APP</em></div>
             </div>
-            <a href="https://disneycruise.disney.go.com/en-eu/ships/adventure/entertainment/" target="_blank" rel="noreferrer">공식 Entertainment 안내 ↗</a>
+            <a href="https://disneycruise.disney.go.com/en-eu/ships/adventure/entertainment/" target="_blank" rel="noreferrer">디즈니 공식 공연 안내 ↗</a>
           </article>
 
           <article className="onboard-card attraction-card">
-            <header><span>02 · ATTRACTION</span><h3>상부 데크 집중 공략</h3><p>해가 덜 뜨거운 오전과 해질 무렵을 중심으로 두 구역을 묶습니다.</p></header>
+            <header><span>02 · ATTRACTION</span><h3>상부 데크 놀이기구·수영장</h3><p>Marvel Landing과 Toy Story Place의 위치·운영시간을 확인합니다.</p></header>
             <div className="onboard-list">
               <div className="priority"><b>D18–19</b><span><strong>Marvel Landing</strong><small>Ironcycle · Groot Galaxy Spin · Pym Quantum Racers</small></span><em>TOP PICK</em></div>
               <div><b>D17</b><span><strong>Toy Story Place</strong><small>패밀리 풀 · 워터 슬라이드 · 스플래시 존</small></span><em>FAMILY</em></div>
-              <div><b>D10</b><span><strong>Wayfinder Bay</strong><small>Moana 테마 풀과 바 · 공연을 한 동선으로</small></span><em>SUNSET</em></div>
-              <div><b>D6–7</b><span><strong>San Fransokyo Street</strong><small>아케이드와 Baymax Cinemas를 실내 동선으로</small></span><em>INDOOR</em></div>
+              <div><b>D10</b><span><strong>Wayfinder Bay</strong><small>Moana 테마 수영장·바·공연장</small></span><em>SUNSET</em></div>
+              <div><b>D6–7</b><span><strong>San Fransokyo Street</strong><small>실내 아케이드·Baymax Cinemas</small></span><em>INDOOR</em></div>
               <div><b>TIP</b><span><strong>첫날 키·신장 제한 확인</strong><small>인기 라이드 대기와 운영 여부는 앱에서 재확인</small></span><em>CHECK APP</em></div>
             </div>
-            <a href="https://disneycruise.disney.go.com/en-ph/ships/adventure/themed-areas/" target="_blank" rel="noreferrer">공식 Themed Areas 안내 ↗</a>
+            <a href="https://disneycruise.disney.go.com/en-ph/ships/adventure/themed-areas/" target="_blank" rel="noreferrer">디즈니 공식 테마 구역 안내 ↗</a>
           </article>
 
           <article className="onboard-card dining-card">
-            <header><span>03 · RESTAURANT</span><h3>포함 식사부터 예약 식사까지</h3><p>기본은 지정된 로테이셔널 다이닝, 점심과 간식은 동선 가까운 퀵서비스로.</p></header>
+            <header><span>03 · RESTAURANT</span><h3>포함 식사부터 예약 식사까지</h3><p>지정된 로테이셔널 다이닝과 퀵서비스 식당을 이용합니다.</p></header>
             <div className="onboard-list">
               <div className="priority"><b>DINNER</b><span><strong>Rotational Dining</strong><small>캐릭터 · 애니메이션 · Enchanted Summer/Pixar 그룹</small></span><em>INCLUDED</em></div>
-              <div><b>CHARACTER</b><span><strong>Hollywood Spotlight · Navigator&apos;s</strong><small>미키와 친구들 또는 Captain&apos;s Table 경험</small></span><em>SCHEDULED</em></div>
+              <div><b>CHARACTER</b><span><strong>Hollywood Spotlight · Navigator&apos;s</strong><small>미키와 친구들 또는 Captain&apos;s Table</small></span><em>SCHEDULED</em></div>
               <div><b>QUICK</b><span><strong>Mowgli · Gramma Tala · Cosmic Kebabs</strong><small>선상 이동 중 빠르게 먹기 좋은 선택</small></span><em>INCLUDED</em></div>
               <div><b>SNACK</b><span><strong>Pizza Planet · Wheezy&apos;s Freezies</strong><small>Toy Story Place에서 물놀이와 한 번에</small></span><em>INCLUDED</em></div>
               <div><b>PREMIUM</b><span><strong>Palo · Mike &amp; Sulley&apos;s</strong><small>사전 예약 필요 · 별도 요금</small></span><em>RESERVE</em></div>
             </div>
-            <a href="https://disneycruise.disney.go.com/en-sg/ships/adventure/dining/" target="_blank" rel="noreferrer">공식 Dining 안내 ↗</a>
+            <a href="https://disneycruise.disney.go.com/en-sg/ships/adventure/dining/" target="_blank" rel="noreferrer">디즈니 공식 식당 안내 ↗</a>
           </article>
         </div>
 
         <div className="four-night-plan">
-          <div className="plan-intro"><span>4-NIGHT PRIORITY</span><strong>밤 공연을 축으로 낮 동선을 배치</strong><small>정확한 시간과 운영 여부는 승선 후 Navigator 앱 기준</small></div>
+          <div className="plan-intro"><span>4-NIGHT PLAN</span><strong>공연과 식사 시간을 확인한 뒤 낮 일정 결정</strong><small>정확한 시간과 운영 여부는 승선 후 Navigator 앱 기준</small></div>
           <div><b>NIGHT 1</b><strong>Disney Seas</strong><span>첫 로테이셔널 디너</span></div>
           <div><b>DAY 2</b><strong>Marvel Landing</strong><span>저녁 Remember</span></div>
           <div><b>DAY 3</b><strong>랑카위 · LAN11</strong><span>09:00–13:45 가족 투어</span></div>
-          <div><b>DAY 4</b><strong>키즈 클럽 · 재탑승</strong><span>예약 시 프리미엄 다이닝</span></div>
+          <div><b>DAY 4</b><strong>키즈 클럽 · 재탑승</strong><span>별도 예약한 식당 이용</span></div>
         </div>
       </section>
 
@@ -1006,11 +1006,11 @@ export default function DisneyCruisePage() {
         <details className="hotel-research-archive">
           <summary>선내 일정 아이디어 · 미확정</summary>
         <div className="four-night-plan">
-          <div className="plan-intro"><span>4-NIGHT PRIORITY</span><strong>밤 공연을 축으로 낮 동선을 배치</strong><small>정확한 시간과 운영 여부는 승선 후 Disney Cruise Line 앱 기준</small></div>
+          <div className="plan-intro"><span>4-NIGHT PLAN</span><strong>공연과 식사 시간을 확인한 뒤 낮 일정 결정</strong><small>정확한 시간과 운영 여부는 승선 후 Disney Cruise Line 앱 기준</small></div>
           <div><b>NIGHT 1</b><strong>Disney Seas</strong><span>첫 로테이셔널 디너</span></div>
           <div><b>DAY 2</b><strong>Marvel Landing</strong><span>저녁 Remember</span></div>
           <div><b>DAY 3</b><strong>랑카위 · LAN11</strong><span>09:00–13:45 가족 투어</span></div>
-          <div><b>DAY 4</b><strong>키즈 클럽 · 재탑승</strong><span>예약 시 프리미엄 다이닝</span></div>
+          <div><b>DAY 4</b><strong>키즈 클럽 · 재탑승</strong><span>별도 예약한 식당 이용</span></div>
         </div>
         </details>
       </section>
@@ -1019,10 +1019,10 @@ export default function DisneyCruisePage() {
         <div className="magic-heading">
           <div className="section-heading">
             <span className="kicker light">GOODIES &amp; DOOR DECOR</span>
-            <h2>작게 준비해서, <em>매일 한 번씩 설레게</em></h2>
-            <p>4박 일정과 항공 수하물을 생각하면 대규모 교환보다 가족 서프라이즈와 소량의 Pixie Dust가 가장 부담이 적습니다.</p>
+            <h2>문 장식과 <em>선물 준비 참고</em></h2>
+            <p>4박 여행용 문 장식·선물 준비안입니다. 항공 수하물 무게와 부피를 확인하세요.</p>
           </div>
-          <div className="magic-verdict"><span>OUR PICK</span><strong>문꾸 + 미니 구디백 8개</strong><small>FE는 승선 그룹이 확인되면 선택</small></div>
+          <div className="magic-verdict"><span>PREPARATION</span><strong>문꾸 + 미니 구디백 8개</strong><small>FE는 승선 그룹이 확인되면 선택</small></div>
         </div>
 
         <div className="magic-feature-grid">
@@ -1038,7 +1038,7 @@ export default function DisneyCruisePage() {
                 <span><b>1</b> 선실 번호 둘레 미키 이어</span>
                 <span><b>1</b> Disney Adventure · New Year 2027</span>
                 <span><b>4</b> 가족별 캐릭터 아이콘</span>
-                <span><b>1–2</b> 첫 크루즈·항해 테마 포인트</span>
+                <span><b>1–2</b> 첫 크루즈·항해 테마 장식</span>
               </div>
               <div className="rule-box">
                 <strong>공식 규정</strong>
@@ -1065,7 +1065,7 @@ export default function DisneyCruisePage() {
                 <div className="exchange-row"><b>선택</b><span><strong>Fish Extender</strong><small>동일 항차 승객 그룹이 정한 객실끼리 선물을 교환</small></span></div>
                 <div className="exchange-row"><b>가족</b><span><strong>Kids Surprise</strong><small>아이 2명에게 하루 한 번 객실 안에서 깜짝 선물</small></span></div>
               </div>
-              <div className="gift-ideas"><strong>가볍고 실패 없는 구성</strong><span>캐릭터 스티커</span><span>야광 팔찌</span><span>미니 노트·연필</span><span>임시 타투</span><span>작은 자석</span><span>미니 퍼즐</span></div>
+              <div className="gift-ideas"><strong>선물 구성 예시</strong><span>캐릭터 스티커</span><span>야광 팔찌</span><span>미니 노트·연필</span><span>임시 타투</span><span>작은 자석</span><span>미니 퍼즐</span></div>
               <p className="food-note"><b>식품은 제외 권장</b> 알레르기·종교·싱가포르 더위 변수를 줄이고, 액체·슬라임·깨지는 장난감도 피합니다.</p>
               <div className="budget-grid">
                 <div><span>아이용 2개</span><strong>₩40–60k</strong></div>
@@ -1094,18 +1094,18 @@ export default function DisneyCruisePage() {
         <div className="pixie-heading">
           <div className="section-heading">
             <span className="kicker light">PIXIE DUST ONLY</span>
-            <h2>작은 선물로 남기는 <em>한 번의 마법</em></h2>
+            <h2>Pixie Dust <em>준비 목록</em></h2>
             <p>Pixie Dust만 준비 · 문 장식·Fish Extender 제외</p>
           </div>
-          <div className="pixie-verdict"><span>준비안</span><strong>8개 내외 · 식품 제외</strong><small>가볍고 납작한 소품 중심</small></div>
+          <div className="pixie-verdict"><span>준비안</span><strong>8개 내외 · 식품 제외</strong><small>가볍고 납작한 소품</small></div>
         </div>
         <div className="pixie-card">
           <figure><img src={assetPath("/images/pixie-dust-bags.jpg")} alt="스티커와 팔찌로 구성한 Disney Cruise Pixie Dust 선물 봉투" /><figcaption>PHOTO IDEA · PIXIE DUST GIFT BAGS</figcaption></figure>
           <div className="pixie-copy">
             <span className="kicker">WHAT TO PACK</span>
-            <h3>8개의 작은 봉투, 부담 없는 구성</h3>
+            <h3>선물 봉투 8개 준비</h3>
             <div className="pixie-ideas"><span>캐릭터 스티커</span><span>야광 팔찌</span><span>임시 타투</span><span>미니 노트</span><span>작은 퍼즐</span><span>가벼운 키링</span></div>
-            <div className="pixie-steps"><div><b>01</b><span><strong>한 봉투당 2–3개</strong><small>부피와 수하물 무게 최소화</small></span></div><div><b>02</b><span><strong>개별 포장</strong><small>“Happy Sailing” 태그만 간단히</small></span></div><div><b>03</b><span><strong>승선 후 전달</strong><small>통행을 막지 않도록 짧게 전달</small></span></div></div>
+            <div className="pixie-steps"><div><b>01</b><span><strong>한 봉투당 2–3개</strong><small>작고 가벼운 물건으로 구성</small></span></div><div><b>02</b><span><strong>개별 포장</strong><small>“Happy Sailing” 태그만 간단히</small></span></div><div><b>03</b><span><strong>승선 후 전달</strong><small>복도 통행을 막지 않도록 전달</small></span></div></div>
             <div className="pixie-note"><strong>피할 것</strong><span>식품 · 액체 · 슬라임 · 깨지는 장난감 · 개인정보가 적힌 태그</span></div>
             <a href="https://celebratingwithkids.com/pixie-dust-gift-ideas/" target="_blank" rel="noreferrer">Pixie Dust 아이디어와 사진 출처 ↗</a>
           </div>
@@ -1154,9 +1154,9 @@ export default function DisneyCruisePage() {
       </section>
 
       <footer>
-        <div className="footer-brand"><span>✦</span><strong>Disney Adventure</strong><small>2026 Family Voyage Planner</small></div>
+        <div className="footer-brand"><span>✦</span><strong>Disney Adventure</strong><small>2026–2027 가족 여행 일정</small></div>
         <div className="sources"><span>주요 출처</span><a href="https://www.ica.gov.sg/enter-transit-depart/entering-singapore" target="_blank" rel="noreferrer">Singapore ICA</a><a href="https://disneycruise.disney.go.com/en-as/guest-services/departure-port-address-parking/" target="_blank" rel="noreferrer">Disney 터미널 안내</a><a href="https://disneycruise.disney.go.com/en-nz/faq/prohibited-items/door-decorations/" target="_blank" rel="noreferrer">문 장식 규정</a><a href="https://disneycruise.disney.go.com/en-ph/ships/adventure/stateroom-subtypes/verandah/" target="_blank" rel="noreferrer">객실 사양</a><a href="https://disneycruise.disney.go.com/en-gb/ships/deck-plans/adventure/10701/" target="_blank" rel="noreferrer">Disney Deck plan</a></div>
-        <p>개인 여행 계획용 대시보드 · 항공 운임과 운항 기재, 크루즈 일정은 변경될 수 있습니다.</p>
+        <p>가족 여행 준비 자료 · 항공 운임과 운항 기재, 크루즈 일정은 변경될 수 있습니다.</p>
       </footer>
     </main>
   );
