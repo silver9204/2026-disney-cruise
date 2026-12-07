@@ -456,6 +456,8 @@ const initialChecklist = [
   { id: "travel-esim", label: "해외 eSIM 신청", meta: "싱가포르 + 1/2 말레이시아 랑카위 지원 확인 · 사용 기간·데이터 용량·개통 시점 확인 · 해상 통신은 별도" },
   { id: "passport", label: "여권 유효기간 확인", meta: "4권 모두 확인 완료 · 갱신 불필요" },
   { id: "passport-copy", label: "여권 사본 제출", meta: "예약확정서 2쪽 안내 · 출발 1개월 전까지 여행사 전달" },
+  { id: "sgac-flight", label: "12/28–30 · 싱가포르 SG Arrival Card 제출", meta: "12/30 항공 입국용 · 가족 4명 · 무료 전자 입국·건강 신고 · 탑승 전 제출 권장, 미제출 시 창이공항 입국심사 전 완료" },
+  { id: "sgac-cruise-return", label: "1/2–4 · 크루즈 귀항용 SG Arrival Card 재제출", meta: "1/4 싱가포르 재입국용 · 가족 4명 · 첫 입국 신고와 별도로 제출 · 하선 입국심사 전 완료" },
   { id: "balance", label: "크루즈 잔금 결제 완료", meta: "2026.09.10 · US$2,289.40 납부 · 잔액 0" },
   { id: "hotel", label: "두짓타니 1박 예약·결제 완료", meta: "12/30–31 · ₩393,021 · 환불 불가" },
   { id: "hotel-details", label: "호텔 답변의 아동 나이·조식 요금 확인", meta: "10세·8세 반영 완료 · 아동 조식 S$17.50++/인/일 · 현재 추가 요금 없음" },
