@@ -453,12 +453,30 @@ em { color: var(--ocean); font-family: var(--font-display), Georgia, serif; font
 .swissotel-rate-grid small, .swissotel-rate-grid span { font-size: .875rem; }
 .swissotel-plan ul, .swissotel-plan ol { padding-left: 22px; }
 .swissotel-plan li { margin: 12px 0; overflow-wrap: anywhere; }
-.grab-transfer-list { margin: 16px 0; }
-.grab-transfer-list > section { padding: 16px 0; }
-.grab-transfer-list > section + section { border-top: 1px solid #dce6e4; }
-.grab-transfer-list h4 { margin: 0 0 8px; font-size: 1.1rem; }
-.swissotel-plan .grab-transfer-estimate { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0; color: #17636a; }
-.grab-transfer-list p { overflow-wrap: anywhere; }
+.grab-transfer-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 18px 0; }
+.grab-route { min-width: 0; padding: 24px; border: 1px solid #dce6e4; border-radius: 12px; background: #f5f9f8; display: flex; flex-direction: column; }
+.grab-route-date { color: #17636a; font-size: 1.35rem; font-weight: 800; }
+.grab-route-date span { margin-left: 8px; color: #586c76; font-size: .85rem; font-weight: 500; }
+.grab-route h4 { margin: 8px 0 18px; color: var(--navy); font-size: 1.15rem; line-height: 1.5; }
+.grab-route h4 > span { color: #738a91; padding: 0 4px; }
+.grab-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 22px; padding: 16px 0; border-top: 1px solid #dce6e4; border-bottom: 1px solid #dce6e4; }
+.grab-metrics dt { color: #586c76; font-size: .75rem; }
+.grab-metrics dd { margin: 4px 0 0; color: var(--navy); font-size: clamp(18px, 2vw, 25px); font-weight: 800; line-height: 1.35; white-space: nowrap; }
+.grab-metrics small { font-size: .7rem; font-weight: 600; margin: 0 2px; }
+.grab-locations { display: grid; gap: 16px; margin: 0 0 22px; flex: 1; align-content: start; }
+.grab-locations > div { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; }
+.grab-locations dt { color: #586c76; font-size: .75rem; padding-top: 2px; }
+.grab-locations dd { margin: 0; font-size: .875rem; line-height: 1.6; overflow-wrap: anywhere; }
+.grab-locations dd span { display: block; margin-top: 4px; color: #586c76; font-size: .8rem; }
+.grab-route-time { margin-bottom: 16px; color: #586c76; font-size: .75rem; }
+.grab-route-time strong { color: var(--navy); }
+.grab-transfer-footer { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .8rem; }
+.grab-transfer-footer span { color: #586c76; }
+.swissotel-plan .grab-fare-note { margin: 8px 0 0; font-size: .75rem; }
+@media (max-width: 760px) {
+  .grab-transfer-list { grid-template-columns: minmax(0, 1fr); }
+  .grab-route { padding: 20px; }
+}
 .swissotel-note { color: #586c76; font-size: .875rem; line-height: 1.7; }
 .swissotel-callout { margin: 22px 0; padding: 18px; border-left: 3px solid var(--gold); background: #f0f5f5; }
 .swissotel-links { display: flex; flex-wrap: wrap; gap: 12px 22px; }
