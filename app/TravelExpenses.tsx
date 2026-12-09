@@ -39,6 +39,7 @@ export default function TravelExpenses() {
       <details className="expense-category">
         <summary>숙박 상세 · {won(hotel.paid)}</summary>
         <p>두짓타니 라구나 · 12/30–31 · 객실료 {won(hotel.roomCharge)} + 세금 {won(hotel.tax)} · 환불 불가</p>
+        <p>12/31 아동 2명 조식 추가 확정 · <strong>S$41.97</strong> (서비스료·세금 포함) · 12/30 체크인 시 결제 예정</p>
         <a href={hotel.confirmationUrl} target="_blank" rel="noreferrer">예약·결제 원문 ↗</a>
       </details>
       <details className="expense-category">
@@ -53,9 +54,14 @@ export default function TravelExpenses() {
         <p>예약 완료 · 공개 요금으로 계산한 예상액입니다. 실제 청구액과 결제 여부는 미확인입니다. <a href="#booked-activities">날짜별 일정·요금 근거 확인 ↗</a></p>
       </div>
       <div className="expense-pending">
+        <h3>아동 조식 <small>추가 확정 · 현장 결제 예정</small></h3>
+        <p>두짓타니 · 12/31 아침 · 10세·8세 아동 2명 합계 <strong>S$41.97</strong> (서비스료·세금 포함)</p>
+        <p>2026.12.07 호텔 확정 답변 · 12/30 체크인 시 결제합니다. 아직 미결제로 결제 합계에는 포함하지 않았습니다. <a href={hotel.propertyMessageUrl} target="_blank" rel="noreferrer">숙소 메시지 ↗</a></p>
+      </div>
+      <div className="expense-pending">
         <h3>교통·선택 비용 <small>미예약 · 합계 제외</small></h3>
-        <ul><li>12/30 창이 T4 → 두짓타니: Grab 사전예약 예정 · 12/26–27쯤 앱의 예약 가능 기간 재확인 · 현재 미예약·요금 미확정</li><li>호텔 → 크루즈 터미널: Grab 또는 대형 차량 · 확정 PAT 12/31 12:30–12:45 도착 기준으로 견적 확인·예약</li><li>아동 조식: 선택 시 10세·8세 각각 S$17.50++/일 · 2명 합계 S$35++/일</li><li>추가 침대: 현재 예약에 추가되지 않음 · 필요할 때만 요금과 가능 여부 문의</li></ul>
-        <p>아동 조식 요금의 ++는 서비스료·세금 별도라는 뜻입니다. 위 항목은 결제 합계에 포함하지 않았습니다.</p>
+        <ul><li>12/30 창이 T4 → 두짓타니: Grab 사전예약 예정 · 12/26–27쯤 앱의 예약 가능 기간 재확인 · 현재 미예약·요금 미확정</li><li>호텔 → 크루즈 터미널: Grab 또는 대형 차량 · 확정 PAT 12/31 12:30–12:45 도착 기준으로 견적 확인·예약</li><li>추가 침대: 현재 예약에 추가되지 않음 · 필요할 때만 요금과 가능 여부 문의</li></ul>
+        <p>위 항목은 결제 합계에 포함하지 않았습니다.</p>
       </div>
       <p className="expense-footnote">결제 합계: {won(flightPaidTotal + hotel.paid + airportTransfer.paid)} + {usd(cruisePaidCents)}. 크루즈는 완납했으며, 영수증 통화인 USD로 표시했습니다. 실제 카드 원화 청구액을 확인하기 전에는 임의 환산해 합산하지 않습니다.</p>
     </section>

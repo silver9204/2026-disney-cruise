@@ -461,8 +461,8 @@ const initialChecklist = [
   { id: "sgac-cruise-return", label: "1/2–4 · 크루즈 귀항용 SG Arrival Card 재제출", meta: "1/4 싱가포르 재입국용 · 가족 4명 · 첫 입국 신고와 별도로 제출 · 하선 입국심사 전 완료" },
   { id: "balance", label: "크루즈 잔금 결제 완료", meta: "2026.09.10 · US$2,289.40 납부 · 잔액 0" },
   { id: "hotel", label: "두짓타니 1박 예약·결제 완료", meta: "12/30–31 · ₩393,021 · 환불 불가" },
-  { id: "hotel-details", label: "호텔 답변의 아동 나이·조식 요금 확인", meta: "10세·8세 반영 완료 · 아동 조식 S$17.50++/인/일 · 현재 추가 요금 없음" },
-  { id: "child-breakfast", label: "아동 조식 선택 여부 결정", meta: "선택 시 2명 합계 S$35++/일 · 서비스료·세금 별도" },
+  { id: "hotel-details", label: "아동 나이·조식 추가 확정", meta: "10세·8세 · 12/31 아동 2명 조식 추가 완료 · 12/7 호텔 답변" },
+  { id: "child-breakfast", label: "12/30 체크인 시 아동 조식 요금 결제", meta: "12/31 아침 2명분 예약 확정 · 합계 S$41.97 (서비스료·세금 포함) · 현장 결제 예정" },
   { id: "checkin-start", label: "온라인 체크인 제출 완료", meta: "2026.12.01 완료 메일 수신 · 디즈니 서류 검토 결과 대기" },
   { id: "pat-confirmed", label: "PAT 확정·도착 서류 수신 완료", meta: "12/31 12:30–12:45 싱가포르 현지 · 탑승 그룹 14" },
   { id: "pat-form", label: "Port Arrival Form Drive 보관 완료", meta: "승선 당일 스마트폰에서 Drive PDF의 QR코드 제시" },
@@ -636,7 +636,7 @@ export default function DisneyCruisePage() {
           <div>
             <span className="kicker">1 NIGHT IN SINGAPORE</span>
             <h2>승선 전 하루, <em>두짓타니 예약 완료</em></h2>
-            <p>12/30–31 · 공항 인근 라구나 · Hotels.com 예약에 조식 포함 표시 · 아동 조식은 호텔 정책상 별도</p>
+            <p>12/30–31 · 공항 인근 라구나 · 성인 2명 조식 포함 · 12/31 아동 2명 조식 추가 확정 · S$41.97 체크인 시 결제</p>
           </div>
           <div className="hotel-verdict"><span>BOOKED &amp; PAID</span><strong>Dusit Thani Laguna</strong><small>총 ₩393,021 결제 완료 · 환불 불가</small></div>
         </div>

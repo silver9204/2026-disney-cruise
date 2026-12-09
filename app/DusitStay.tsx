@@ -23,9 +23,9 @@ export default function DusitStay() {
           <li><strong>공항 인근 · 차량 이동 필요</strong> · {hotel.address}</li>
         </ul>
         <div className="swissotel-callout" role="note">
-          <strong>호텔 답변 · 아동 나이와 조식 요금</strong>
-          <ul><li>호텔 시스템에 체크인 기준 아동 나이 10세·8세를 반영했습니다.</li><li>12세 미만 아동 조식은 1인 S$17.50++/일입니다. 서비스료와 세금은 별도입니다.</li><li>현재 예약에는 조식·추가 침대·기타 유료 서비스가 추가되지 않았습니다.</li></ul>
-          <p><strong>다음 결정:</strong> 아동 조식을 이용할 경우 체크인 전에 2명분 추가 여부를 선택하고, 추가 침대는 필요할 때만 별도 문의합니다.</p>
+          <strong>아동 2명 조식 추가 확정 · 2026.12.07 호텔 답변</strong>
+          <ul><li>12/31 아침 · 체크인 기준 10세·8세 아동 2명 조식이 예약에 추가됐습니다.</li><li>1인 S$17.50++ · 두 아이 합계 <strong>S$41.97</strong>로 서비스료·세금이 모두 포함된 확정 금액입니다.</li><li>성인 2명 조식은 기존 예약에 포함되어 있습니다. 추가 침대는 신청하지 않았습니다.</li></ul>
+          <p><strong>체크인 때 할 일:</strong> 12/30 호텔 체크인 시 아동 조식 추가 요금 S$41.97을 결제합니다. 조식 이용일은 12/31입니다.</p>
         </div>
         <div className="swissotel-links"><a href={hotel.confirmationUrl} target="_blank" rel="noreferrer">예약 원문 ↗</a><a href={hotel.propertyMessageUrl} target="_blank" rel="noreferrer">숙소 메시지 ↗</a><a href="https://www.dusit.com/dusitthani-laguna-singapore/" target="_blank" rel="noreferrer">호텔 공식 안내 ↗</a></div>
         <p className="swissotel-note">체크아웃: 숙소 메시지 12:00 / 예약 화면 11:00로 안내가 다름 · ++는 세금·수수료 별도</p>
