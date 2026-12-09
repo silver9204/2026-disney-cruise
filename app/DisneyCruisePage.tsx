@@ -463,11 +463,11 @@ const initialChecklist = [
   { id: "hotel", label: "두짓타니 1박 예약·결제 완료", meta: "12/30–31 · ₩393,021 · 환불 불가" },
   { id: "hotel-details", label: "아동 나이·조식 추가 확정", meta: "10세·8세 · 12/31 아동 2명 조식 추가 완료 · 12/7 호텔 답변" },
   { id: "child-breakfast", label: "12/30 체크인 시 아동 조식 요금 결제", meta: "12/31 아침 2명분 예약 확정 · 합계 S$41.97 (서비스료·세금 포함) · 현장 결제 예정" },
-  { id: "checkin-start", label: "온라인 체크인 제출 완료", meta: "2026.12.01 완료 메일 수신 · 디즈니 서류 검토 결과 대기" },
+  { id: "checkin-start", label: "온라인 체크인 최종 승인 완료", meta: "12/1 제출 → 12/8 21:13 한국시간 최종 승인 메일 수신 · Online Check-In Finalized" },
   { id: "pat-confirmed", label: "PAT 확정·도착 서류 수신 완료", meta: "12/31 12:30–12:45 싱가포르 현지 · 탑승 그룹 14" },
   { id: "pat-form", label: "Port Arrival Form Drive 보관 완료", meta: "승선 당일 스마트폰에서 Drive PDF의 QR코드 제시" },
   { id: "booked-activities", label: "테이스팅 2개·랑카위 LAN11 예약 완료", meta: "12/31 코냑 · 1/1 The Whisky Atelier · 1/2 LAN11 가족 4명 · 날짜별 예약 일정 참고" },
-  { id: "checkin-review", label: "디즈니 서류 검토 결과·추가 요청 확인", meta: "Navigator 앱·My Reservations 또는 이메일에서 검토 결과 확인 · 추가 자료 요청 시 제출" },
+  { id: "checkin-review", label: "승선 당일 여권 원본·Port Arrival Form 준비", meta: "체크인 정보·서류 최종 승인 완료 · 제출한 신분증 원본 전부 + Form 출력본 또는 디지털 월렛 저장본 직접 휴대" },
   { id: "pixie-ready", label: "Pixie Dust 구성 확정·개별 포장", meta: "스티커·팔찌·미니 퍼즐 등 가볍고 식품이 아닌 선물 · 8개 내외 준비·포장" },
 ];
 
@@ -784,18 +784,18 @@ export default function DisneyCruisePage() {
 
       <section className="section checkin-section" id="check-in">
         <div className="section-heading">
-          <span className="kicker">ONLINE CHECK-IN · SUBMITTED</span>
+          <span className="kicker">ONLINE CHECK-IN · APPROVED</span>
           <h2>항구 도착 <em>12:30–12:45 확정</em></h2>
-          <p>2026.12.01 온라인 체크인 완료 메일과 Port Arrival Form 수신. 12/31 싱가포르 현지 시간 기준이며, 디즈니의 제출 서류 검토는 남아 있습니다.</p>
+          <p>2026.12.08 최종 승인 메일 수신 · 온라인 체크인 정보와 제출 서류 검토가 완료됐습니다. PAT는 12/31 싱가포르 현지 시간 기준입니다.</p>
         </div>
         <div className="checkin-status"><span>12/31 · 현지 시간</span><strong>PAT 12:30–12:45</strong><small>탑승 그룹 14 · 집합 장소 A1 · 객실 15150 (06B) · 최종 승선 16:00 · 출항 17:00</small></div>
         <div className="checkin-grid">
           <article className="checkin-card featured">
             <span className="checkin-number">01</span>
-            <small className="checkin-when">2026.12.01 · 제출 완료</small>
-            <h3>서류 검토 결과 대기</h3>
-            <p>온라인 체크인 제출은 완료됐습니다. 디즈니 검토 후 승선 준비 완료 여부나 추가 자료 요청을 출항일에 가까워지면 이메일로 안내합니다.</p>
-            <strong className="checkin-action">할 일 · 이메일·Navigator 앱에서 검토 상태 확인</strong>
+            <small className="checkin-when">2026.12.08 21:13 · 한국시간</small>
+            <h3>온라인 체크인 최종 승인 완료</h3>
+            <p>디즈니의 Online Check-In Finalized 메일에서 체크인 정보와 제출 서류의 검토·승인을 확인했습니다. 최종 승인 메일 기준 추가 수정 요청은 없습니다.</p>
+            <strong className="checkin-action">완료 · 서류 검토·승인</strong>
           </article>
           <article className="checkin-card">
             <span className="checkin-number">02</span>
@@ -813,17 +813,17 @@ export default function DisneyCruisePage() {
           </article>
           <article className="checkin-card">
             <span className="checkin-number">04</span>
-            <small className="checkin-when">Drive 보관 완료 · 당일 제시</small>
-            <h3>Port Arrival Form 보관</h3>
-            <p><a href={portArrivalFormUrl} target="_blank" rel="noreferrer">Port Arrival Form PDF</a>를 Google Drive에 보관했습니다. 승선 당일 스마트폰에서 PDF를 열어 QR코드를 제시합니다.</p>
-            <strong className="checkin-action">완료 · Google Drive 보관</strong>
+            <small className="checkin-when">Drive 보관 완료 · 승선용 사본 준비</small>
+            <h3>Port Arrival Form 준비</h3>
+            <p><a href={portArrivalFormUrl} target="_blank" rel="noreferrer">Port Arrival Form PDF</a>는 Google Drive에 보관했습니다. 최종 승인 메일 안내에 따라 출력본 또는 디지털 월렛 저장본을 준비하고, 탑승 그룹 14가 불리면 제시해 승선합니다.</p>
+            <strong className="checkin-action">할 일 · 출력 또는 디지털 월렛 저장</strong>
           </article>
         </div>
         <div className="checkin-followup">
           <div><span>그 다음</span><strong>호텔 → Marina Bay Cruise Centre 이동 예약</strong><small>12:30–12:45 도착에 맞춰 두짓타니 체크아웃·배차·짐 싣기 시간을 정합니다. 차량은 아직 예약하지 않았습니다.</small></div>
           <div><span>도착 안내</span><strong>선택한 PAT 시간대에 도착</strong><small>일찍 도착하면 그늘·좌석·편의시설이 제한된 공간에서 대기할 수 있다고 Form에 안내되어 있습니다.</small></div>
         </div>
-        <div className="checkin-sources"><span>공식 안내</span><a href="https://disneycruise.disney.go.com/en-as/why-cruise-disney/know-before-you-go/kbyg-olci-open/" target="_blank" rel="noreferrer">Online Check-In ↗</a><a href="https://disneycruise.disney.go.com/en-au/ships/adventure/disney-adventure-pre-arrival/" target="_blank" rel="noreferrer">Disney Adventure 사전 준비 ↗</a></div>
+        <div className="checkin-sources"><span>공식 안내</span><a href="https://mail.google.com/mail/u/0/#all/1a2559271ea2b765" target="_blank" rel="noreferrer">12/8 최종 승인 메일 ↗</a><a href="https://disneycruise.disney.go.com/en-as/why-cruise-disney/know-before-you-go/kbyg-olci-open/" target="_blank" rel="noreferrer">Online Check-In ↗</a><a href="https://disneycruise.disney.go.com/en-au/ships/adventure/disney-adventure-pre-arrival/" target="_blank" rel="noreferrer">Disney Adventure 사전 준비 ↗</a></div>
       </section>
 
       <section className="section room-section" id="stateroom">
