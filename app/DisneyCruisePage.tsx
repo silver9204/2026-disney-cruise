@@ -467,8 +467,8 @@ const initialChecklist = [
   { id: "pat-confirmed", label: "PAT 확정·도착 서류 수신 완료", meta: "12/31 12:30–12:45 싱가포르 현지 · 탑승 그룹 14" },
   { id: "pat-form", label: "Port Arrival Form Drive 보관 완료", meta: "승선 당일 스마트폰에서 Drive PDF의 QR코드 제시" },
   { id: "booked-activities", label: "테이스팅 2개·랑카위 LAN11 예약 완료", meta: "12/31 코냑 · 1/1 The Whisky Atelier · 1/2 LAN11 가족 4명 · 날짜별 예약 일정 참고" },
-  { id: "checkin-review", label: "승선 당일 여권 원본·Port Arrival Form 준비", meta: "체크인 정보·서류 최종 승인 완료 · 제출한 신분증 원본 전부 + Form 출력본 또는 디지털 월렛 저장본 직접 휴대" },
-  { id: "pixie-ready", label: "Pixie Dust 구성 확정·개별 포장", meta: "스티커·팔찌·미니 퍼즐 등 가볍고 식품이 아닌 선물 · 8개 내외 준비·포장" },
+  { id: "checkin-review", label: "승선 당일 가족 4명 여권 원본 휴대", meta: "온라인 체크인에 제출한 신분·여행 서류 원본 직접 휴대" },
+  { id: "pixie-ready", label: "Pixie Dust 구성 확정 완료", meta: "8개 내외 · 식품 제외 · 개별 포장 후 승선 시 휴대" },
 ];
 
 function formatCountdown() {
@@ -482,7 +482,7 @@ export default function DisneyCruisePage() {
   const [activeHotelSlides, setActiveHotelSlides] = useState<Record<string, number>>({});
   const [activeOnboard, setActiveOnboard] = useState<Record<string, number>>({ activities: 0, attractions: 0, restaurants: 0 });
   const [activeOnboardSlides, setActiveOnboardSlides] = useState<Record<string, number>>({});
-  const [checked, setChecked] = useState<Record<string, boolean>>({ flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true, "airport-outbound": true, "airport-return": true, "travel-insurance": true });
+  const [checked, setChecked] = useState<Record<string, boolean>>({ flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true, "airport-outbound": true, "airport-return": true, "travel-insurance": true, "pixie-ready": true });
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const days = useMemo(() => formatCountdown(), []);
 
@@ -492,7 +492,7 @@ export default function DisneyCruisePage() {
       if (saved) {
         const parsed = JSON.parse(saved) as Record<string, boolean>;
         parsed["pixie-ready"] ??= parsed["pixie-plan"] === true && parsed["pixie-pack"] === true;
-        const timer = window.setTimeout(() => setChecked({ ...parsed, flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true, "airport-outbound": true, "airport-return": true, "travel-insurance": true }), 0);
+        const timer = window.setTimeout(() => setChecked({ ...parsed, flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true, "airport-outbound": true, "airport-return": true, "travel-insurance": true, "pixie-ready": true }), 0);
         return () => window.clearTimeout(timer);
       }
     } catch {
@@ -813,10 +813,10 @@ export default function DisneyCruisePage() {
           </article>
           <article className="checkin-card">
             <span className="checkin-number">04</span>
-            <small className="checkin-when">Drive 보관 완료 · 승선용 사본 준비</small>
-            <h3>Port Arrival Form 준비</h3>
+            <small className="checkin-when">Drive 보관 완료</small>
+            <h3>Port Arrival Form 준비 완료</h3>
             <p><a href={portArrivalFormUrl} target="_blank" rel="noreferrer">Port Arrival Form PDF</a>는 Google Drive에 보관했습니다. 최종 승인 메일 안내에 따라 출력본 또는 디지털 월렛 저장본을 준비하고, 탑승 그룹 14가 불리면 제시해 승선합니다.</p>
-            <strong className="checkin-action">할 일 · 출력 또는 디지털 월렛 저장</strong>
+            <strong className="checkin-action">완료 · Google Drive 보관</strong>
           </article>
         </div>
         <div className="checkin-followup">
@@ -1098,7 +1098,7 @@ export default function DisneyCruisePage() {
             <h2>Pixie Dust <em>준비 목록</em></h2>
             <p>Pixie Dust만 준비 · 문 장식·Fish Extender 제외</p>
           </div>
-          <div className="pixie-verdict"><span>준비안</span><strong>8개 내외 · 식품 제외</strong><small>가볍고 납작한 소품</small></div>
+          <div className="pixie-verdict"><span>구성 확정 완료</span><strong>8개 내외 · 식품 제외</strong><small>가볍고 납작한 소품</small></div>
         </div>
         <div className="pixie-card">
           <figure><img src={assetPath("/images/pixie-dust-bags.jpg")} alt="스티커와 팔찌로 구성한 Disney Cruise Pixie Dust 선물 봉투" /><figcaption>PHOTO IDEA · PIXIE DUST GIFT BAGS</figcaption></figure>
