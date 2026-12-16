@@ -3,6 +3,7 @@ import { cruisePayments, cruisePaidCents, cruisePaymentStatementUrl, usd } from 
 import { hotelBooking as hotel } from "./hotelBooking";
 import { activityEstimatedTotal } from "./activityFees";
 import { airportTransfer } from "./airportTransfer";
+import { travelInsurance } from "./travelInsurance";
 
 export default function TravelExpenses() {
   return (
@@ -10,13 +11,14 @@ export default function TravelExpenses() {
       <div className="section-heading">
         <span className="kicker">TRAVEL EXPENSES</span>
         <h2>여행 경비 <em>결제 현황</em></h2>
-        <p>항공 · 크루즈 · 숙박 · 교통 및 선택 비용</p>
+        <p>항공 · 크루즈 · 숙박 · 교통 · 보험 및 선택 비용</p>
       </div>
       <div className="expense-summary">
         <article><span>항공 · 4인 왕복 + 귀국 좌석</span><strong>{won(flightPaidTotal)}</strong><small>2026.09.13 결제 완료</small></article>
         <article><span>크루즈 · 4박</span><strong>{usd(cruisePaidCents)}</strong><small>전액 결제 완료 · 잔액 0</small></article>
         <article><span>숙박 · 두짓타니 1박</span><strong>{won(hotel.paid)}</strong><small>2026.09.17 결제 완료 · 세금 포함</small></article>
         <article><span>교통 · 집 ↔ 인천공항 왕복 콜밴</span><strong>{won(airportTransfer.paid)}</strong><small>예약·결제 완료 · 12/30 집 출발 {airportTransfer.departureTime}</small></article>
+        <article><span>여행자보험 · 삼성화재 · 가족 4명</span><strong>{won(travelInsurance.paid)}</strong><small>2026.12.16 가입·결제 완료 · 12/30–1/5</small><small>해외 의료비 상해·질병 각 5천만원 · 자기부담금 없음</small><a href={travelInsurance.policyUrl} target="_blank" rel="noreferrer">보험증권 ↗</a></article>
       </div>
       <details className="expense-category">
         <summary>항공 상세 · {won(flightPaidTotal)}</summary>
@@ -63,7 +65,7 @@ export default function TravelExpenses() {
         <ul><li>12/30 창이 T4 → 두짓타니: Grab 사전예약 예정 · 12/26–27쯤 앱의 예약 가능 기간 재확인 · 현재 미예약·요금 미확정</li><li>호텔 → 크루즈 터미널: Grab 또는 대형 차량 · 확정 PAT 12/31 12:30–12:45 도착 기준으로 견적 확인·예약</li><li>추가 침대: 현재 예약에 추가되지 않음 · 필요할 때만 요금과 가능 여부 문의</li></ul>
         <p>위 항목은 결제 합계에 포함하지 않았습니다.</p>
       </div>
-      <p className="expense-footnote">결제 합계: {won(flightPaidTotal + hotel.paid + airportTransfer.paid)} + {usd(cruisePaidCents)}. 크루즈는 완납했으며, 영수증 통화인 USD로 표시했습니다. 실제 카드 원화 청구액을 확인하기 전에는 임의 환산해 합산하지 않습니다.</p>
+      <p className="expense-footnote">결제 합계: {won(flightPaidTotal + hotel.paid + airportTransfer.paid + travelInsurance.paid)} + {usd(cruisePaidCents)}. 크루즈는 완납했으며, 영수증 통화인 USD로 표시했습니다. 실제 카드 원화 청구액을 확인하기 전에는 임의 환산해 합산하지 않습니다.</p>
     </section>
   );
 }
