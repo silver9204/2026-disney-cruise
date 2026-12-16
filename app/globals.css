@@ -2,37 +2,31 @@
 
 .flight-source-link { display: inline-block; margin-top: 18px; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
 .expense-section { background: #fff; }
-.expense-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 30px; }
-.expense-summary article { padding: 25px; border: 1px solid #dbe5ec; border-radius: 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.expense-summary span, .expense-cruise span { font-size: 16px; }
-.expense-summary strong { font-size: clamp(24px, 2.4vw, 34px); }
-.expense-summary small, .expense-cruise small { font-size: 14px; line-height: 1.6; }
-.expense-summary .expense-total { background: #061c3a; color: white; border-color: #061c3a; }
-.expense-total strong { color: #efb94f; }
-.expense-table-wrap { overflow-x: auto; max-width: 100%; border: 1px solid #dbe5ec; border-radius: 12px; }
-.expense-table { width: 100%; border-collapse: collapse; font-size: 16px; }
-.expense-table caption { text-align: left; padding: 18px; font-weight: 650; }
-.expense-table th, .expense-table td { padding: 16px 18px; text-align: right; border-top: 1px solid #e4ebef; white-space: nowrap; }
-.expense-table th:first-child { text-align: left; }
-.expense-table thead, .expense-table tfoot { background: #f0f5f8; }
-.expense-table a { display: inline-block; color: #045c9e; text-decoration: underline; text-underline-offset: 3px; }
-.expense-table a + a { margin-left: 14px; }
-.expense-cruise { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; background: #f0f5f8; padding: 24px; border-radius: 12px; margin-top: 24px; }
-.expense-cruise > div { display: flex; flex-direction: column; gap: 8px; }
-.expense-cruise strong { font-size: 26px; }
-.expense-cruise > a { color: #045c9e; text-decoration: underline; }
-.expense-cruise + .expense-table-wrap { margin-top: 18px; }
-.expense-footnote { font-size: 15px; line-height: 1.8; color: #667389; margin-top: 18px; }
-.expense-category { margin: 16px 0; padding: 20px; border: 1px solid #dbe5ec; border-radius: 12px; min-width: 0; }
-.expense-category > summary { cursor: pointer; font-size: 18px; font-weight: 700; overflow-wrap: anywhere; }
-.expense-category[open] > summary { margin-bottom: 18px; }
-.expense-category p { margin: 14px 0; line-height: 1.7; }
-.expense-category a { color: #045c9e; text-decoration: underline; }
-.expense-pending { margin-top: 24px; padding: 24px; background: #f0f5f8; border-radius: 12px; line-height: 1.8; }
-.expense-pending h3 { font-size: 20px; }
-.expense-pending h3 small { display: block; font-size: 15px; font-weight: 400; color: #667389; }
-.expense-pending ul { padding-left: 22px; margin: 12px 0; }
-.expense-pending p { font-size: 15px; }
+.expense-paid-total { padding: 28px 32px; background: #061c3a; color: #fff; border-radius: 12px; margin-bottom: 40px; }
+.expense-paid-total > span { font-size: 15px; color: #c3d3e2; }
+.expense-paid-total p { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px 20px; margin: 12px 0; }
+.expense-paid-total strong { font-size: clamp(25px, 3.4vw, 38px); font-variant-numeric: tabular-nums; }
+.expense-paid-total p > span { color: #9fb4c9; font-size: 22px; }
+.expense-paid-total small { color: #c3d3e2; font-size: 13px; }
+.expense-group { margin-top: 38px; }
+.expense-group h3, .expense-undecided h3 { font-size: 20px; margin-bottom: 16px; }
+.expense-group h3 > span { font-size: 14px; color: #667389; font-weight: 400; margin-left: 8px; }
+.expense-ledger { margin: 0; border-top: 2px solid #233d55; }
+.expense-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 28px; padding: 22px 0; border-bottom: 1px solid #e0e7ed; }
+.expense-row dt { min-width: 0; }
+.expense-row dt > strong { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 18px; }
+.expense-row p { font-size: 15px; line-height: 1.7; margin: 5px 0; }
+.expense-row small { display: block; font-size: 13px; line-height: 1.8; color: #667389; }
+.expense-row a { display: inline-block; margin-top: 7px; color: #045c9e; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.expense-row dd { margin: 0; font-size: 22px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; }
+.expense-status { padding: 3px 8px; border-radius: 4px; background: #e7f3ef; color: #28624d; font-size: 12px; font-weight: 600; }
+.expense-status.estimate { background: #fff3db; color: #805e18; }
+.expense-undecided { margin-top: 38px; }
+.expense-undecided ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid #dbe5ec; }
+.expense-undecided li { padding: 14px 0; display: flex; flex-wrap: wrap; gap: 5px 20px; font-size: 14px; line-height: 1.7; border-bottom: 1px solid #e0e7ed; }
+.expense-undecided li strong { font-weight: 600; }
+.expense-undecided li span { color: #667389; }
+.expense-footnote { font-size: 13px; line-height: 1.8; color: #667389; margin-top: 22px; }
 .flight-documents { margin-top: 40px; scroll-margin-top: 90px; }
 .flight-documents h3 { font-size: 24px; }
 .flight-documents > p { font-size: 16px; color: #b6cbdc; margin: 10px 0 20px; }
@@ -41,10 +35,10 @@
 .flight-document-grid h4 { font-size: 18px; margin: 0 0 12px; }
 .flight-document-grid a { display: block; font-size: 16px; padding: 9px 0; color: #d6e9f2; text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 760px) {
-  .expense-summary { grid-template-columns: 1fr; }
+  .expense-paid-total { padding: 24px; }
+  .expense-row { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 20px 0; }
+  .expense-row dd { text-align: left; font-size: 21px; }
   .flights-section .fare { flex-direction: column; align-items: flex-start; gap: 12px; }
-  .expense-table caption::after { content: " · 좌우로 밀어 전체 보기"; display: block; font-size: 14px; font-weight: 400; color: #667389; margin-top: 8px; }
-  .expense-table th, .expense-table td { padding: 13px; font-size: 15px; }
   .flight-document-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .booked-section { background: #f3f8f7; }
