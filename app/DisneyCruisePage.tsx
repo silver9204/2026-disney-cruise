@@ -447,12 +447,14 @@ function routeSegment(from: { lat: number; lng: number }, to: { lat: number; lng
 
 const initialChecklist = [
   { id: "flight", label: "대한항공 왕복 항공권 발권 완료", meta: "9/13 결제 · 12/30 KE643 출국 · 1/4 KE644 출발, 1/5 귀국" },
-  { id: "airport-outbound", label: "출국일 집 → 인천공항 콜밴 예약·결제 완료", meta: "2026.12.30 집 출발 10:30 · 인천 T2 · KE643 14:35 출발 · 왕복 총 220,000원 결제 완료" },
+  { id: "airport-outbound", label: "출국일 집 → 인천공항 콜밴 예약·결제 완료", meta: `${airportTransfer.outboundDate} 집 출발 ${airportTransfer.departureTime} · 인천 T2 · KE643 14:35 출발 · 왕복 총 ${won(airportTransfer.paid)} 결제 완료` },
+  { id: "prestige-lounge", label: "출국편 대한항공 프레스티지 라운지 4명 예약 완료", meta: "12/30 11:00–12:00 입장 · 인천 T2 서편 가든 · 218번 게이트 근처 · 모닝캄 클럽 바우처 4매" },
   { id: "airport-return", label: "귀국일 인천공항 → 집 콜밴 예약·결제 완료", meta: "2027.01.05 · 인천 T2 · KE644 05:45 도착 후 이용 · 귀국 픽업 시각 별도 확인" },
   { id: "changi-hotel-grab", label: "12/26–27 · 창이 T4 → 두짓타니 Grab 사전예약", meta: "12/30 KE643 20:25 T4 도착 · T4 출발지 선택 가능 확인 · 앱에서 예약 가능 기간 재확인 후 예약 · 현재 미예약" },
   { id: "port-transfer", label: "호텔 → 터미널 차량·픽업 시각 결정", meta: "12/31 12:30–12:45 도착 기준 · 인원·짐 적재량·당일 교통 확인" },
   { id: "disembarkation-day", label: "1/4 하선 후 일정·짐 보관·공항 이동 계획", meta: "싱가포르 아침 하선 → KE644 22:30 창이 T4 출발 · 짐 보관 장소·낮 일정·공항 도착 목표 시각·이동수단 결정" },
-  { id: "duty-free-order", label: "인터넷 면세점 주문", meta: "출국 전 주문 · 인천 T2 인도장 위치·수령 가능 시간 확인" },
+  { id: "duty-free-order", label: "인터넷 면세점 주문 완료", meta: "12/30 인천 T2 출국 시 수령 예정" },
+  { id: "duty-free-pickup", label: "출국일 면세품 수령", meta: "인천 T2 인도장 위치·수령 가능 시간 확인 후 탑승 전 수령" },
   { id: "travel-esim", label: "해외 eSIM 신청", meta: "싱가포르 + 1/2 말레이시아 랑카위 지원 확인 · 사용 기간·데이터 용량·개통 시점 확인 · 해상 통신은 별도" },
   { id: "travel-insurance", label: "가족 4명 여행자보험 가입 완료", meta: "삼성화재 · 12/30–1/5 · 26,280원 결제 완료 · 보험증권 Drive 보관" },
   { id: "passport", label: "여권 유효기간 확인", meta: "4권 모두 확인 완료 · 갱신 불필요" },
@@ -482,7 +484,7 @@ export default function DisneyCruisePage() {
   const [activeHotelSlides, setActiveHotelSlides] = useState<Record<string, number>>({});
   const [activeOnboard, setActiveOnboard] = useState<Record<string, number>>({ activities: 0, attractions: 0, restaurants: 0 });
   const [activeOnboardSlides, setActiveOnboardSlides] = useState<Record<string, number>>({});
-  const [checked, setChecked] = useState<Record<string, boolean>>({ flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true, "airport-outbound": true, "airport-return": true, "travel-insurance": true, "pixie-ready": true });
+  const [checked, setChecked] = useState<Record<string, boolean>>({ flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true, "airport-outbound": true, "prestige-lounge": true, "duty-free-order": true, "airport-return": true, "travel-insurance": true, "pixie-ready": true });
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const days = useMemo(() => formatCountdown(), []);
 
@@ -492,7 +494,7 @@ export default function DisneyCruisePage() {
       if (saved) {
         const parsed = JSON.parse(saved) as Record<string, boolean>;
         parsed["pixie-ready"] ??= parsed["pixie-plan"] === true && parsed["pixie-pack"] === true;
-        const timer = window.setTimeout(() => setChecked({ ...parsed, flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true, "airport-outbound": true, "airport-return": true, "travel-insurance": true, "pixie-ready": true }), 0);
+        const timer = window.setTimeout(() => setChecked({ ...parsed, flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true, "airport-outbound": true, "prestige-lounge": true, "duty-free-order": true, "airport-return": true, "travel-insurance": true, "pixie-ready": true }), 0);
         return () => window.clearTimeout(timer);
       }
     } catch {
@@ -628,6 +630,12 @@ export default function DisneyCruisePage() {
           </article>
         </div>
         <div className="risk-note"><strong>공항 왕복 콜밴 · 예약·결제 완료</strong><span>12/30 집 출발 {airportTransfer.departureTime} → 인천 T2</span><span>1/5 KE644 05:45 도착 후 인천 T2 → 집</span><span>왕복 총 {won(airportTransfer.paid)} · 귀국 픽업 시각 별도 확인</span></div>
+        <div className="risk-note">
+          <strong>12/30 대한항공 프레스티지 라운지 · 4명 예약 완료</strong>
+          <span>11:00–12:00 입장 · 인천 T2 서편 가든 · 218번 게이트 근처</span>
+          <span>모닝캄 클럽 라운지 바우처 4매</span>
+        </div>
+        <div className="risk-note"><strong>인터넷 면세점 주문 완료</strong><span>12/30 탑승 전 인천 T2 인도장에서 수령</span></div>
         <div className="risk-note"><strong>승선 전날 도착</strong><span>12/30 두짓타니 1박 예약 완료</span><span>12/31 항구 도착 12:30–12:45 · 현지 시간</span></div>
       </section>
 
