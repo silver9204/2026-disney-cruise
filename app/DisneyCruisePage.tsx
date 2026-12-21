@@ -11,7 +11,7 @@ import { airportTransfer } from "./airportTransfer";
 
 const publicBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const assetPath = (path: string) => `${publicBasePath}${path}`;
-const portArrivalFormUrl = "https://drive.google.com/file/d/1iXwxeW9ivI7cunjSbab4ClBKnDg6Du0B/view?usp=drivesdk";
+import { Agenda, Navigation, Wallet, Tickets, ShipLinks, More, pat as portArrivalFormUrl } from "./TripNav";
 const cruiseContractUrl = "https://drive.google.com/file/d/1Otq2dwAzBiDTRIlU5Tr1NZGK8XHG3DPy/view?usp=drivesdk";
 
 const itinerary = [
@@ -408,7 +408,6 @@ const onboardExplorers = [
 
 const airportMapPoint = { lat: 1.36442, lng: 103.99153 };
 const portMapPoint = { lat: 1.26639, lng: 103.86052 };
-const hotelZoneMapPoint = { lat: 1.296, lng: 103.836 };
 const mapCenter = { lat: 1.316, lng: 103.895 };
 const mapZoom = 12;
 const mapFrameOffsetY = -30;
@@ -485,7 +484,38 @@ export default function DisneyCruisePage() {
   const [activeOnboard, setActiveOnboard] = useState<Record<string, number>>({ activities: 0, attractions: 0, restaurants: 0 });
   const [activeOnboardSlides, setActiveOnboardSlides] = useState<Record<string, number>>({});
   const [checked, setChecked] = useState<Record<string, boolean>>({ flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true, "airport-outbound": true, "prestige-lounge": true, "duty-free-order": true, "airport-return": true, "travel-insurance": true, "pixie-ready": true });
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [page,setPage]=useState("home");
+  const [query,setQuery]=useState("");
+  const [deckFilter,setDeckFilter]=useState("");
+  const [favorites,setFavorites]=useState<string[]>([]);
+  useEffect(()=>{
+    function navigate(){
+      const key=location.hash.replace(/^#\/?/,"");
+      const aliases:Record<string,string>={"booked-hotel":"hotels","hotel-map":"hotels","onboard-guide":"ship","onboard-magic":"ship"};
+      const route=aliases[key]??key;
+      setPage(["home","schedule","ship","documents","more","flight-documents","voyage","overview","flights","hotels","check-in","stateroom","booked-activities","activities","attractions","restaurants","plan","pixie-dust","checklist","expenses"].includes(route)?route:"home");
+      requestAnimationFrame(()=>{
+        const target = key==="hotel-map" ? document.getElementById(key) : null;
+        if(target) target.scrollIntoView();
+        else window.scrollTo({top:0,behavior:"instant"});
+      });
+    }
+    const initial=setTimeout(()=>{
+      navigate();
+      try {
+        const saved=JSON.parse(localStorage.getItem("ship-stars")??"[]");
+        if(Array.isArray(saved)) setFavorites(saved);
+      } catch { /* Optional local preferences */ }
+    },0);
+    window.addEventListener("hashchange",navigate);
+    return ()=>{clearTimeout(initial);window.removeEventListener("hashchange",navigate)};
+  },[]);
+  const venues=onboardExplorers.flatMap(section=>section.items.map((item,index)=>({...item,index,group:section.id})));
+  const decks=(range:string)=>{
+    const [a,b]=range.split("–").map(Number);
+    return Array.from({length:(b||a)-a+1},(_,i)=>String(a+i));
+  };
+  const matches=venues.filter(v=>[v.title,v.meta,v.description,...v.locations.map(l=>l.venue)].join(" ").toLowerCase().includes(query.trim().toLowerCase())&&(!deckFilter||v.locations.some(l=>decks(l.deck).includes(deckFilter))));
   const days = useMemo(() => formatCountdown(), []);
 
   useEffect(() => {
@@ -518,42 +548,29 @@ export default function DisneyCruisePage() {
 
   return (
     <main>
-      <header className={`topbar${mobileNavOpen ? " mobile-nav-open" : ""}`}>
-        <a className="brand" href="#top" aria-label="페이지 맨 위로" onClick={() => setMobileNavOpen(false)}>
-          <span className="brand-star">✦</span>
-          <span>Disney Adventure</span>
-          <small>FAMILY VOYAGE 2026</small>
-        </a>
-        <button
-          className="mobile-nav-toggle"
-          type="button"
-          aria-label={mobileNavOpen ? "메뉴 닫기" : "메뉴 열기"}
-          aria-expanded={mobileNavOpen}
-          aria-controls="primary-navigation"
-          onClick={() => setMobileNavOpen((open) => !open)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-        <nav id="primary-navigation" className={mobileNavOpen ? "open" : ""} aria-label="주요 섹션" onClick={() => setMobileNavOpen(false)}>
-          <a href="#voyage">항해 일정</a>
-          <a href="#flights">항공</a>
-          <a href="#hotels">호텔</a>
-          <a href="#check-in">온라인 체크인</a>
-          <a href="#stateroom">객실</a>
-          <a href="#booked-activities">예약 액티비티</a>
-          <a href="#activities">공연·체험</a>
-          <a href="#attractions">놀이·시설</a>
-          <a href="#restaurants">식당</a>
-          <a href="#pixie-dust">Pixie Dust</a>
-          <a href="#checklist">체크리스트</a>
-          <a href="#expenses">여행 경비</a>
-          <a className="mobile-doc-link" href="#documents">예약 문서</a>
-        </nav>
-        <a className="nav-cta" href="#documents">예약 문서</a>
-      </header>
-
+      <Navigation page={page}/>
+      {(page==="home"||page==="schedule")&&<Agenda home={page==="home"} checked={checked} toggle={toggleItem}/>}
+      {page==="more"&&<More/>}
+      {page==="flight-documents"&&<section className="trip-panel"><small>FLIGHT DOCUMENTS</small><h1>가족 항공권</h1><Tickets/><p>출국 KE643 · 47D / E / F / G<br/>귀국 KE644 · 30D / E / F / G</p><a href="#/documents">전체 문서와 영수증 →</a></section>}
+      {page==="ship"&&<section className="trip-panel"><small>ON BOARD</small><h1>선내 가이드</h1><ShipLinks/>
+        <h2>장소 찾기</h2>
+        <div className="trip-search"><input type="search" aria-label="장소 검색" placeholder="장소, 공연, 음식 검색" value={query} onChange={e=>setQuery(e.target.value)}/>
+          <select aria-label="데크 선택" value={deckFilter} onChange={e=>setDeckFilter(e.target.value)}><option value="">전체 데크</option>
+            {[...new Set(venues.flatMap(v=>v.locations.flatMap(l=>decks(l.deck))))].sort((a,b)=>Number(a)-Number(b)).map(d=><option key={d} value={d}>Deck {d}</option>)}</select></div>
+        {!matches.length&&<p>일치하는 장소가 없습니다. 검색어나 데크를 바꿔 보세요.</p>}
+        {matches.sort((a,b)=>Number(favorites.includes(b.title))-Number(favorites.includes(a.title))).map(v=>
+          <div key={v.title} className="trip-place">
+            <a href={"#/"+v.group} onClick={()=>setActiveOnboard(prev=>({...prev,[v.group]:v.index}))}>
+              <strong>{v.title}</strong>{v.locations.map(l=><span key={l.deck+l.venue}>DECK {l.deck} · {l.zone} {l.venue}</span>)}
+            </a>
+            <button aria-label={v.title+" 즐겨찾기"} aria-pressed={favorites.includes(v.title)} onClick={()=>{
+              const next=favorites.includes(v.title)?favorites.filter(t=>t!==v.title):[...favorites,v.title];
+              setFavorites(next);
+              try {localStorage.setItem("ship-stars",JSON.stringify(next))} catch { /* Session only */ }
+            }}>{favorites.includes(v.title)?"★":"☆"}</button>
+          </div>)}
+      </section>}
+      {page==="overview" && <>
       <section className="hero" id="top">
         <div className="hero-glow hero-glow-one" />
         <div className="hero-glow hero-glow-two" />
@@ -580,7 +597,13 @@ export default function DisneyCruisePage() {
         <i />
         <div><span>객실</span><strong>15150 · Category 06B</strong><small>Verandah</small></div>
       </section>
-
+      <footer>
+        <div className="footer-brand"><span>✦</span><strong>Disney Adventure</strong><small>2026–2027 가족 여행 일정</small></div>
+        <div className="sources"><span>주요 출처</span><a href="https://www.ica.gov.sg/enter-transit-depart/entering-singapore" target="_blank" rel="noreferrer">Singapore ICA</a><a href="https://disneycruise.disney.go.com/en-as/guest-services/departure-port-address-parking/" target="_blank" rel="noreferrer">Disney 터미널 안내</a><a href="https://disneycruise.disney.go.com/en-nz/faq/prohibited-items/door-decorations/" target="_blank" rel="noreferrer">문 장식 규정</a><a href="https://disneycruise.disney.go.com/en-ph/ships/adventure/stateroom-subtypes/verandah/" target="_blank" rel="noreferrer">객실 사양</a><a href="https://disneycruise.disney.go.com/en-gb/ships/deck-plans/adventure/10701/" target="_blank" rel="noreferrer">Disney Deck plan</a></div>
+        <p>가족 여행 준비 자료 · 항공 운임과 운항 기재, 크루즈 일정은 변경될 수 있습니다.</p>
+      </footer>
+      </>}
+      {page==="voyage" && <>
       <section className="section voyage-section" id="voyage">
         <div className="section-heading centered">
           <span className="kicker">YOUR VOYAGE</span>
@@ -606,7 +629,8 @@ export default function DisneyCruisePage() {
           <span><b>1/5 05:45</b> 인천 도착</span>
         </div>
       </section>
-
+      </>}
+      {page==="flights" && <>
       <section className="section flights-section" id="flights">
         <div className="section-heading">
           <span className="kicker light">CONFIRMED FLIGHTS</span>
@@ -626,7 +650,7 @@ export default function DisneyCruisePage() {
             <div className="flight-title"><span className="airline-mark gold">4</span><div><small>Boeing 777-300ER · 왕복 동일 기종</small><h3>좌석과 수하물</h3></div></div>
             <div className="compare-table"><div><span>출국 KE643</span><strong>47D · 47E · 47F · 47G</strong></div><div><span>귀국 KE644</span><strong>30D · 30E · 30F · 30G</strong></div><div><span>위탁수하물</span><strong>각 구간 1인 1개</strong></div><div><span>귀국편 유료좌석 4명</span><strong>{won(seatTotal)}</strong></div></div>
             <div className="verdict"><span>결제 완료</span><p>귀국편 좌석 지정료 · 1인 40,400원</p></div>
-            <a className="flight-source-link" href="#flight-documents">4명분 e-ticket·영수증 보기 ↗</a>
+            <a className="flight-source-link" href="#/flight-documents">4명분 e-ticket 보기 ↗</a>
           </article>
         </div>
         <div className="risk-note"><strong>공항 왕복 콜밴 · 예약·결제 완료</strong><span>12/30 집 출발 {airportTransfer.departureTime} → 인천 T2</span><span>1/5 KE644 05:45 도착 후 인천 T2 → 집</span><span>왕복 총 {won(airportTransfer.paid)} · 귀국 픽업 시각 별도 확인</span></div>
@@ -642,7 +666,8 @@ export default function DisneyCruisePage() {
         </div>
         <div className="risk-note"><strong>승선 전날 도착</strong><span>12/30 두짓타니 1박 예약 완료</span><span>12/31 항구 도착 12:30–12:45 · 현지 시간</span></div>
       </section>
-
+      </>}
+      {page==="hotels" && <>
       <section className="section hotel-section" id="hotels">
         <div className="section-heading hotel-heading">
           <div>
@@ -793,7 +818,8 @@ export default function DisneyCruisePage() {
         </details>
 
       </section>
-
+      </>}
+      {page==="check-in" && <>
       <section className="section checkin-section" id="check-in">
         <div className="section-heading">
           <span className="kicker">ONLINE CHECK-IN · APPROVED</span>
@@ -837,7 +863,8 @@ export default function DisneyCruisePage() {
         </div>
         <div className="checkin-sources"><span>공식 안내</span><a href="https://mail.google.com/mail/u/0/#all/1a2559271ea2b765" target="_blank" rel="noreferrer">12/8 최종 승인 메일 ↗</a><a href="https://disneycruise.disney.go.com/en-as/why-cruise-disney/know-before-you-go/kbyg-olci-open/" target="_blank" rel="noreferrer">Online Check-In ↗</a><a href="https://disneycruise.disney.go.com/en-au/ships/adventure/disney-adventure-pre-arrival/" target="_blank" rel="noreferrer">Disney Adventure 사전 준비 ↗</a></div>
       </section>
-
+      </>}
+      {page==="stateroom" && <>
       <section className="section room-section" id="stateroom">
         <div className="section-heading centered">
           <span className="kicker">YOUR STATEROOM</span>
@@ -914,69 +941,94 @@ export default function DisneyCruisePage() {
           </div>
         </div>
       </section>
-
+      </>}
+      {page==="booked-activities" && <>
       <BookedActivities />
-
-      <section className="legacy-onboard" id="onboard-guide" aria-hidden="true">
-        <div className="onboard-heading">
-          <div className="section-heading">
-            <span className="kicker light">ACTIVITY · ATTRACTION · RESTAURANT</span>
-            <h2>4박 동안 <em>놓치지 않을 것들</em></h2>
-            <p>공연 시간과 체험·식당 예약 여부는 Navigator 앱에서 확인합니다. 아래는 Disney Adventure 공식 안내를 정리한 목록입니다.</p>
-          </div>
-          <div className="onboard-rules">
-            <span><b>01</b> 예약 먼저</span><span><b>02</b> 첫날 시설 위치 확인</span><span><b>03</b> 매일 앱 확인</span>
-          </div>
-        </div>
-
-        <div className="onboard-grid">
-          <article className="onboard-card activity-card">
-            <header><span>01 · ACTIVITY</span><h3>공연과 키즈 클럽</h3><p>공연 일정과 키즈 클럽 이용 시간을 확인합니다.</p></header>
-            <div className="onboard-list">
-              <div className="priority"><b>SHOW</b><span><strong>Disney Seas the Adventure</strong><small>Walt Disney Theatre · 공연 일정은 앱에서 확인</small></span><em>INCLUDED</em></div>
-              <div><b>SHOW</b><span><strong>Remember</strong><small>WALL-E와 EVE가 이끄는 오리지널 무대</small></span><em>INCLUDED</em></div>
-              <div><b>LIVE</b><span><strong>Moana: Call of the Sea</strong><small>Wayfinder Bay에서 펼쳐지는 라이브 공연</small></span><em>INCLUDED</em></div>
-              <div><b>KIDS</b><span><strong>Oceaneer · Edge · Vibe</strong><small>각각 3–10세 · 11–14세 · 14–17세</small></span><em>REGISTER</em></div>
-              <div><b>PLAY</b><span><strong>Baymax Cinemas · Karaoke</strong><small>더운 시간대나 휴식일의 실내 대안</small></span><em>CHECK APP</em></div>
-            </div>
-            <a href="https://disneycruise.disney.go.com/en-eu/ships/adventure/entertainment/" target="_blank" rel="noreferrer">디즈니 공식 공연 안내 ↗</a>
-          </article>
-
-          <article className="onboard-card attraction-card">
-            <header><span>02 · ATTRACTION</span><h3>상부 데크 놀이기구·수영장</h3><p>Marvel Landing과 Toy Story Place의 위치·운영시간을 확인합니다.</p></header>
-            <div className="onboard-list">
-              <div className="priority"><b>D18–19</b><span><strong>Marvel Landing</strong><small>Ironcycle · Groot Galaxy Spin · Pym Quantum Racers</small></span><em>TOP PICK</em></div>
-              <div><b>D17</b><span><strong>Toy Story Place</strong><small>패밀리 풀 · 워터 슬라이드 · 스플래시 존</small></span><em>FAMILY</em></div>
-              <div><b>D10</b><span><strong>Wayfinder Bay</strong><small>Moana 테마 수영장·바·공연장</small></span><em>SUNSET</em></div>
-              <div><b>D6–7</b><span><strong>San Fransokyo Street</strong><small>실내 아케이드·Baymax Cinemas</small></span><em>INDOOR</em></div>
-              <div><b>TIP</b><span><strong>첫날 키·신장 제한 확인</strong><small>인기 라이드 대기와 운영 여부는 앱에서 재확인</small></span><em>CHECK APP</em></div>
-            </div>
-            <a href="https://disneycruise.disney.go.com/en-ph/ships/adventure/themed-areas/" target="_blank" rel="noreferrer">디즈니 공식 테마 구역 안내 ↗</a>
-          </article>
-
-          <article className="onboard-card dining-card">
-            <header><span>03 · RESTAURANT</span><h3>포함 식사부터 예약 식사까지</h3><p>지정된 로테이셔널 다이닝과 퀵서비스 식당을 이용합니다.</p></header>
-            <div className="onboard-list">
-              <div className="priority"><b>DINNER</b><span><strong>Rotational Dining</strong><small>캐릭터 · 애니메이션 · Enchanted Summer/Pixar 그룹</small></span><em>INCLUDED</em></div>
-              <div><b>CHARACTER</b><span><strong>Hollywood Spotlight · Navigator&apos;s</strong><small>미키와 친구들 또는 Captain&apos;s Table</small></span><em>SCHEDULED</em></div>
-              <div><b>QUICK</b><span><strong>Mowgli · Gramma Tala · Cosmic Kebabs</strong><small>선상 이동 중 빠르게 먹기 좋은 선택</small></span><em>INCLUDED</em></div>
-              <div><b>SNACK</b><span><strong>Pizza Planet · Wheezy&apos;s Freezies</strong><small>Toy Story Place에서 물놀이와 한 번에</small></span><em>INCLUDED</em></div>
-              <div><b>PREMIUM</b><span><strong>Palo · Mike &amp; Sulley&apos;s</strong><small>사전 예약 필요 · 별도 요금</small></span><em>RESERVE</em></div>
-            </div>
-            <a href="https://disneycruise.disney.go.com/en-sg/ships/adventure/dining/" target="_blank" rel="noreferrer">디즈니 공식 식당 안내 ↗</a>
-          </article>
-        </div>
-
+      </>}
+      {page==="plan" && <>
+      <section className="section onboard-plan-section">
+        <details open className="hotel-research-archive">
+          <summary>선내 일정 아이디어 · 미확정</summary>
         <div className="four-night-plan">
-          <div className="plan-intro"><span>4-NIGHT PLAN</span><strong>공연과 식사 시간을 확인한 뒤 낮 일정 결정</strong><small>정확한 시간과 운영 여부는 승선 후 Navigator 앱 기준</small></div>
+          <div className="plan-intro"><span>4-NIGHT PLAN</span><strong>공연과 식사 시간을 확인한 뒤 낮 일정 결정</strong><small>정확한 시간과 운영 여부는 승선 후 Disney Cruise Line 앱 기준</small></div>
           <div><b>NIGHT 1</b><strong>Disney Seas</strong><span>첫 로테이셔널 디너</span></div>
           <div><b>DAY 2</b><strong>Marvel Landing</strong><span>저녁 Remember</span></div>
           <div><b>DAY 3</b><strong>랑카위 · LAN11</strong><span>09:00–13:45 가족 투어</span></div>
           <div><b>DAY 4</b><strong>키즈 클럽 · 재탑승</strong><span>별도 예약한 식당 이용</span></div>
         </div>
+        </details>
       </section>
-
+      </>}
+      {page==="pixie-dust" && <>
+      <section className="section pixie-section" id="pixie-dust">
+        <div className="pixie-heading">
+          <div className="section-heading">
+            <span className="kicker light">PIXIE DUST ONLY</span>
+            <h2>Pixie Dust <em>준비 목록</em></h2>
+            <p>Pixie Dust만 준비 · 문 장식·Fish Extender 제외</p>
+          </div>
+          <div className="pixie-verdict"><span>구성 확정 완료</span><strong>8개 내외 · 식품 제외</strong><small>가볍고 납작한 소품</small></div>
+        </div>
+        <div className="pixie-card">
+          <figure><img src={assetPath("/images/pixie-dust-bags.jpg")} alt="스티커와 팔찌로 구성한 Disney Cruise Pixie Dust 선물 봉투" /><figcaption>PHOTO IDEA · PIXIE DUST GIFT BAGS</figcaption></figure>
+          <div className="pixie-copy">
+            <span className="kicker">WHAT TO PACK</span>
+            <h3>선물 봉투 8개 준비</h3>
+            <div className="pixie-ideas"><span>캐릭터 스티커</span><span>야광 팔찌</span><span>임시 타투</span><span>미니 노트</span><span>작은 퍼즐</span><span>가벼운 키링</span></div>
+            <div className="pixie-steps"><div><b>01</b><span><strong>한 봉투당 2–3개</strong><small>작고 가벼운 물건으로 구성</small></span></div><div><b>02</b><span><strong>개별 포장</strong><small>“Happy Sailing” 태그만 간단히</small></span></div><div><b>03</b><span><strong>승선 후 전달</strong><small>복도 통행을 막지 않도록 전달</small></span></div></div>
+            <div className="pixie-note"><strong>피할 것</strong><span>식품 · 액체 · 슬라임 · 깨지는 장난감 · 개인정보가 적힌 태그</span></div>
+            <a href="https://celebratingwithkids.com/pixie-dust-gift-ideas/" target="_blank" rel="noreferrer">Pixie Dust 아이디어와 사진 출처 ↗</a>
+          </div>
+        </div>
+      </section>
+      </>}
+      {page==="checklist" && <>
+      <section className="section checklist-section" id="checklist">
+        <div className="section-heading split-heading">
+          <div><span className="kicker">BEFORE WE SAIL</span><h2>출항 전 <em>체크리스트</em></h2></div>
+          <div className="check-progress"><strong>{doneCount}<small> / {initialChecklist.length}</small></strong><span>준비 완료</span></div>
+        </div>
+        <div className="checklist-grid">
+          {initialChecklist.map((item) => (
+            <button className={`check-item ${checked[item.id] ? "done" : ""}`} key={item.id} onClick={() => toggleItem(item.id)}>
+              <span className="checkbox">{checked[item.id] ? "✓" : ""}</span>
+              <span><strong>{item.label}</strong><small>{item.meta}</small></span>
+            </button>
+          ))}
+        </div>
+        <p className="storage-note">체크 상태는 이 브라우저에만 저장됩니다.</p>
+      </section>
+      </>}
+      {page==="expenses" && <>
+      <TravelExpenses />
+      </>}
+      {page==="documents" && <>
+      <Wallet/>
+      <section className="section docs-section" id="documents">
+        <div className="section-heading centered">
+          <span className="kicker light">TRAVEL DOCUMENTS</span>
+          <h2>예약·체크인 원본 문서</h2>
+          <p>Google Drive 원본 · 접근 권한이 있는 계정으로 로그인</p>
+        </div>
+        <div className="docs-grid">
+          <a href={portArrivalFormUrl} target="_blank" rel="noreferrer"><span>PAT</span><div><strong>Port Arrival Form · 항구 도착 서류</strong><small>12/31 12:30–12:45 · 그룹 14 · Drive 권한 필요 · PDF</small></div></a>
+          <a href={cruiseContractUrl} target="_blank" rel="noreferrer"><span>DCL</span><div><strong>Cruise Contract · 크루즈 계약서</strong><small>2026.12.01 체크인 메일 첨부 원본 · Drive 권한 필요 · PDF</small></div></a>
+          <a href="https://drive.google.com/file/d/1W3zyVJJR4oJlTYhfrhClcxx-BEJmN2om/view?usp=drivesdk" target="_blank" rel="noreferrer"><span>01</span><div><strong>크루즈 일정표</strong><small>Google Drive 원본 · PDF</small></div><b>↗</b></a>
+          <a href="https://drive.google.com/file/d/1c7h2h_V8t7HAxwcCCbvaYh-JwqJdZUO-/view?usp=drivesdk" target="_blank" rel="noreferrer"><span>02</span><div><strong>예약확정서</strong><small>Drive 권한 필요 · PDF</small></div><b>↗</b></a>
+          <a href={cruisePaymentStatementUrl} target="_blank" rel="noreferrer"><span>03</span><div><strong>최종 결제내역서 · 완납</strong><small>2026.09.10 발행 · Drive 권한 필요 · PDF</small></div><b>↗</b></a>
+          <a href="https://drive.google.com/file/d/10Rg6EBfm-r_vIl_XgEuotjHMpcW_AL0d/view?usp=drivesdk" target="_blank" rel="noreferrer"><span>04</span><div><strong>예약 시 유의사항</strong><small>Google Drive 원본 · PDF</small></div><b>↗</b></a>
+        </div>
+        <div className="flight-documents" id="flight-documents">
+          <h3>항공 원본 · 2026.09.13 발권</h3>
+          <p>e-ticket 4개 · 항공권 영수증 4개 · 귀국 유료좌석 EMD 영수증 4개</p>
+          <div className="flight-document-grid">{flightPayments.map((item) => (
+            <article key={item.label}><h4>{item.label}</h4><a href={item.ticketUrl} target="_blank" rel="noreferrer">e-ticket ↗</a><a href={item.receiptUrl} target="_blank" rel="noreferrer">항공권 영수증 ↗</a><a href={item.seatReceiptUrl} target="_blank" rel="noreferrer">유료좌석 영수증 ↗</a></article>
+          ))}</div>
+        </div>
+      </section>
+      </>}
       {onboardExplorers.map((section, sectionIndex) => {
+        if(section.id!==page) return null;
         const activeIndex = activeOnboard[section.id] ?? 0;
         const activeItem = section.items[activeIndex];
         const slideKey = `${section.id}-${activeIndex}`;
@@ -1014,163 +1066,6 @@ export default function DisneyCruisePage() {
           </section>
         );
       })}
-
-      <section className="section onboard-plan-section">
-        <details className="hotel-research-archive">
-          <summary>선내 일정 아이디어 · 미확정</summary>
-        <div className="four-night-plan">
-          <div className="plan-intro"><span>4-NIGHT PLAN</span><strong>공연과 식사 시간을 확인한 뒤 낮 일정 결정</strong><small>정확한 시간과 운영 여부는 승선 후 Disney Cruise Line 앱 기준</small></div>
-          <div><b>NIGHT 1</b><strong>Disney Seas</strong><span>첫 로테이셔널 디너</span></div>
-          <div><b>DAY 2</b><strong>Marvel Landing</strong><span>저녁 Remember</span></div>
-          <div><b>DAY 3</b><strong>랑카위 · LAN11</strong><span>09:00–13:45 가족 투어</span></div>
-          <div><b>DAY 4</b><strong>키즈 클럽 · 재탑승</strong><span>별도 예약한 식당 이용</span></div>
-        </div>
-        </details>
-      </section>
-
-      <section className="legacy-magic" id="onboard-magic" aria-hidden="true">
-        <div className="magic-heading">
-          <div className="section-heading">
-            <span className="kicker light">GOODIES &amp; DOOR DECOR</span>
-            <h2>문 장식과 <em>선물 준비 참고</em></h2>
-            <p>4박 여행용 문 장식·선물 준비안입니다. 항공 수하물 무게와 부피를 확인하세요.</p>
-          </div>
-          <div className="magic-verdict"><span>PREPARATION</span><strong>문꾸 + 미니 구디백 8개</strong><small>FE는 승선 그룹이 확인되면 선택</small></div>
-        </div>
-
-        <div className="magic-feature-grid">
-          <article className="magic-card door-card">
-            <div className="magic-photo">
-              <img src={assetPath("/images/door-decor.jpg")} alt="자석 장식으로 꾸민 디즈니 크루즈 객실 문" />
-              <span>STATEROOM 15150 · DOOR PLAN</span>
-            </div>
-            <div className="magic-card-body">
-              <div className="magic-title"><span>01</span><div><small>MAGNETS ONLY</small><h3>우리 가족 문꾸 세트</h3></div></div>
-              <p className="magic-lead">멀리서도 객실을 바로 찾을 수 있도록 가볍고 납작한 자석 6–8개만 준비합니다.</p>
-              <div className="decor-set">
-                <span><b>1</b> 선실 번호 둘레 미키 이어</span>
-                <span><b>1</b> Disney Adventure · New Year 2027</span>
-                <span><b>4</b> 가족별 캐릭터 아이콘</span>
-                <span><b>1–2</b> 첫 크루즈·항해 테마 장식</span>
-              </div>
-              <div className="rule-box">
-                <strong>공식 규정</strong>
-                <ul>
-                  <li>테이프·양면테이프·젤 접착제 사용 금지</li>
-                  <li>문 위에 거는 수납함 사용 금지</li>
-                  <li>장식은 객실 문 안에만, 복도 벽·천장 금지</li>
-                  <li>고가 장식·소리·영상 장식 금지 · 훼손 시 US$100</li>
-                </ul>
-              </div>
-              <div className="magic-links"><a href="https://disneycruise.disney.go.com/en-nz/faq/prohibited-items/door-decorations/" target="_blank" rel="noreferrer">Disney 공식 문 장식 규정 ↗</a><a href="https://disneycruiseplanning.com/ideas-for-disney-cruise-door-decorations/" target="_blank" rel="noreferrer">사진 출처 ↗</a></div>
-            </div>
-          </article>
-
-          <article className="magic-card gift-card">
-            <div className="magic-photo">
-              <img src={assetPath("/images/fish-extender.jpg")} alt="객실 옆 주머니에 작은 선물을 넣는 Fish Extender 교환" />
-              <span>GUEST TRADITION · OPTIONAL</span>
-            </div>
-            <div className="magic-card-body">
-              <div className="magic-title"><span>02</span><div><small>GOODIE BAG</small><h3>세 가지 참여 방식</h3></div></div>
-              <div className="exchange-list">
-                <div className="exchange-row recommended"><b>추천</b><span><strong>Pixie Dust</strong><small>신청 없이 다른 객실에 작은 선물을 랜덤으로 전달</small></span></div>
-                <div className="exchange-row"><b>선택</b><span><strong>Fish Extender</strong><small>동일 항차 승객 그룹이 정한 객실끼리 선물을 교환</small></span></div>
-                <div className="exchange-row"><b>가족</b><span><strong>Kids Surprise</strong><small>아이 2명에게 하루 한 번 객실 안에서 깜짝 선물</small></span></div>
-              </div>
-              <div className="gift-ideas"><strong>선물 구성 예시</strong><span>캐릭터 스티커</span><span>야광 팔찌</span><span>미니 노트·연필</span><span>임시 타투</span><span>작은 자석</span><span>미니 퍼즐</span></div>
-              <p className="food-note"><b>식품은 제외 권장</b> 알레르기·종교·싱가포르 더위 변수를 줄이고, 액체·슬라임·깨지는 장난감도 피합니다.</p>
-              <div className="budget-grid">
-                <div><span>아이용 2개</span><strong>₩40–60k</strong></div>
-                <div><span>Pixie Dust 8개</span><strong>₩24–40k</strong></div>
-                <div><span>FE 5객실 참가 시</span><strong>+₩50–75k</strong></div>
-              </div>
-              <p className="hook-note">Fish Extender는 디즈니 공식 행사가 아닙니다. 문에 걸지 말고, 15150호 옆에 전용 메시지 훅이 있는지와 승무원 안내를 승선일에 확인한 뒤 사용하세요.</p>
-              <div className="magic-links"><a href="https://www.undercovertourist.com/blog/disney-cruise-fish-extenders/" target="_blank" rel="noreferrer">Fish Extender 안내 ↗</a><a href="https://www.cruisecritic.com/articles/disney-cruise-line-fish-extenders-pros-and-cons" target="_blank" rel="noreferrer">사진 출처 ↗</a></div>
-            </div>
-          </article>
-        </div>
-
-        <div className="magic-timeline">
-          <div><span>SEP</span><strong>동일 항차 그룹 찾기</strong><small>“Disney Adventure Dec 31 2026” 검색</small></div>
-          <i>→</i>
-          <div><span>OCT 31</span><strong>FE 참여 여부 결정</strong><small>그룹 규모·아이 나이·알레르기 확인</small></div>
-          <i>→</i>
-          <div><span>NOV</span><strong>자석 제작·선물 구매</strong><small>문구에 영문 이름 대신 가족 테마 사용</small></div>
-          <i>→</i>
-          <div><span>DEC 20</span><strong>냉장고 테스트 후 포장</strong><small>문꾸 1봉 + 구디백 1봉으로 분리</small></div>
-        </div>
-        <p className="magic-disclaimer">예산은 2026년 준비용 계획 범위이며 배송비는 제외했습니다. 문 장식 규정과 선물 교환 방식은 출항 전 다시 확인하세요.</p>
-      </section>
-
-      <section className="section pixie-section" id="pixie-dust">
-        <div className="pixie-heading">
-          <div className="section-heading">
-            <span className="kicker light">PIXIE DUST ONLY</span>
-            <h2>Pixie Dust <em>준비 목록</em></h2>
-            <p>Pixie Dust만 준비 · 문 장식·Fish Extender 제외</p>
-          </div>
-          <div className="pixie-verdict"><span>구성 확정 완료</span><strong>8개 내외 · 식품 제외</strong><small>가볍고 납작한 소품</small></div>
-        </div>
-        <div className="pixie-card">
-          <figure><img src={assetPath("/images/pixie-dust-bags.jpg")} alt="스티커와 팔찌로 구성한 Disney Cruise Pixie Dust 선물 봉투" /><figcaption>PHOTO IDEA · PIXIE DUST GIFT BAGS</figcaption></figure>
-          <div className="pixie-copy">
-            <span className="kicker">WHAT TO PACK</span>
-            <h3>선물 봉투 8개 준비</h3>
-            <div className="pixie-ideas"><span>캐릭터 스티커</span><span>야광 팔찌</span><span>임시 타투</span><span>미니 노트</span><span>작은 퍼즐</span><span>가벼운 키링</span></div>
-            <div className="pixie-steps"><div><b>01</b><span><strong>한 봉투당 2–3개</strong><small>작고 가벼운 물건으로 구성</small></span></div><div><b>02</b><span><strong>개별 포장</strong><small>“Happy Sailing” 태그만 간단히</small></span></div><div><b>03</b><span><strong>승선 후 전달</strong><small>복도 통행을 막지 않도록 전달</small></span></div></div>
-            <div className="pixie-note"><strong>피할 것</strong><span>식품 · 액체 · 슬라임 · 깨지는 장난감 · 개인정보가 적힌 태그</span></div>
-            <a href="https://celebratingwithkids.com/pixie-dust-gift-ideas/" target="_blank" rel="noreferrer">Pixie Dust 아이디어와 사진 출처 ↗</a>
-          </div>
-        </div>
-      </section>
-
-      <section className="section checklist-section" id="checklist">
-        <div className="section-heading split-heading">
-          <div><span className="kicker">BEFORE WE SAIL</span><h2>출항 전 <em>체크리스트</em></h2></div>
-          <div className="check-progress"><strong>{doneCount}<small> / {initialChecklist.length}</small></strong><span>준비 완료</span></div>
-        </div>
-        <div className="checklist-grid">
-          {initialChecklist.map((item) => (
-            <button className={`check-item ${checked[item.id] ? "done" : ""}`} key={item.id} onClick={() => toggleItem(item.id)}>
-              <span className="checkbox">{checked[item.id] ? "✓" : ""}</span>
-              <span><strong>{item.label}</strong><small>{item.meta}</small></span>
-            </button>
-          ))}
-        </div>
-        <p className="storage-note">체크 상태는 이 브라우저에만 저장됩니다.</p>
-      </section>
-
-      <TravelExpenses />
-
-      <section className="section docs-section" id="documents">
-        <div className="section-heading centered">
-          <span className="kicker light">TRAVEL DOCUMENTS</span>
-          <h2>예약·체크인 원본 문서</h2>
-          <p>Google Drive 원본 · 접근 권한이 있는 계정으로 로그인</p>
-        </div>
-        <div className="docs-grid">
-          <a href={portArrivalFormUrl} target="_blank" rel="noreferrer"><span>PAT</span><div><strong>Port Arrival Form · 항구 도착 서류</strong><small>12/31 12:30–12:45 · 그룹 14 · Drive 권한 필요 · PDF</small></div></a>
-          <a href={cruiseContractUrl} target="_blank" rel="noreferrer"><span>DCL</span><div><strong>Cruise Contract · 크루즈 계약서</strong><small>2026.12.01 체크인 메일 첨부 원본 · Drive 권한 필요 · PDF</small></div></a>
-          <a href="https://drive.google.com/file/d/1W3zyVJJR4oJlTYhfrhClcxx-BEJmN2om/view?usp=drivesdk" target="_blank" rel="noreferrer"><span>01</span><div><strong>크루즈 일정표</strong><small>Google Drive 원본 · PDF</small></div><b>↗</b></a>
-          <a href="https://drive.google.com/file/d/1c7h2h_V8t7HAxwcCCbvaYh-JwqJdZUO-/view?usp=drivesdk" target="_blank" rel="noreferrer"><span>02</span><div><strong>예약확정서</strong><small>Drive 권한 필요 · PDF</small></div><b>↗</b></a>
-          <a href={cruisePaymentStatementUrl} target="_blank" rel="noreferrer"><span>03</span><div><strong>최종 결제내역서 · 완납</strong><small>2026.09.10 발행 · Drive 권한 필요 · PDF</small></div><b>↗</b></a>
-          <a href="https://drive.google.com/file/d/10Rg6EBfm-r_vIl_XgEuotjHMpcW_AL0d/view?usp=drivesdk" target="_blank" rel="noreferrer"><span>04</span><div><strong>예약 시 유의사항</strong><small>Google Drive 원본 · PDF</small></div><b>↗</b></a>
-        </div>
-        <div className="flight-documents" id="flight-documents">
-          <h3>항공 원본 · 2026.09.13 발권</h3>
-          <p>e-ticket 4개 · 항공권 영수증 4개 · 귀국 유료좌석 EMD 영수증 4개</p>
-          <div className="flight-document-grid">{flightPayments.map((item) => (
-            <article key={item.label}><h4>{item.label}</h4><a href={item.ticketUrl} target="_blank" rel="noreferrer">e-ticket ↗</a><a href={item.receiptUrl} target="_blank" rel="noreferrer">항공권 영수증 ↗</a><a href={item.seatReceiptUrl} target="_blank" rel="noreferrer">유료좌석 영수증 ↗</a></article>
-          ))}</div>
-        </div>
-      </section>
-
-      <footer>
-        <div className="footer-brand"><span>✦</span><strong>Disney Adventure</strong><small>2026–2027 가족 여행 일정</small></div>
-        <div className="sources"><span>주요 출처</span><a href="https://www.ica.gov.sg/enter-transit-depart/entering-singapore" target="_blank" rel="noreferrer">Singapore ICA</a><a href="https://disneycruise.disney.go.com/en-as/guest-services/departure-port-address-parking/" target="_blank" rel="noreferrer">Disney 터미널 안내</a><a href="https://disneycruise.disney.go.com/en-nz/faq/prohibited-items/door-decorations/" target="_blank" rel="noreferrer">문 장식 규정</a><a href="https://disneycruise.disney.go.com/en-ph/ships/adventure/stateroom-subtypes/verandah/" target="_blank" rel="noreferrer">객실 사양</a><a href="https://disneycruise.disney.go.com/en-gb/ships/deck-plans/adventure/10701/" target="_blank" rel="noreferrer">Disney Deck plan</a></div>
-        <p>가족 여행 준비 자료 · 항공 운임과 운항 기재, 크루즈 일정은 변경될 수 있습니다.</p>
-      </footer>
     </main>
   );
 }

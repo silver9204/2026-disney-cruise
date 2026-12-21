@@ -1159,3 +1159,48 @@ footer { font-size: 12px; }
 .venue-location-name { color: #586c76; font-size: 10px; line-height: 1.5; }
 .attraction .explorer-list button:not(.active) .venue-location-badge { background: #244d60; color: #b8eeee; }
 .attraction .explorer-list button:not(.active) .venue-location-name { color: #b9d3dc; }
+
+/* Travel navigation */
+html { scroll-behavior:auto; scroll-padding-top:12px }
+main { padding-bottom:calc(86px + env(safe-area-inset-bottom)) }
+.trip-head,.trip-tabs { background:#061e3d; color:white; display:flex; align-items:center }
+.trip-head { justify-content:space-between; padding:0 max(5%, (100% - 1040px)/2); min-height:58px }
+.trip-head a:first-child { font:600 19px Georgia,serif; color:#ffda91 }
+.trip-head a:last-child { font-size:13px; padding:12px 0 }
+.trip-tabs { position:fixed; bottom:0; left:0; right:0; z-index:1000; justify-content:center; padding-bottom:env(safe-area-inset-bottom); box-shadow:0 -3px 16px #001c3815 }
+.trip-tabs a { flex:1; max-width:150px; text-align:center; padding:10px 0; font-size:12px; font-weight:650; color:#c9d8e7; border-top:3px solid transparent }
+.trip-tabs svg { margin:0 auto 4px }
+.trip-tabs a[aria-current] { color:#ffcf71; border-color:currentColor; background:#ffffff0b }
+.trip-panel { width:min(800px,91%); margin:26px auto 32px; word-break:keep-all; overflow-wrap:anywhere; color:#092948 }
+.trip-panel h1 { font-size:clamp(21px,4vw,30px); font-weight:800; letter-spacing:-.04em }
+.trip-panel h2 { font-size:20px; font-weight:750; margin:22px 0 12px }
+.trip-panel h3 { font-size:17px; font-weight:750 }
+.trip-panel small { font-size:12px; font-weight:750; color:#166570; letter-spacing:.1em }
+.trip-panel p { font-size:14px; color:#456078; line-height:1.65; margin:5px 0 }
+.trip-title { display:flex; justify-content:space-between; align-items:baseline; gap:6px; flex-wrap:wrap }
+.trip-title span,.trip-title a { color:#366279; font-size:12px; font-weight:650 }
+.trip-banner { background-size:cover; background-position:center 48%; color:white; margin:16px 0; border-radius:18px; padding:clamp(20px,4vw,36px); box-shadow:0 8px 17px #09294814 }
+.trip-banner small { color:#ffcf71 }
+.trip-banner h2 { margin:9px 0 4px; font-size:clamp(21px,4vw,30px) }
+.trip-banner p { color:#f0f7ff; max-width:430px }
+.trip-banner div { margin-top:17px; padding-top:12px; border-top:1px solid #ffffff40; font-size:14px }
+.trip-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin:14px 0 }
+.trip-actions a,.trip-row button,.trip-days button,.trip-search>* { border:1px solid #d9e0e4; border-radius:11px; background:white; display:flex; align-items:center; justify-content:space-between; padding:12px; font-size:14px; font-weight:680; min-height:45px; cursor:pointer }
+.trip-actions a span { color:#167780 }
+.trip-actions a:hover,.trip-days button:hover { border-color:#12767c }
+.trip-row,.trip-place { display:flex; gap:14px; border-top:1px solid #d3dce0; padding:18px 0 }
+.trip-row>b { flex:0 0 58px; font-size:16px; color:#116875; font-variant-numeric:tabular-nums }
+.trip-row>div,.trip-place a { flex:1 }
+.trip-row.is-now { background:#fff; border-left:4px solid #ebb349; padding-left:9px }
+.trip-row .trip-actions { display:flex; flex-wrap:wrap; margin:9px 0 0 }
+.trip-row .trip-actions a,.trip-row button { font-size:13px; color:#09586a; gap:6px; padding:9px 11px }
+.trip-row button[aria-pressed=true],.trip-days button[aria-pressed=true] { background:#0b3859; color:white }
+.trip-days { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin:16px 0 24px }
+.trip-days button { display:block; padding:10px 0; font-size:13px; line-height:1.7 }
+.trip-search { display:flex; gap:8px; margin:12px 0 16px }
+.trip-search input { flex:1; min-width:0; font-size:16px }
+.trip-place span { display:block; color:#126772; font-size:13px; margin-top:5px }
+.trip-place button { width:44px; font-size:24px; color:#986208; cursor:pointer }
+@media(min-width:720px){ .trip-panel>.trip-actions {grid-template-columns:repeat(4,1fr)} }
+
+.trip-banner button { margin-top:10px; border-radius:8px; padding:11px 15px; color:#06284a; background:#ffda91; font-weight:700; cursor:pointer }
