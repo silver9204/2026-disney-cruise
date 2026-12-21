@@ -1204,3 +1204,11 @@ main { padding-bottom:calc(86px + env(safe-area-inset-bottom)) }
 @media(min-width:720px){ .trip-panel>.trip-actions {grid-template-columns:repeat(4,1fr)} }
 
 .trip-banner button { margin-top:10px; border-radius:8px; padding:11px 15px; color:#06284a; background:#ffda91; font-weight:700; cursor:pointer }
+
+.hero-jump { display:inline-flex; align-items:center; margin-top:22px; padding:12px 19px; color:#062348; background:#ffda91; border:0; border-radius:24px; font-size:14px; font-weight:750; cursor:pointer }
+.hero-jump:hover { background:#ffe8bb }
+@media(max-width:760px) {
+  .hero:has(.hero-jump) { padding-top:32px; padding-bottom:62px }
+  .hero-jump { margin-top:16px }
+  .hero:has(.hero-jump) .ship-frame { margin-top:22px; height:clamp(250px,38svh,360px) }
+}

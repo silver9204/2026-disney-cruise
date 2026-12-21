@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { flightPayments, airfareTotal, seatTotal, won } from "./flightPayments";
 import { cruisePaymentStatementUrl } from "./cruisePayments";
 import TravelExpenses from "./TravelExpenses";
@@ -473,9 +473,9 @@ const initialChecklist = [
 ];
 
 function formatCountdown() {
-  const target = new Date("2026-12-31T17:00:00+08:00").getTime();
-  const now = Date.now();
-  return Math.max(0, Math.ceil((target - now) / 86_400_000));
+  const day = 86_400_000;
+  const singaporeToday = Math.floor((Date.now() + 8 * 3_600_000) / day);
+  return Math.max(0, Date.UTC(2026, 11, 31) / day - singaporeToday);
 }
 
 export default function DisneyCruisePage() {
@@ -516,7 +516,16 @@ export default function DisneyCruisePage() {
     return Array.from({length:(b||a)-a+1},(_,i)=>String(a+i));
   };
   const matches=venues.filter(v=>[v.title,v.meta,v.description,...v.locations.map(l=>l.venue)].join(" ").toLowerCase().includes(query.trim().toLowerCase())&&(!deckFilter||v.locations.some(l=>decks(l.deck).includes(deckFilter))));
-  const days = useMemo(() => formatCountdown(), []);
+  const [days, setDays] = useState<number | null>(null);
+  useEffect(() => {
+    const refresh = () => setDays(formatCountdown());
+    const first = window.setTimeout(refresh, 0);
+    const timer = window.setInterval(refresh, 60000);
+    return () => {
+      window.clearTimeout(first);
+      window.clearInterval(timer);
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -549,7 +558,7 @@ export default function DisneyCruisePage() {
   return (
     <main>
       <Navigation page={page}/>
-      {(page==="home"||page==="schedule")&&<Agenda home={page==="home"} checked={checked} toggle={toggleItem}/>}
+      {page==="schedule"&&<Agenda home={false} checked={checked} toggle={toggleItem}/>}
       {page==="more"&&<More/>}
       {page==="flight-documents"&&<section className="trip-panel"><small>FLIGHT DOCUMENTS</small><h1>가족 항공권</h1><Tickets/><p>출국 KE643 · 47D / E / F / G<br/>귀국 KE644 · 30D / E / F / G</p><a href="#/documents">전체 문서와 영수증 →</a></section>}
       {page==="ship"&&<section className="trip-panel"><small>ON BOARD</small><h1>선내 가이드</h1><ShipLinks/>
@@ -570,7 +579,7 @@ export default function DisneyCruisePage() {
             }}>{favorites.includes(v.title)?"★":"☆"}</button>
           </div>)}
       </section>}
-      {page==="overview" && <>
+      {(page==="home" || page==="overview") && <>
       <section className="hero" id="top">
         <div className="hero-glow hero-glow-one" />
         <div className="hero-glow hero-glow-two" />
@@ -578,13 +587,14 @@ export default function DisneyCruisePage() {
           <div className="eyebrow"><span>✦</span> DISNEY ADVENTURE · 4 NIGHTS</div>
           <h1>싱가포르 출발<br /><em>디즈니 크루즈 4박</em></h1>
           <p className="hero-copy">싱가포르 출발 · 4박의 Disney Adventure<br />2026.12.30 — 2027.01.05 · 가족 4명</p>
+          {page==="home" && <button className="hero-jump" onClick={() => document.getElementById("daily-agenda")?.scrollIntoView()}>오늘 일정 바로가기 ↓</button>}
         </div>
         <div className="ship-frame">
           <img src={assetPath("/images/disney-adventure-ship.jpg")} alt="싱가포르에 입항한 Disney Adventure 크루즈선" />
           <div className="ship-vignette" />
           <div className="ship-caption"><span>THE SHIP</span><strong>Disney Adventure</strong><small>Singapore</small></div>
         </div>
-        <div className="countdown"><strong>D-{days}</strong><span>SAIL AWAY</span></div>
+        <div className="countdown"><strong>D-{days ?? "–"}</strong><span>SAIL AWAY</span></div>
         <div className="hero-wave" />
       </section>
 
@@ -597,11 +607,15 @@ export default function DisneyCruisePage() {
         <i />
         <div><span>객실</span><strong>15150 · Category 06B</strong><small>Verandah</small></div>
       </section>
+      {page==="home" ? (
+        <div id="daily-agenda"><Agenda home checked={checked} toggle={toggleItem}/></div>
+      ) : (
       <footer>
         <div className="footer-brand"><span>✦</span><strong>Disney Adventure</strong><small>2026–2027 가족 여행 일정</small></div>
         <div className="sources"><span>주요 출처</span><a href="https://www.ica.gov.sg/enter-transit-depart/entering-singapore" target="_blank" rel="noreferrer">Singapore ICA</a><a href="https://disneycruise.disney.go.com/en-as/guest-services/departure-port-address-parking/" target="_blank" rel="noreferrer">Disney 터미널 안내</a><a href="https://disneycruise.disney.go.com/en-nz/faq/prohibited-items/door-decorations/" target="_blank" rel="noreferrer">문 장식 규정</a><a href="https://disneycruise.disney.go.com/en-ph/ships/adventure/stateroom-subtypes/verandah/" target="_blank" rel="noreferrer">객실 사양</a><a href="https://disneycruise.disney.go.com/en-gb/ships/deck-plans/adventure/10701/" target="_blank" rel="noreferrer">Disney Deck plan</a></div>
         <p>가족 여행 준비 자료 · 항공 운임과 운항 기재, 크루즈 일정은 변경될 수 있습니다.</p>
       </footer>
+      )}
       </>}
       {page==="voyage" && <>
       <section className="section voyage-section" id="voyage">
