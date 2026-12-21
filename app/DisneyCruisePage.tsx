@@ -453,8 +453,8 @@ const initialChecklist = [
   { id: "changi-hotel-grab", label: "12/26–27 · 창이 T4 → 두짓타니 Grab 사전예약", meta: "12/30 KE643 20:25 T4 도착 · T4 출발지 선택 가능 확인 · 앱에서 예약 가능 기간 재확인 후 예약 · 현재 미예약" },
   { id: "port-transfer", label: "호텔 → 터미널 차량·픽업 시각 결정", meta: "12/31 12:30–12:45 도착 기준 · 인원·짐 적재량·당일 교통 확인" },
   { id: "disembarkation-day", label: "1/4 하선 후 일정·짐 보관·공항 이동 계획", meta: "싱가포르 아침 하선 → KE644 22:30 창이 T4 출발 · 짐 보관 장소·낮 일정·공항 도착 목표 시각·이동수단 결정" },
-  { id: "duty-free-order", label: "인터넷 면세점 주문 완료", meta: "12/30 인천 T2 출국 시 수령 예정" },
-  { id: "duty-free-pickup", label: "출국일 면세품 수령", meta: "인천 T2 인도장 위치·수령 가능 시간 확인 후 탑승 전 수령" },
+  { id: "duty-free-order", label: "신라인터넷면세점 2건 주문 완료", meta: "12/30 KE643 14:35 출발 · 출국 2시간 전부터 수령 가능" },
+  { id: "duty-free-pickup", label: "12/30 12:35부터 · 신라 면세품 2건 수령", meta: "인천 T2 서편인도장 · 225번 게이트 인근 한국전통문화센터 서관 맞은편 에스컬레이터로 2층까지 내려가기" },
   { id: "travel-esim", label: "해외 eSIM 신청", meta: "싱가포르 + 1/2 말레이시아 랑카위 지원 확인 · 사용 기간·데이터 용량·개통 시점 확인 · 해상 통신은 별도" },
   { id: "travel-insurance", label: "가족 4명 여행자보험 가입 완료", meta: "삼성화재 · 12/30–1/5 · 26,280원 결제 완료 · 보험증권 Drive 보관" },
   { id: "passport", label: "여권 유효기간 확인", meta: "4권 모두 확인 완료 · 갱신 불필요" },
@@ -635,7 +635,11 @@ export default function DisneyCruisePage() {
           <span>11:00–12:00 입장 · 인천 T2 서편 가든 · 218번 게이트 근처</span>
           <span>모닝캄 클럽 라운지 바우처 4매</span>
         </div>
-        <div className="risk-note"><strong>인터넷 면세점 주문 완료</strong><span>12/30 탑승 전 인천 T2 인도장에서 수령</span></div>
+        <div className="risk-note">
+          <strong>신라인터넷면세점 · 2건 주문 완료</strong>
+          <span><b>12/30 12:35부터 수령 가능</b>KE643 14:35 출발 2시간 전</span>
+          <span><b>인천 T2 서편인도장</b>225번 게이트 인근 한국전통문화센터 서관 맞은편 에스컬레이터를 타고 2층으로 내려가세요.</span>
+        </div>
         <div className="risk-note"><strong>승선 전날 도착</strong><span>12/30 두짓타니 1박 예약 완료</span><span>12/31 항구 도착 12:30–12:45 · 현지 시간</span></div>
       </section>
 
