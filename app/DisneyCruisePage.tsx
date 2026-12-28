@@ -459,7 +459,10 @@ const initialChecklist = [
   { id: "duty-free-order", label: "신라인터넷면세점 2건 주문 완료", meta: "12/30 KE643 14:35 출발 · 출국 2시간 전부터 수령 가능" },
   { id: "duty-free-pickup", label: "12/30 12:35부터 · 신라 면세품 2건 수령", meta: "인천 T2 서편인도장 · 225번 게이트 인근 한국전통문화센터 서관 맞은편 에스컬레이터로 2층까지 내려가기" },
   { id: "travel-esim", label: "해외 eSIM 결제·발송 완료", meta: "12/28 유심사 · 싱가포르·말레이시아·태국 싱텔 완전 무제한 1일권 3개 · 네이버페이 8,640원" },
-  { id: "esim-setup", label: "eSIM 알림톡 확인 및 설치 준비", meta: "1일권 3개의 사용 기기·날짜와 개통 시점 확인 · 해상 통신 별도" },
+  { id: "esim-setup", label: "eSIM 1일권 3개 설치 완료", meta: "싱텔 완전 무제한 · 아래 세 날짜에 각각 1개씩 개통 예정 · 해상 통신 별도" },
+  { id: "esim-arrival", label: "12/30 · 싱가포르 창이공항 도착 후 eSIM 개통", meta: "설치한 1일권 1개 개통 후 데이터 연결 확인" },
+  { id: "esim-langkawi", label: "1/2 · 랑카위 정박 후 eSIM 개통", meta: "설치한 1일권 1개 개통 후 데이터 연결 확인" },
+  { id: "esim-return", label: "1/4 · 싱가포르 크루즈 하선 후 eSIM 개통", meta: "설치한 1일권 1개 개통 후 데이터 연결 확인" },
   { id: "travel-insurance", label: "가족 4명 여행자보험 가입 완료", meta: "삼성화재 · 12/30–1/5 · 26,280원 결제 완료 · 보험증권 Drive 보관" },
   { id: "passport", label: "여권 유효기간 확인", meta: "4권 모두 확인 완료 · 갱신 불필요" },
   { id: "passport-copy", label: "여권 사본 제출", meta: "예약확정서 2쪽 안내 · 출발 1개월 전까지 여행사 전달" },
@@ -488,7 +491,7 @@ export default function DisneyCruisePage() {
   const [activeHotelSlides, setActiveHotelSlides] = useState<Record<string, number>>({});
   const [activeOnboard, setActiveOnboard] = useState<Record<string, number>>({ activities: 0, attractions: 0, restaurants: 0 });
   const [activeOnboardSlides, setActiveOnboardSlides] = useState<Record<string, number>>({});
-  const [checked, setChecked] = useState<Record<string, boolean>>({ flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true, "airport-outbound": true, "prestige-lounge": true, "duty-free-order": true, "airport-return": true, "travel-insurance": true, "travel-esim": true, "sgac-flight": true, "pixie-ready": true });
+  const [checked, setChecked] = useState<Record<string, boolean>>({ flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true, "airport-outbound": true, "prestige-lounge": true, "duty-free-order": true, "airport-return": true, "travel-insurance": true, "travel-esim": true, "esim-setup": true, "sgac-flight": true, "pixie-ready": true });
   const [page,setPage]=useState("home");
   const [query,setQuery]=useState("");
   const [deckFilter,setDeckFilter]=useState("");
@@ -538,7 +541,7 @@ export default function DisneyCruisePage() {
       if (saved) {
         const parsed = JSON.parse(saved) as Record<string, boolean>;
         parsed["pixie-ready"] ??= parsed["pixie-plan"] === true && parsed["pixie-pack"] === true;
-        const timer = window.setTimeout(() => setChecked({ ...parsed, flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true, "airport-outbound": true, "prestige-lounge": true, "duty-free-order": true, "airport-return": true, "travel-insurance": true, "travel-esim": true, "sgac-flight": true, "pixie-ready": true }), 0);
+        const timer = window.setTimeout(() => setChecked({ ...parsed, flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true, "airport-outbound": true, "prestige-lounge": true, "duty-free-order": true, "airport-return": true, "travel-insurance": true, "travel-esim": true, "esim-setup": true, "sgac-flight": true, "pixie-ready": true }), 0);
         return () => window.clearTimeout(timer);
       }
     } catch {

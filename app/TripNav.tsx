@@ -83,8 +83,9 @@ const trip: Day[] = [
       [
         "20:25",
         "창이공항 T4 도착",
-        "싱가포르 현지 시각 · 입국 및 짐 수령 후 Grab으로 호텔 이동",
+        "eSIM 1일권 1개 개통 · 입국 및 짐 수령 후 Grab으로 호텔 이동",
         ["stay", "hotelMap", "sg"],
+        "esim-arrival",
       ],
       [
         "도착 후",
@@ -160,8 +161,9 @@ const trip: Day[] = [
       [
         "07:00",
         "하선 가능",
-        "투어 집합 시각과 장소는 선내에서 확인하세요.",
+        "eSIM 1일권 1개 개통 · 투어 집합 시각과 장소는 선내에서 확인하세요.",
         ["booked"],
+        "esim-langkawi",
       ],
       [
         "09:00",
@@ -201,8 +203,9 @@ const trip: Day[] = [
       [
         "07:00",
         "하선 시작 예정",
-        "내리기 전 My Charges 저장 확인 · 실제 하선 순서는 선내 안내 확인",
+        "내리기 전 My Charges 저장 확인 · 실제 하선 순서는 선내 안내 확인 · 하선 후 eSIM 1일권 1개 개통",
         ["voyage"],
+        "esim-return",
       ],
       [
         "22:30",
@@ -441,7 +444,7 @@ export function Agenda({
   const focus = Math.max(0, current);
   const task = rows[focus][4];
   const taskText = (id: string) => {
-    const label = id === "save-folio" ? "저장" : id === "health-survey" ? "제출" : "수령";
+    const label = id.startsWith("esim-") ? "eSIM 개통" : id === "save-folio" ? "저장" : id === "health-survey" ? "제출" : "수령";
     return checked[id] ? "✓ " + label + " 완료" : "○ " + label + " 완료 표시";
   };
   const status = before
