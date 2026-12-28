@@ -444,41 +444,44 @@ function routeSegment(from: { lat: number; lng: number }, to: { lat: number; lng
   };
 }
 
+// 여행 준비 기한과 현지 일정 순서. 완료 여부로 나눈 뒤에도 이 순서를 유지합니다.
 const initialChecklist = [
-  { id: "navigator-ready", label: "출발 전 · Disney Cruise Line Navigator 업데이트", meta: "최신 버전 설치 · 승선 당일 건강 설문에 사용 · 알림 켜기 권장" },
-  { id: "packing-review", label: "출발 전 · 위탁 짐과 휴대 가방의 모든 주머니 확인", meta: "연장선·서지 보호기·전기주전자·다리미·스티머·젖병 보온기·드론 등 금지·제한 물품 확인 · 서류·약·귀중품은 직접 휴대" },
-  { id: "health-survey", label: "12/31 오전 · 가족 4명 건강 설문 제출", meta: "승선 당일 Navigator 앱에서 터미널 도착 전 완료 · 온라인 체크인 승인 및 SG 입국카드와 별도" },
-  { id: "save-folio", label: "1/4 하선 전 · 선내 결제내역 저장", meta: "Navigator → My Charges · 최종 내역을 휴대폰에 저장하거나 인터넷 연결 시 본인에게 이메일 전송 · 하선 후 앱과 웹에서 조회 불가" },
-  { id: "flight", label: "대한항공 왕복 항공권 발권 완료", meta: "9/13 결제 · 12/30 KE643 출국 · 1/4 KE644 출발, 1/5 귀국" },
-  { id: "airport-outbound", label: "출국일 집 → 인천공항 콜밴 예약·결제 완료", meta: `${airportTransfer.outboundDate} 집 출발 ${airportTransfer.departureTime} · 인천 T2 · KE643 14:35 출발 · 왕복 총 ${won(airportTransfer.paid)} 결제 완료` },
-  { id: "prestige-lounge", label: "출국편 대한항공 프레스티지 라운지 4명 예약 완료", meta: "12/30 11:00–12:00 입장 · 인천 T2 서편 가든 · 218번 게이트 근처 · 모닝캄 클럽 바우처 4매" },
-  { id: "airport-return", label: "귀국일 인천공항 → 집 콜밴 예약·결제 완료", meta: "2027.01.05 · 인천 T2 · KE644 05:45 도착 후 이용 · 귀국 픽업 시각 별도 확인" },
-  { id: "changi-hotel-grab", label: "12/26–27 · 창이 T4 → 두짓타니 Grab 사전예약", meta: "12/30 KE643 20:25 T4 도착 · T4 출발지 선택 가능 확인 · 앱에서 예약 가능 기간 재확인 후 예약 · 현재 미예약" },
-  { id: "port-transfer", label: "호텔 → 터미널 차량·픽업 시각 결정", meta: "12/31 12:30–12:45 도착 기준 · 인원·짐 적재량·당일 교통 확인" },
-  { id: "disembarkation-day", label: "1/4 하선 후 일정·짐 보관·공항 이동 계획", meta: "싱가포르 아침 하선 → KE644 22:30 창이 T4 출발 · 짐 보관 장소·낮 일정·공항 도착 목표 시각·이동수단 결정" },
-  { id: "duty-free-order", label: "신라인터넷면세점 2건 주문 완료", meta: "12/30 KE643 14:35 출발 · 출국 2시간 전부터 수령 가능" },
-  { id: "duty-free-pickup", label: "12/30 12:35부터 · 신라 면세품 2건 수령", meta: "인천 T2 서편인도장 · 225번 게이트 인근 한국전통문화센터 서관 맞은편 에스컬레이터로 2층까지 내려가기" },
-  { id: "travel-esim", label: "해외 eSIM 결제·발송 완료", meta: "12/28 유심사 · 싱가포르·말레이시아·태국 싱텔 완전 무제한 1일권 3개 · 네이버페이 8,640원" },
-  { id: "esim-setup", label: "eSIM 1일권 3개 설치 완료", meta: "싱텔 완전 무제한 · 아래 세 날짜에 각각 1개씩 개통 예정 · 해상 통신 별도" },
-  { id: "esim-arrival", label: "12/30 · 싱가포르 창이공항 도착 후 eSIM 개통", meta: "설치한 1일권 1개 개통 후 데이터 연결 확인" },
-  { id: "esim-langkawi", label: "1/2 · 랑카위 정박 후 eSIM 개통", meta: "설치한 1일권 1개 개통 후 데이터 연결 확인" },
-  { id: "esim-return", label: "1/4 · 싱가포르 크루즈 하선 후 eSIM 개통", meta: "설치한 1일권 1개 개통 후 데이터 연결 확인" },
-  { id: "travel-insurance", label: "가족 4명 여행자보험 가입 완료", meta: "삼성화재 · 12/30–1/5 · 26,280원 결제 완료 · 보험증권 Drive 보관" },
   { id: "passport", label: "여권 유효기간 확인", meta: "4권 모두 확인 완료 · 갱신 불필요" },
-  { id: "passport-copy", label: "여권 사본 제출", meta: "예약확정서 2쪽 안내 · 출발 1개월 전까지 여행사 전달" },
-  { id: "sgac-flight", label: "12/30 항공 입국용 SG Arrival Card 제출 완료", meta: "12/28 ICA 가족 4명 접수 확인 · 문서 탭에 접수 메일 PDF 보관 · 귀항용 별도" },
-  { id: "sgac-cruise-return", label: "1/2–4 · 크루즈 귀항용 SG Arrival Card 재제출", meta: "1/4 싱가포르 재입국용 · 가족 4명 · 첫 입국 신고와 별도로 제출 · 하선 입국심사 전 완료" },
+  { id: "flight", label: "대한항공 왕복 항공권 발권 완료", meta: "9/13 결제 · 12/30 KE643 출국 · 1/4 KE644 출발, 1/5 귀국" },
   { id: "balance", label: "크루즈 잔금 결제 완료", meta: "2026.09.10 · US$2,289.40 납부 · 잔액 0" },
   { id: "hotel", label: "두짓타니 1박 예약·결제 완료", meta: "12/30–31 · ₩393,021 · 환불 불가" },
-  { id: "hotel-details", label: "아동 나이·조식 추가 확정", meta: "10세·8세 · 12/31 아동 2명 조식 추가 완료 · 12/7 호텔 답변" },
-  { id: "child-breakfast", label: "12/30 체크인 시 아동 조식 요금 결제", meta: "12/31 아침 2명분 예약 확정 · 합계 S$41.97 (서비스료·세금 포함) · 현장 결제 예정" },
+  { id: "passport-copy", label: "여권 사본 제출", meta: "예약확정서 2쪽 안내 · 출발 1개월 전까지 여행사 전달" },
   { id: "checkin-start", label: "온라인 체크인 최종 승인 완료", meta: "12/1 제출 → 12/8 21:13 한국시간 최종 승인 메일 수신 · Online Check-In Finalized" },
   { id: "pat-confirmed", label: "PAT 확정·도착 서류 수신 완료", meta: "12/31 12:30–12:45 싱가포르 현지 · 탑승 그룹 14" },
   { id: "pat-form", label: "Port Arrival Form Drive 보관 완료", meta: "승선 당일 스마트폰에서 Drive PDF의 QR코드 제시" },
-  { id: "booked-activities", label: "테이스팅 2개·랑카위 LAN11 예약 완료", meta: "12/31 코냑 성인 1명 · 1/1 위스키 아틀리에 성인 1명 · 1/2 LAN11 가족 4명 · 날짜별 예약 일정 참고" },
-  { id: "checkin-review", label: "승선 당일 가족 4명 여권 원본 휴대", meta: "온라인 체크인에 제출한 신분·여행 서류 원본 직접 휴대" },
+  { id: "hotel-details", label: "아동 나이·조식 추가 확정", meta: "10세·8세 · 12/31 아동 2명 조식 추가 완료 · 12/7 호텔 답변" },
+  { id: "travel-insurance", label: "가족 4명 여행자보험 가입 완료", meta: "삼성화재 · 12/30–1/5 · 26,280원 결제 완료 · 보험증권 Drive 보관" },
   { id: "pixie-ready", label: "Pixie Dust 구성 확정 완료", meta: "8개 내외 · 식품 제외 · 개별 포장 후 승선 시 휴대" },
+  { id: "changi-hotel-grab", label: "12/26–27 · 창이 T4 → 두짓타니 Grab 사전예약", meta: "12/30 KE643 20:25 T4 도착 · T4 출발지 선택 가능 확인 · 앱에서 예약 가능 기간 재확인 후 예약 · 현재 미예약" },
+  { id: "travel-esim", label: "해외 eSIM 결제·발송 완료", meta: "12/28 유심사 · 싱가포르·말레이시아·태국 싱텔 완전 무제한 1일권 3개 · 네이버페이 8,640원" },
+  { id: "esim-setup", label: "eSIM 1일권 3개 설치 완료", meta: "싱텔 완전 무제한 · 아래 세 날짜에 각각 1개씩 개통 예정 · 해상 통신 별도" },
+  { id: "sgac-flight", label: "12/30 항공 입국용 SG Arrival Card 제출 완료", meta: "12/28 ICA 가족 4명 접수 확인 · 문서 탭에 접수 메일 PDF 보관 · 귀항용 별도" },
+  { id: "navigator-ready", label: "출발 전 · Disney Cruise Line Navigator 업데이트", meta: "최신 버전 설치 · 승선 당일 건강 설문에 사용 · 알림 켜기 권장" },
+  { id: "packing-review", label: "출발 전 · 위탁 짐과 휴대 가방의 모든 주머니 확인", meta: "연장선·서지 보호기·전기주전자·다리미·스티머·젖병 보온기·드론 등 금지·제한 물품 확인 · 서류·약·귀중품은 직접 휴대" },
+  { id: "airport-outbound", label: "출국일 집 → 인천공항 콜밴 예약·결제 완료", meta: `${airportTransfer.outboundDate} 집 출발 ${airportTransfer.departureTime} · 인천 T2 · KE643 14:35 출발 · 왕복 총 ${won(airportTransfer.paid)} 결제 완료` },
+  { id: "prestige-lounge", label: "출국편 대한항공 프레스티지 라운지 4명 예약 완료", meta: "12/30 11:00–12:00 입장 · 인천 T2 서편 가든 · 218번 게이트 근처 · 모닝캄 클럽 바우처 4매" },
+  { id: "duty-free-order", label: "신라인터넷면세점 2건 주문 완료", meta: "12/30 KE643 14:35 출발 · 출국 2시간 전부터 수령 가능" },
+  { id: "duty-free-pickup", label: "12/30 12:35부터 · 신라 면세품 2건 수령", meta: "인천 T2 서편인도장 · 225번 게이트 인근 한국전통문화센터 서관 맞은편 에스컬레이터로 2층까지 내려가기" },
+  { id: "esim-arrival", label: "12/30 20:25 · 싱가포르 창이공항 도착 후 eSIM 개통", meta: "설치한 1일권 1개 개통 후 데이터 연결 확인" },
+  { id: "child-breakfast", label: "12/30 체크인 시 아동 조식 요금 결제", meta: "12/31 아침 2명분 예약 확정 · 합계 S$41.97 (서비스료·세금 포함) · 현장 결제 예정" },
+  { id: "health-survey", label: "12/31 오전 · 가족 4명 건강 설문 제출", meta: "승선 당일 Navigator 앱에서 터미널 도착 전 완료 · 온라인 체크인 승인 및 SG 입국카드와 별도" },
+  { id: "port-transfer", label: "12/31 오전 · 호텔 → 터미널 차량·픽업 시각 결정", meta: "12/31 12:30–12:45 도착 기준 · 인원·짐 적재량·당일 교통 확인" },
+  { id: "checkin-review", label: "12/31 호텔 출발 전 · 가족 4명 여권 원본 휴대", meta: "온라인 체크인에 제출한 신분·여행 서류 원본 직접 휴대" },
+  { id: "booked-activities", label: "테이스팅 2개·랑카위 LAN11 예약 완료", meta: "12/31 코냑 성인 1명 · 1/1 위스키 아틀리에 성인 1명 · 1/2 LAN11 가족 4명 · 날짜별 예약 일정 참고" },
+  { id: "esim-langkawi", label: "1/2 · 랑카위 정박 후 eSIM 개통", meta: "설치한 1일권 1개 개통 후 데이터 연결 확인" },
+  { id: "sgac-cruise-return", label: "1/2–4 · 크루즈 귀항용 SG Arrival Card 재제출", meta: "1/4 싱가포르 재입국용 · 가족 4명 · 첫 입국 신고와 별도로 제출 · 하선 입국심사 전 완료" },
+  { id: "save-folio", label: "1/4 하선 전 · 선내 결제내역 저장", meta: "Navigator → My Charges · 최종 내역을 휴대폰에 저장하거나 인터넷 연결 시 본인에게 이메일 전송 · 하선 후 앱과 웹에서 조회 불가" },
+  { id: "esim-return", label: "1/4 · 싱가포르 크루즈 하선 후 eSIM 개통", meta: "설치한 1일권 1개 개통 후 데이터 연결 확인" },
+  { id: "disembarkation-day", label: "1/4 하선 후 일정·짐 보관·공항 이동 계획", meta: "싱가포르 아침 하선 → KE644 22:30 창이 T4 출발 · 짐 보관 장소·낮 일정·공항 도착 목표 시각·이동수단 결정" },
+  { id: "airport-return", label: "귀국일 인천공항 → 집 콜밴 예약·결제 완료", meta: "2027.01.05 · 인천 T2 · KE644 05:45 도착 후 이용 · 귀국 픽업 시각 별도 확인" },
 ];
+
+const confirmedItems = { flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true, "airport-outbound": true, "prestige-lounge": true, "duty-free-order": true, "airport-return": true, "travel-insurance": true, "travel-esim": true, "esim-setup": true, "sgac-flight": true, "pixie-ready": true };
 
 function formatCountdown() {
   const day = 86_400_000;
@@ -491,7 +494,7 @@ export default function DisneyCruisePage() {
   const [activeHotelSlides, setActiveHotelSlides] = useState<Record<string, number>>({});
   const [activeOnboard, setActiveOnboard] = useState<Record<string, number>>({ activities: 0, attractions: 0, restaurants: 0 });
   const [activeOnboardSlides, setActiveOnboardSlides] = useState<Record<string, number>>({});
-  const [checked, setChecked] = useState<Record<string, boolean>>({ flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true, "airport-outbound": true, "prestige-lounge": true, "duty-free-order": true, "airport-return": true, "travel-insurance": true, "travel-esim": true, "esim-setup": true, "sgac-flight": true, "pixie-ready": true });
+  const [checked, setChecked] = useState<Record<string, boolean>>(confirmedItems);
   const [page,setPage]=useState("home");
   const [query,setQuery]=useState("");
   const [deckFilter,setDeckFilter]=useState("");
@@ -540,8 +543,9 @@ export default function DisneyCruisePage() {
       const saved = window.localStorage.getItem("disney-cruise-checklist");
       if (saved) {
         const parsed = JSON.parse(saved) as Record<string, boolean>;
-        parsed["pixie-ready"] ??= parsed["pixie-plan"] === true && parsed["pixie-pack"] === true;
-        const timer = window.setTimeout(() => setChecked({ ...parsed, flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true, "airport-outbound": true, "prestige-lounge": true, "duty-free-order": true, "airport-return": true, "travel-insurance": true, "travel-esim": true, "esim-setup": true, "sgac-flight": true, "pixie-ready": true }), 0);
+        // Apply newly confirmed bookings once to legacy checklists, then respect manual changes.
+        const restored = parsed._sortedChecklist ? parsed : { ...parsed, ...confirmedItems };
+        const timer = window.setTimeout(() => setChecked(restored), 0);
         return () => window.clearTimeout(timer);
       }
     } catch {
@@ -553,13 +557,15 @@ export default function DisneyCruisePage() {
     const next = { ...checked, [id]: !checked[id] };
     setChecked(next);
     try {
-      window.localStorage.setItem("disney-cruise-checklist", JSON.stringify(next));
+      window.localStorage.setItem("disney-cruise-checklist", JSON.stringify({ ...next, _sortedChecklist: true }));
     } catch {
       // Ignore storage failures in private browsing mode.
     }
   };
 
-  const doneCount = initialChecklist.filter((item) => checked[item.id]).length;
+  const pending = initialChecklist.filter(item => !checked[item.id]);
+  const completed = initialChecklist.filter(item => checked[item.id]);
+  const doneCount = completed.length;
   const previousImage = () => setActiveImage((current) => (current - 1 + gallery.length) % gallery.length);
   const nextImage = () => setActiveImage((current) => (current + 1) % gallery.length);
 
@@ -1013,17 +1019,23 @@ export default function DisneyCruisePage() {
       {page==="checklist" && <>
       <section className="section checklist-section" id="checklist">
         <div className="section-heading split-heading">
-          <div><span className="kicker">BEFORE WE SAIL</span><h2>출항 전 <em>체크리스트</em></h2></div>
+          <div><span className="kicker">TRIP CHECKLIST</span><h2>여행 <em>체크리스트</em></h2></div>
           <div className="check-progress"><strong>{doneCount}<small> / {initialChecklist.length}</small></strong><span>준비 완료</span></div>
         </div>
-        <div className="checklist-grid">
-          {initialChecklist.map((item) => (
-            <button className={`check-item ${checked[item.id] ? "done" : ""}`} key={item.id} onClick={() => toggleItem(item.id)}>
-              <span className="checkbox">{checked[item.id] ? "✓" : ""}</span>
-              <span><strong>{item.label}</strong><small>{item.meta}</small></span>
-            </button>
-          ))}
-        </div>
+        {[{ title: "남은 할 일", items: pending }, { title: "완료", items: completed }].map(({ title, items }) => (
+          <div className="checklist-group" key={title}>
+            <h3>{title} <span>{items.length}개</span></h3>
+            {items.length === 0 && <p>{title === "완료" ? "완료한 항목이 여기에 표시됩니다." : "모든 항목을 완료했습니다."}</p>}
+            <div className="checklist-grid">
+              {items.map(item => (
+                <button className={checked[item.id] ? "check-item done" : "check-item"} aria-pressed={!!checked[item.id]} key={item.id} onClick={() => toggleItem(item.id)}>
+                  <span className="checkbox">{checked[item.id] ? "✓" : ""}</span>
+                  <span><strong>{item.label}</strong><small>{item.meta}</small></span>
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
         <p className="storage-note">체크 상태는 이 브라우저에만 저장됩니다.</p>
       </section>
       </>}
