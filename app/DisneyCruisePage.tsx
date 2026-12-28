@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { directory, galleryCategory, normalizeSearch, searchAliases } from "./ShipGuide";
+import { MealGuide } from "./MealGuide";
+import { VoyageIdeas } from "./VoyageIdeas";
 import { flightPayments, airfareTotal, seatTotal, won } from "./flightPayments";
 import { cruisePaymentStatementUrl } from "./cruisePayments";
 import TravelExpenses from "./TravelExpenses";
@@ -397,8 +400,8 @@ const onboardExplorers = [
         { src: "/images/restaurant-enchanted-2.jpg", alt: "Enchanted Summer의 Maximus 다이닝룸", kind: "DINING MOMENT", caption: "Tangled 등불 축제 분위기의 Maximus 다이닝룸" },
         { src: "/images/restaurant-enchanted-food.jpg", alt: "Disney Adventure의 아시아풍 대표 음식과 디저트", kind: "SHIP MENU", caption: "로테이셔널 다이닝과 퀵서비스의 아시아 음식 예시" },
       ] },
-      { title: "Palo Trattoria", locations: [{ venue: "", deck: "10–11", zone: "AFT" }], meta: "ADULTS · RESERVE", image: "/images/restaurant-palo.jpg", alt: "Disney Adventure Palo Trattoria 레스토랑", description: "Luca의 해안 마을 분위기를 살린 성인 전용 북부 이탈리아 레스토랑. 별도 요금과 예약이 필요합니다.", images: [
-        { src: "/images/restaurant-palo.jpg", alt: "Disney Adventure Palo Trattoria 레스토랑", kind: "VENUE", caption: "2개 층과 바다 전망을 갖춘 성인 전용 트라토리아" },
+      { title: "Palo Trattoria", locations: [{ venue: "", deck: "10–11", zone: "AFT" }], meta: "AGES 10+ · RESERVE", image: "/images/restaurant-palo.jpg", alt: "Disney Adventure Palo Trattoria 레스토랑", description: "Luca의 해안 마을 분위기를 살린 10세 이상 북부 이탈리아 레스토랑. 별도 요금과 예약이 필요합니다.", images: [
+        { src: "/images/restaurant-palo.jpg", alt: "Disney Adventure Palo Trattoria 레스토랑", kind: "VENUE", caption: "2개 층과 바다 전망을 갖춘 이탈리아 트라토리아" },
         { src: "/images/restaurant-palo-food-1.jpg", alt: "Palo의 파스타와 피자, 안티파스티", kind: "FOOD", caption: "Palo의 파스타·피자·안티파스티" },
         { src: "/images/restaurant-palo-food-2.jpg", alt: "Palo의 파스타 세 가지", kind: "FOOD", caption: "뇨키·파파르델레·라비올리" },
       ] },
@@ -475,6 +478,7 @@ const initialChecklist = [
   { id: "booked-activities", label: "테이스팅 2개·랑카위 LAN11 예약 완료", meta: "12/31 코냑 성인 1명 · 1/1 위스키 아틀리에 성인 1명 · 1/2 LAN11 가족 4명 · 날짜별 예약 일정 참고" },
   { id: "esim-langkawi", label: "1/2 · 랑카위 정박 후 eSIM 개통", meta: "설치한 1일권 1개 개통 후 데이터 연결 확인" },
   { id: "sgac-cruise-return", label: "1/2–4 · 크루즈 귀항용 SG Arrival Card 재제출", meta: "1/4 싱가포르 재입국용 · 가족 4명 · 첫 입국 신고와 별도로 제출 · 하선 입국심사 전 완료" },
+  { id: "last-night-bags", label: "1/3 22시 전 · 위탁 짐에 태그 부착 후 문 밖에 두기", meta: "직접 들고 내릴 짐 제외 · 여권과 필수품은 따로 보관 · 선내 최종 안내 확인" },
   { id: "save-folio", label: "1/4 하선 전 · 선내 결제내역 저장", meta: "Navigator → My Charges · 최종 내역을 휴대폰에 저장하거나 인터넷 연결 시 본인에게 이메일 전송 · 하선 후 앱과 웹에서 조회 불가" },
   { id: "esim-return", label: "1/4 · 싱가포르 크루즈 하선 후 eSIM 개통", meta: "설치한 1일권 1개 개통 후 데이터 연결 확인" },
   { id: "disembarkation-day", label: "1/4 하선 후 일정·짐 보관·공항 이동 계획", meta: "싱가포르 아침 하선 → KE644 22:30 창이 T4 출발 · 짐 보관 장소·낮 일정·공항 도착 목표 시각·이동수단 결정" },
@@ -496,6 +500,7 @@ export default function DisneyCruisePage() {
   const [activeOnboardSlides, setActiveOnboardSlides] = useState<Record<string, number>>({});
   const [checked, setChecked] = useState<Record<string, boolean>>(confirmedItems);
   const [page,setPage]=useState("home");
+  const [category,setCategory]=useState("");
   const [query,setQuery]=useState("");
   const [deckFilter,setDeckFilter]=useState("");
   const [favorites,setFavorites]=useState<string[]>([]);
@@ -521,12 +526,16 @@ export default function DisneyCruisePage() {
     window.addEventListener("hashchange",navigate);
     return ()=>{clearTimeout(initial);window.removeEventListener("hashchange",navigate)};
   },[]);
-  const venues=onboardExplorers.flatMap(section=>section.items.map((item,index)=>({...item,index,group:section.id})));
+  const venues=[...onboardExplorers.flatMap(section=>section.items.map((item,index)=>({...item,index,group:section.id,category:galleryCategory(section.id,index)}))),...directory];
   const decks=(range:string)=>{
     const [a,b]=range.split("–").map(Number);
     return Array.from({length:(b||a)-a+1},(_,i)=>String(a+i));
   };
-  const matches=venues.filter(v=>[v.title,v.meta,v.description,...v.locations.map(l=>l.venue)].join(" ").toLowerCase().includes(query.trim().toLowerCase())&&(!deckFilter||v.locations.some(l=>decks(l.deck).includes(deckFilter))));
+  const matches=venues.filter(v=>
+    (!category || (category==="즐겨찾기"?favorites.includes(v.title):category===v.category)) &&
+    normalizeSearch([v.title,searchAliases[v.title],v.meta,v.category,v.description,...v.locations.map(l=>l.venue)].join(" ")).includes(normalizeSearch(query.trim())) &&
+    (!deckFilter||v.locations.some(l=>decks(l.deck).includes(deckFilter)))
+  );
   const [days, setDays] = useState<number | null>(null);
   useEffect(() => {
     const refresh = () => setDays(formatCountdown());
@@ -576,16 +585,20 @@ export default function DisneyCruisePage() {
       {page==="more"&&<More/>}
       {page==="flight-documents"&&<section className="trip-panel"><small>FLIGHT DOCUMENTS</small><h1>가족 항공권</h1><Tickets/><p>출국 KE643 · 47D / E / F / G<br/>귀국 KE644 · 30D / E / F / G</p><a href="#/documents">전체 문서와 영수증 →</a></section>}
       {page==="ship"&&<section className="trip-panel"><small>ON BOARD</small><h1>선내 가이드</h1><ShipLinks/>
-        <h2>장소 찾기</h2>
+        <h2>장소·체험 찾기 · {matches.length}개</h2>
+        <div className="guide-filters">{["","즐겨찾기","식당","카페","공연","놀이","키즈","휴식","쇼핑","편의"].map(c=><button key={c} aria-pressed={category===c} onClick={()=>setCategory(c)}>{c==="카페"?"카페·바":c||"전체"}</button>)}</div>
         <div className="trip-search"><input type="search" aria-label="장소 검색" placeholder="장소, 공연, 음식 검색" value={query} onChange={e=>setQuery(e.target.value)}/>
           <select aria-label="데크 선택" value={deckFilter} onChange={e=>setDeckFilter(e.target.value)}><option value="">전체 데크</option>
             {[...new Set(venues.flatMap(v=>v.locations.flatMap(l=>decks(l.deck))))].sort((a,b)=>Number(a)-Number(b)).map(d=><option key={d} value={d}>Deck {d}</option>)}</select></div>
         {!matches.length&&<p>일치하는 장소가 없습니다. 검색어나 데크를 바꿔 보세요.</p>}
         {matches.sort((a,b)=>Number(favorites.includes(b.title))-Number(favorites.includes(a.title))).map(v=>
           <div key={v.title} className="trip-place">
+            {v.group ?
             <a href={"#/"+v.group} onClick={()=>setActiveOnboard(prev=>({...prev,[v.group]:v.index}))}>
               <strong>{v.title}</strong>{v.locations.map(l=><span key={l.deck+l.venue}>DECK {l.deck} · {l.zone} {l.venue}</span>)}
-            </a>
+            </a> : <div className="place-info"><strong>{v.title}</strong>
+              {v.locations.length?v.locations.map(l=><span key={l.deck}>DECK {l.deck} · {l.zone}</span>):<span>Navigator에서 확인</span>}
+              <p>{v.description}</p></div>}
             <button aria-label={v.title+" 즐겨찾기"} aria-pressed={favorites.includes(v.title)} onClick={()=>{
               const next=favorites.includes(v.title)?favorites.filter(t=>t!==v.title):[...favorites,v.title];
               setFavorites(next);
@@ -979,20 +992,8 @@ export default function DisneyCruisePage() {
       {page==="booked-activities" && <>
       <BookedActivities />
       </>}
-      {page==="plan" && <>
-      <section className="section onboard-plan-section">
-        <details open className="hotel-research-archive">
-          <summary>선내 일정 아이디어 · 미확정</summary>
-        <div className="four-night-plan">
-          <div className="plan-intro"><span>4-NIGHT PLAN</span><strong>공연과 식사 시간을 확인한 뒤 낮 일정 결정</strong><small>정확한 시간과 운영 여부는 승선 후 Disney Cruise Line 앱 기준</small></div>
-          <div><b>NIGHT 1</b><strong>Disney Seas</strong><span>첫 로테이셔널 디너</span></div>
-          <div><b>DAY 2</b><strong>Marvel Landing</strong><span>저녁 Remember</span></div>
-          <div><b>DAY 3</b><strong>랑카위 · LAN11</strong><span>09:00–13:45 가족 투어</span></div>
-          <div><b>DAY 4</b><strong>키즈 클럽 · 재탑승</strong><span>별도 예약한 식당 이용</span></div>
-        </div>
-        </details>
-      </section>
-      </>}
+      {page==="plan" && <VoyageIdeas/>}
+      {page==="restaurants" && <MealGuide/>}
       {page==="pixie-dust" && <>
       <section className="section pixie-section" id="pixie-dust">
         <div className="pixie-heading">

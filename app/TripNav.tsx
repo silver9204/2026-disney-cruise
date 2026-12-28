@@ -1,3 +1,4 @@
+import { ShipDocuments } from "./ShipGuide";
 import { useEffect, useState } from "react";
 import { flightPayments } from "./flightPayments";
 import { airportTransfer } from "./airportTransfer";
@@ -29,7 +30,10 @@ const links = {
   booked: ["예약 액티비티", "#/booked-activities"],
   ship: ["선내 찾기", "#/ship"],
   food: ["식당", "#/restaurants"],
-  sg: ["항공 입국 접수증", "https://drive.google.com/file/d/1oG6oqWtQwQGBbIs76MBxAetNON-_zVbq/view?usp=drivesdk"],
+  sg: [
+    "항공 입국 접수증",
+    "https://drive.google.com/file/d/1oG6oqWtQwQGBbIs76MBxAetNON-_zVbq/view?usp=drivesdk",
+  ],
   sgReturn: ["귀항용 SG 신고", "https://eservices.ica.gov.sg/sgarrivalcard/"],
   prep: ["체크리스트", "#/checklist"],
   chat: ["숙소 메시지", hotel.propertyMessageUrl],
@@ -98,7 +102,7 @@ const trip: Day[] = [
   [
     "12/31 목",
     "싱가포르 · 승선",
-    ["pat", "port", "room", "deck"],
+    ["pat", "port", "plan", "food", "room", "deck"],
     [
       [
         "오전",
@@ -123,9 +127,14 @@ const trip: Day[] = [
         "12:30",
         "항구 도착 · 그룹 14",
         "12:30–12:45에 맞춰 도착 · Port Arrival Form으로 객실 15150호 확인 후 디즈니 수하물 태그 부착 확인",
-        ["pat", "portMap"],
+        ["pat", "portMap", "plan", "food"],
       ],
-      ["16:00", "최종 승선", "17:00 출항 예정 · 일부 캐릭터 만남과 피트니스 수업은 선내에서만 예약 가능하니 승선 후 Navigator를 확인하세요.", ["room", "deck"]],
+      [
+        "16:00",
+        "최종 승선",
+        "17:00 출항 예정 · 일부 캐릭터 만남과 피트니스 수업은 선내에서만 예약 가능하니 승선 후 Navigator를 확인하세요.",
+        ["room", "deck"],
+      ],
       [
         "22:00",
         "코냑 테이스팅",
@@ -185,7 +194,19 @@ const trip: Day[] = [
         "추가 예약 없는 날 · Navigator에서 공연과 시설 운영 시간을 확인하세요.",
         ["ship", "plan"],
       ],
-      ["저녁", "하선 준비", "귀항용 SG 입국카드 4명 별도 제출 확인 · 짐과 하선 안내 확인 · Navigator → My Charges 결제내역 점검", ["sgReturn", "prep"]],
+      [
+        "저녁",
+        "하선 준비",
+        "귀항용 SG 입국카드 4명 별도 제출 확인 · 짐과 하선 안내 확인 · Navigator → My Charges 결제내역 점검",
+        ["sgReturn", "prep"],
+      ],
+      [
+        "21:00",
+        "위탁 짐 준비 · 22시 마감",
+        "권장 준비 시각 · 22시 전에 태그를 달아 객실 문 밖에 두세요. 여권과 필수품은 따로 보관하고 선내 안내를 우선하세요.",
+        ["plan"],
+        "last-night-bags",
+      ],
     ],
   ],
   [
@@ -268,6 +289,8 @@ export function Wallet() {
       <small>TRAVEL WALLET</small>
       <h1>바로 꺼내는 문서</h1>
       <Actions items={["pat", "hotel", "chat", "deck", "sg", "sgReturn"]} />
+      <ShipDocuments />
+      <Actions items={["portMap"]} />
       <h2>가족 항공권</h2>
       <Tickets />
       <p>
@@ -279,18 +302,21 @@ export function Wallet() {
 }
 export function ShipLinks() {
   return (
-    <Actions
-      items={[
-        "room",
-        "deck",
-        "booked",
-        "plan",
-        "shows",
-        "play",
-        "food",
-        "pixie",
-      ]}
-    />
+    <>
+      <Actions
+        items={[
+          "room",
+          "deck",
+          "booked",
+          "plan",
+          "shows",
+          "play",
+          "food",
+          "pixie",
+        ]}
+      />
+      <ShipDocuments compact />
+    </>
   );
 }
 export function More() {
@@ -444,7 +470,16 @@ export function Agenda({
   const focus = Math.max(0, current);
   const task = rows[focus][4];
   const taskText = (id: string) => {
-    const label = id.startsWith("esim-") ? "eSIM 개통" : id === "save-folio" ? "저장" : id === "health-survey" ? "제출" : "수령";
+    const label =
+      id === "last-night-bags"
+        ? "짐 준비"
+        : id.startsWith("esim-")
+          ? "eSIM 개통"
+          : id === "save-folio"
+            ? "저장"
+            : id === "health-survey"
+              ? "제출"
+              : "수령";
     return checked[id] ? "✓ " + label + " 완료" : "○ " + label + " 완료 표시";
   };
   const status = before

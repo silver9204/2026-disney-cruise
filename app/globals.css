@@ -1216,3 +1216,14 @@ main { padding-bottom:calc(86px + env(safe-area-inset-bottom)) }
 .checklist-group + .checklist-group { margin-top: 36px; padding-top: 24px; border-top: 1px solid #ccdcd9; }
 .checklist-group h3 { margin-bottom: 14px; font-size: 20px; font-weight: 750; }
 .checklist-group h3 span { color: #107476; font-size: 15px; margin-left: 6px; }
+.guide-filters { display:flex; flex-wrap:wrap; gap:7px; margin:14px 0 }
+.guide-filters button,.guide-filters a { padding:10px 13px; min-height:42px; font-size:14px; font-weight:650; border:1px solid #c8d8da; background:#fff; border-radius:22px; cursor:pointer }
+.guide-filters button[aria-pressed=true] { background:#0a3656; color:white; border-color:#0a3656 }
+.trip-place .place-info { flex:1 }
+.ship-docs,.meal-note { padding:16px; background:#e5f2f1; border-radius:12px; font-size:15px; line-height:1.6; margin:18px 0 }
+.ship-docs summary { cursor:pointer; font-weight:750 }
+.chapter-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr)); gap:8px; margin-top:12px; align-items:start }
+.chapter-list details { background:white; padding:12px; border-radius:8px }
+.chapter-list a,.trip-panel p a { text-decoration:underline; color:#0a6275; font-size:14px }
+.meal-place { border-bottom:1px solid #ccdadd; padding:14px 0 }
+.meal-place h3 { margin-top:5px }
