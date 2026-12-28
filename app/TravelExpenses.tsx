@@ -6,7 +6,8 @@ import { airportTransfer } from "./airportTransfer";
 import { travelInsurance } from "./travelInsurance";
 
 export default function TravelExpenses() {
-  const paidWon = flightPaidTotal + hotel.paid + airportTransfer.paid + travelInsurance.paid;
+  const esimPaid = 6159 + 2481;
+  const paidWon = flightPaidTotal + hotel.paid + airportTransfer.paid + travelInsurance.paid + esimPaid;
 
   return (
     <section className="section expense-section" id="expenses">
@@ -18,7 +19,7 @@ export default function TravelExpenses() {
       <div className="expense-paid-total">
         <span>결제 완료 합계</span>
         <p><strong>{won(paidWon)}</strong><span>+</span><strong>{usd(cruisePaidCents)}</strong></p>
-        <small>통화별 합계 · 미결제·예상 비용 제외</small>
+        <small>통화별 합계 · 네이버페이 포인트 2,481원 포함 · 미결제·예상 비용 제외</small>
       </div>
 
       <div className="expense-group">
@@ -39,6 +40,10 @@ export default function TravelExpenses() {
           <div className="expense-row">
             <dt><strong>공항 콜밴</strong><p>집 ↔ 인천공항 T2 · 왕복</p><small>12/30 집 출발 {airportTransfer.departureTime} · 1/5 KE644 05:45 도착 후 이용 · 귀국 픽업 시각 확인 필요</small></dt>
             <dd>{won(airportTransfer.paid)}</dd>
+          </div>
+          <div className="expense-row">
+            <dt><strong>해외 eSIM</strong><p>유심사 · 싱텔 완전 무제한 1일권 3개</p><small>12/28 발송 완료 · 쿠폰 할인 후 카드 6,159원 + 네이버페이 포인트 2,481원</small></dt>
+            <dd>{won(esimPaid)}</dd>
           </div>
           <div className="expense-row">
             <dt><strong>여행자보험</strong><p>삼성화재 · 가족 4명 · 12/30–1/5</p><small>12/16 가입·결제 · 해외 의료비 상해·질병 각 5천만원 · 자기부담금 없음</small><a href={travelInsurance.policyUrl} target="_blank" rel="noreferrer">보험증권 ↗</a></dt>

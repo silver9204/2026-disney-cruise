@@ -45,6 +45,10 @@ export default function BookedActivities() {
         ))}
       </div>
       <div className="booked-fee-total"><strong>예약 액티비티 예상 합계 <span>US${activityEstimatedTotal}</span></strong><p>코냑 US${activityFees.cognac.total} + 위스키 US${activityFees.whisky.total} + LAN11 US${activityFees.langkawi.total} · 요금 조사 2026.12.07</p><small>LAN11은 자녀 10세·8세 기준으로 계산했습니다. 10세부터 US$139가 적용됩니다. 테이스팅은 공개된 예약 사례 2곳에서 같은 요금을 확인했으며, 이번 항차의 확정 요금은 My Reservations에서 확인해야 합니다. 추가 세금·수수료가 있으면 최종 금액은 달라질 수 있습니다. <a href="https://www.globetrottingtravelblog.com/misc_blogpost_details/disney_adventure_booking_guide/" target="_blank" rel="noreferrer">테이스팅 요금 참고 자료 ↗</a></small></div>
+      <details className="booked-reminders">
+        <summary>선택 체험 · 더피와 친구들 조식 (유료 · 예약 여부 미확인)</summary>
+        <p>Bon Voyage Breakfast with Duffy’s Friends · Hollywood Spotlight Club에서 캐릭터와 사진을 찍고 기념품을 받는 조식입니다. 등장 캐릭터는 달라질 수 있습니다. 예약과 추가 요금은 Navigator 앱 또는 DECK 6 Guest Services에서 확인하세요. 예상 합계에서 제외했습니다.</p>
+      </details>
       <div className="booked-other-days" aria-label="그 밖의 날짜">
         {days.filter((day) => !day.activity).map((day) => (
           <article key={day.date}>

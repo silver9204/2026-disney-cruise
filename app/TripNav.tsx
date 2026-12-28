@@ -9,6 +9,7 @@ const map = (place: string) =>
   "https://www.google.com/maps/dir/?api=1&destination=" +
   encodeURIComponent(place);
 const links = {
+  boarding: ["승선·짐 안내", "#/check-in"],
   flights: ["항공·좌석", "#/flights"],
   tickets: ["가족 항공권", "#/flight-documents"],
   hotel: ["호텔 예약 원문", hotel.confirmationUrl],
@@ -28,7 +29,8 @@ const links = {
   booked: ["예약 액티비티", "#/booked-activities"],
   ship: ["선내 찾기", "#/ship"],
   food: ["식당", "#/restaurants"],
-  sg: ["SG 입국카드", "https://eservices.ica.gov.sg/sgarrivalcard/"],
+  sg: ["항공 입국 접수증", "https://drive.google.com/file/d/1oG6oqWtQwQGBbIs76MBxAetNON-_zVbq/view?usp=drivesdk"],
+  sgReturn: ["귀항용 SG 신고", "https://eservices.ica.gov.sg/sgarrivalcard/"],
   prep: ["체크리스트", "#/checklist"],
   chat: ["숙소 메시지", hotel.propertyMessageUrl],
   portMap: [
@@ -82,7 +84,7 @@ const trip: Day[] = [
         "20:25",
         "창이공항 T4 도착",
         "싱가포르 현지 시각 · 입국 및 짐 수령 후 Grab으로 호텔 이동",
-        ["stay", "hotelMap"],
+        ["stay", "hotelMap", "sg"],
       ],
       [
         "도착 후",
@@ -104,18 +106,25 @@ const trip: Day[] = [
         ["chat", "stay"],
       ],
       [
+        "오전",
+        "가족 4명 건강 설문",
+        "오늘 Navigator 앱에서 터미널 도착 전 제출하세요. 온라인 체크인과 별도입니다.",
+        ["boarding", "pat"],
+        "health-survey",
+      ],
+      [
         "11:50",
         "항구로 이동",
-        "11:50–12:00 픽업 계획 · Marina Bay Cruise Centre",
+        "11:50–12:00 픽업 계획 · 여권·약·귀중품은 직접 휴대 · 건강 설문 제출 확인",
         ["port", "portMap"],
       ],
       [
         "12:30",
         "항구 도착 · 그룹 14",
-        "도착 지정 시간 12:30–12:45 · Port Arrival Form",
+        "12:30–12:45에 맞춰 도착 · Port Arrival Form으로 객실 15150호 확인 후 디즈니 수하물 태그 부착 확인",
         ["pat", "portMap"],
       ],
-      ["16:00", "최종 승선", "17:00 출항 예정", ["room", "deck"]],
+      ["16:00", "최종 승선", "17:00 출항 예정 · 일부 캐릭터 만남과 피트니스 수업은 선내에서만 예약 가능하니 승선 후 Navigator를 확인하세요.", ["room", "deck"]],
       [
         "22:00",
         "코냑 테이스팅",
@@ -174,7 +183,7 @@ const trip: Day[] = [
         "추가 예약 없는 날 · Navigator에서 공연과 시설 운영 시간을 확인하세요.",
         ["ship", "plan"],
       ],
-      ["저녁", "하선 준비", "짐과 다음 날 하선 안내 확인", ["tickets", "prep"]],
+      ["저녁", "하선 준비", "귀항용 SG 입국카드 4명 별도 제출 확인 · 짐과 하선 안내 확인 · Navigator → My Charges 결제내역 점검", ["sgReturn", "prep"]],
     ],
   ],
   [
@@ -183,9 +192,16 @@ const trip: Day[] = [
     ["tickets", "flights", "voyage", "prep"],
     [
       [
+        "하선 전",
+        "선내 결제내역 저장",
+        "Navigator → My Charges에서 최종 내역을 휴대폰에 저장하거나 본인에게 이메일로 보내세요. 하선 후 앱과 웹에서 조회할 수 없습니다.",
+        ["prep"],
+        "save-folio",
+      ],
+      [
         "07:00",
         "하선 시작 예정",
-        "싱가포르 · 실제 하선 순서는 선내 안내 확인",
+        "내리기 전 My Charges 저장 확인 · 실제 하선 순서는 선내 안내 확인",
         ["voyage"],
       ],
       [
@@ -248,7 +264,7 @@ export function Wallet() {
     <section className="trip-panel">
       <small>TRAVEL WALLET</small>
       <h1>바로 꺼내는 문서</h1>
-      <Actions items={["pat", "hotel", "chat", "deck"]} />
+      <Actions items={["pat", "hotel", "chat", "deck", "sg", "sgReturn"]} />
       <h2>가족 항공권</h2>
       <Tickets />
       <p>
@@ -424,6 +440,10 @@ export function Agenda({
   );
   const focus = Math.max(0, current);
   const task = rows[focus][4];
+  const taskText = (id: string) => {
+    const label = id === "save-folio" ? "저장" : id === "health-survey" ? "제출" : "수령";
+    return checked[id] ? "✓ " + label + " 완료" : "○ " + label + " 완료 표시";
+  };
   const status = before
     ? "출국일 미리보기"
     : today > 6
@@ -494,7 +514,7 @@ export function Agenda({
           <p>{rows[focus][2]}</p>
           {task && (
             <button aria-pressed={!!checked[task]} onClick={() => toggle(task)}>
-              {checked[task] ? "✓ 수령 완료" : "○ 수령 완료 표시"}
+              {taskText(task)}
             </button>
           )}
           {rows[focus + 1] && (
@@ -531,7 +551,7 @@ export function Agenda({
             {!!buttons.length && <Actions items={buttons} />}
             {id && (
               <button aria-pressed={!!checked[id]} onClick={() => toggle(id)}>
-                {checked[id] ? "✓ 수령 완료" : "○ 수령 완료 표시"}
+                {taskText(id)}
               </button>
             )}
           </div>

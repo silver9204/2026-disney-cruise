@@ -445,6 +445,10 @@ function routeSegment(from: { lat: number; lng: number }, to: { lat: number; lng
 }
 
 const initialChecklist = [
+  { id: "navigator-ready", label: "출발 전 · Disney Cruise Line Navigator 업데이트", meta: "최신 버전 설치 · 승선 당일 건강 설문에 사용 · 알림 켜기 권장" },
+  { id: "packing-review", label: "출발 전 · 위탁 짐과 휴대 가방의 모든 주머니 확인", meta: "연장선·서지 보호기·전기주전자·다리미·스티머·젖병 보온기·드론 등 금지·제한 물품 확인 · 서류·약·귀중품은 직접 휴대" },
+  { id: "health-survey", label: "12/31 오전 · 가족 4명 건강 설문 제출", meta: "승선 당일 Navigator 앱에서 터미널 도착 전 완료 · 온라인 체크인 승인 및 SG 입국카드와 별도" },
+  { id: "save-folio", label: "1/4 하선 전 · 선내 결제내역 저장", meta: "Navigator → My Charges · 최종 내역을 휴대폰에 저장하거나 인터넷 연결 시 본인에게 이메일 전송 · 하선 후 앱과 웹에서 조회 불가" },
   { id: "flight", label: "대한항공 왕복 항공권 발권 완료", meta: "9/13 결제 · 12/30 KE643 출국 · 1/4 KE644 출발, 1/5 귀국" },
   { id: "airport-outbound", label: "출국일 집 → 인천공항 콜밴 예약·결제 완료", meta: `${airportTransfer.outboundDate} 집 출발 ${airportTransfer.departureTime} · 인천 T2 · KE643 14:35 출발 · 왕복 총 ${won(airportTransfer.paid)} 결제 완료` },
   { id: "prestige-lounge", label: "출국편 대한항공 프레스티지 라운지 4명 예약 완료", meta: "12/30 11:00–12:00 입장 · 인천 T2 서편 가든 · 218번 게이트 근처 · 모닝캄 클럽 바우처 4매" },
@@ -454,11 +458,12 @@ const initialChecklist = [
   { id: "disembarkation-day", label: "1/4 하선 후 일정·짐 보관·공항 이동 계획", meta: "싱가포르 아침 하선 → KE644 22:30 창이 T4 출발 · 짐 보관 장소·낮 일정·공항 도착 목표 시각·이동수단 결정" },
   { id: "duty-free-order", label: "신라인터넷면세점 2건 주문 완료", meta: "12/30 KE643 14:35 출발 · 출국 2시간 전부터 수령 가능" },
   { id: "duty-free-pickup", label: "12/30 12:35부터 · 신라 면세품 2건 수령", meta: "인천 T2 서편인도장 · 225번 게이트 인근 한국전통문화센터 서관 맞은편 에스컬레이터로 2층까지 내려가기" },
-  { id: "travel-esim", label: "해외 eSIM 신청", meta: "싱가포르 + 1/2 말레이시아 랑카위 지원 확인 · 사용 기간·데이터 용량·개통 시점 확인 · 해상 통신은 별도" },
+  { id: "travel-esim", label: "해외 eSIM 결제·발송 완료", meta: "12/28 유심사 · 싱가포르·말레이시아·태국 싱텔 완전 무제한 1일권 3개 · 네이버페이 8,640원" },
+  { id: "esim-setup", label: "eSIM 알림톡 확인 및 설치 준비", meta: "1일권 3개의 사용 기기·날짜와 개통 시점 확인 · 해상 통신 별도" },
   { id: "travel-insurance", label: "가족 4명 여행자보험 가입 완료", meta: "삼성화재 · 12/30–1/5 · 26,280원 결제 완료 · 보험증권 Drive 보관" },
   { id: "passport", label: "여권 유효기간 확인", meta: "4권 모두 확인 완료 · 갱신 불필요" },
   { id: "passport-copy", label: "여권 사본 제출", meta: "예약확정서 2쪽 안내 · 출발 1개월 전까지 여행사 전달" },
-  { id: "sgac-flight", label: "12/28–30 · 싱가포르 SG Arrival Card 제출", meta: "12/30 항공 입국용 · 가족 4명 · 무료 전자 입국·건강 신고 · 탑승 전 제출 권장, 미제출 시 창이공항 입국심사 전 완료" },
+  { id: "sgac-flight", label: "12/30 항공 입국용 SG Arrival Card 제출 완료", meta: "12/28 ICA 가족 4명 접수 확인 · 문서 탭에 접수 메일 PDF 보관 · 귀항용 별도" },
   { id: "sgac-cruise-return", label: "1/2–4 · 크루즈 귀항용 SG Arrival Card 재제출", meta: "1/4 싱가포르 재입국용 · 가족 4명 · 첫 입국 신고와 별도로 제출 · 하선 입국심사 전 완료" },
   { id: "balance", label: "크루즈 잔금 결제 완료", meta: "2026.09.10 · US$2,289.40 납부 · 잔액 0" },
   { id: "hotel", label: "두짓타니 1박 예약·결제 완료", meta: "12/30–31 · ₩393,021 · 환불 불가" },
@@ -483,7 +488,7 @@ export default function DisneyCruisePage() {
   const [activeHotelSlides, setActiveHotelSlides] = useState<Record<string, number>>({});
   const [activeOnboard, setActiveOnboard] = useState<Record<string, number>>({ activities: 0, attractions: 0, restaurants: 0 });
   const [activeOnboardSlides, setActiveOnboardSlides] = useState<Record<string, number>>({});
-  const [checked, setChecked] = useState<Record<string, boolean>>({ flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true, "airport-outbound": true, "prestige-lounge": true, "duty-free-order": true, "airport-return": true, "travel-insurance": true, "pixie-ready": true });
+  const [checked, setChecked] = useState<Record<string, boolean>>({ flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true, "airport-outbound": true, "prestige-lounge": true, "duty-free-order": true, "airport-return": true, "travel-insurance": true, "travel-esim": true, "sgac-flight": true, "pixie-ready": true });
   const [page,setPage]=useState("home");
   const [query,setQuery]=useState("");
   const [deckFilter,setDeckFilter]=useState("");
@@ -533,7 +538,7 @@ export default function DisneyCruisePage() {
       if (saved) {
         const parsed = JSON.parse(saved) as Record<string, boolean>;
         parsed["pixie-ready"] ??= parsed["pixie-plan"] === true && parsed["pixie-pack"] === true;
-        const timer = window.setTimeout(() => setChecked({ ...parsed, flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true, "airport-outbound": true, "prestige-lounge": true, "duty-free-order": true, "airport-return": true, "travel-insurance": true, "pixie-ready": true }), 0);
+        const timer = window.setTimeout(() => setChecked({ ...parsed, flight: true, passport: true, balance: true, hotel: true, "hotel-details": true, "checkin-start": true, "pat-confirmed": true, "pat-form": true, "booked-activities": true, "airport-outbound": true, "prestige-lounge": true, "duty-free-order": true, "airport-return": true, "travel-insurance": true, "travel-esim": true, "sgac-flight": true, "pixie-ready": true }), 0);
         return () => window.clearTimeout(timer);
       }
     } catch {
@@ -854,14 +859,14 @@ export default function DisneyCruisePage() {
             <small className="checkin-when">승선 당일 직접 소지</small>
             <h3>가족 4명 여행 서류 원본</h3>
             <p>온라인 체크인에 제출한 여권 등 신분·여행 서류 원본을 모두 가져갑니다. 필요한 서류가 없으면 승선할 수 없습니다.</p>
-            <strong className="checkin-action">할 일 · 위탁 수하물에 넣지 않고 직접 휴대</strong>
+            <strong className="checkin-action">여권 원본·복용약·귀중품은 작은 가방에 넣어 직접 휴대</strong>
           </article>
           <article className="checkin-card">
             <span className="checkin-number">03</span>
             <small className="checkin-when">12/31 · 싱가포르 현지 시간</small>
             <h3>12:30–12:45 항구 도착</h3>
             <p>PAT는 항구 도착 시간이며 실제 승선 시간과는 별도입니다. 탑승 그룹은 <b>14</b>, 안전 집합 장소(Assembly Station)는 <b>A1</b>입니다.</p>
-            <strong className="checkin-action">할 일 · 이 시간대에 맞춰 호텔 픽업 시각 결정</strong>
+            <strong className="checkin-action">승선 당일 터미널 도착 전 Navigator에서 가족 4명 건강 설문 제출</strong>
           </article>
           <article className="checkin-card">
             <span className="checkin-number">04</span>
@@ -874,6 +879,12 @@ export default function DisneyCruisePage() {
         <div className="checkin-followup">
           <div><span>그 다음</span><strong>호텔 → Marina Bay Cruise Centre 이동 예약</strong><small>12:30–12:45 도착에 맞춰 두짓타니 체크아웃·배차·짐 싣기 시간을 정합니다. 차량은 아직 예약하지 않았습니다.</small></div>
           <div><span>도착 안내</span><strong>선택한 PAT 시간대에 도착</strong><small>일찍 도착하면 그늘·좌석·편의시설이 제한된 공간에서 대기할 수 있다고 Form에 안내되어 있습니다.</small></div>
+        </div>
+        <div className="trip-panel">
+          <h2>승선 전 짐 점검</h2>
+          <p>위탁 짐과 휴대 가방의 주머니까지 확인하세요. 연장선, 서지 보호기, 전기주전자, 다리미, 의류 스티머, 젖병 보온기, 드론 등은 미리 빼고 주류 반입 규정도 확인하세요.</p>
+          <p>금지·제한 물품이 발견되면 일행 전체가 추가 검사를 받을 수 있습니다. 물품에 따라 승선이 거절되거나 짐이 밤 9시까지 늦게 도착할 수 있습니다.</p>
+          <div className="trip-actions"><a href="https://disneycruise.disney.go.com/en-sg/ships/adventure/disney-adventure-pre-arrival/" target="_blank" rel="noreferrer">디즈니 승선 준비 안내 ↗</a><a href="#/checklist">준비 목록 →</a></div>
         </div>
         <div className="checkin-sources"><span>공식 안내</span><a href="https://mail.google.com/mail/u/0/#all/1a2559271ea2b765" target="_blank" rel="noreferrer">12/8 최종 승인 메일 ↗</a><a href="https://disneycruise.disney.go.com/en-as/why-cruise-disney/know-before-you-go/kbyg-olci-open/" target="_blank" rel="noreferrer">Online Check-In ↗</a><a href="https://disneycruise.disney.go.com/en-au/ships/adventure/disney-adventure-pre-arrival/" target="_blank" rel="noreferrer">Disney Adventure 사전 준비 ↗</a></div>
       </section>
