@@ -467,7 +467,7 @@ const initialChecklist = [
   { id: "checkin-start", label: "온라인 체크인 최종 승인 완료", meta: "12/1 제출 → 12/8 21:13 한국시간 최종 승인 메일 수신 · Online Check-In Finalized" },
   { id: "pat-confirmed", label: "PAT 확정·도착 서류 수신 완료", meta: "12/31 12:30–12:45 싱가포르 현지 · 탑승 그룹 14" },
   { id: "pat-form", label: "Port Arrival Form Drive 보관 완료", meta: "승선 당일 스마트폰에서 Drive PDF의 QR코드 제시" },
-  { id: "booked-activities", label: "테이스팅 2개·랑카위 LAN11 예약 완료", meta: "12/31 코냑 · 1/1 The Whisky Atelier · 1/2 LAN11 가족 4명 · 날짜별 예약 일정 참고" },
+  { id: "booked-activities", label: "테이스팅 2개·랑카위 LAN11 예약 완료", meta: "12/31 코냑 성인 1명 · 1/1 위스키 아틀리에 성인 1명 · 1/2 LAN11 가족 4명 · 날짜별 예약 일정 참고" },
   { id: "checkin-review", label: "승선 당일 가족 4명 여권 원본 휴대", meta: "온라인 체크인에 제출한 신분·여행 서류 원본 직접 휴대" },
   { id: "pixie-ready", label: "Pixie Dust 구성 확정 완료", meta: "8개 내외 · 식품 제외 · 개별 포장 후 승선 시 휴대" },
 ];

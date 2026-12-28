@@ -1,7 +1,7 @@
 import { airfareTotal, seatTotal, flightPaidTotal, won } from "./flightPayments";
 import { cruisePayments, cruisePaidCents, cruisePaymentStatementUrl, usd } from "./cruisePayments";
 import { hotelBooking as hotel } from "./hotelBooking";
-import { activityEstimatedTotal } from "./activityFees";
+import { activityEstimatedTotal, activityFees } from "./activityFees";
 import { airportTransfer } from "./airportTransfer";
 import { travelInsurance } from "./travelInsurance";
 
@@ -55,7 +55,7 @@ export default function TravelExpenses() {
             <dd>S$41.97</dd>
           </div>
           <div className="expense-row">
-            <dt><strong>예약 액티비티 <span className="expense-status estimate">예상</span></strong><p>코냑 2명 US$120 · 위스키 2명 US$200 · LAN11 4명 US$536</p><small>공개 요금 기준 · 실제 청구액·결제 여부 미확인</small><a href="#booked-activities">예약 일정·요금 근거 ↗</a></dt>
+            <dt><strong>예약 액티비티 <span className="expense-status estimate">예상</span></strong><p>코냑 1명 US${activityFees.cognac.total} · 위스키 1명 US${activityFees.whisky.total} · LAN11 4명 US${activityFees.langkawi.total}</p><small>공개 요금 기준 · 실제 청구액·결제 여부 미확인</small><a href="#booked-activities">예약 일정·요금 근거 ↗</a></dt>
             <dd>US${activityEstimatedTotal}</dd>
           </div>
         </dl>
